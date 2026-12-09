@@ -1,0 +1,49 @@
+{
+ "id": "G030_rerun_error_below_cap_creates",
+ "title": "rerun error below cap creates",
+ "slices": [
+  "rerun",
+  "claim"
+ ],
+ "known_failure": false,
+ "known_failure_reason": "",
+ "label_note": "",
+ "email": {
+  "id": "msg-030",
+  "conversationId": "conv-030",
+  "subject": "Gutter cleaning",
+  "from": "pam.reed@example.com",
+  "received": "2026-12-09T06:53:00Z",
+  "body": "Please clean the gutters."
+ },
+ "existing_issue": null,
+ "claim_row": {
+  "Outcome": "Error",
+  "Attempts": 2
+ },
+ "ai": {
+  "status": "Succeeded",
+  "structuredOutput": {
+   "title": "Gutter cleaning",
+   "action_items": []
+  }
+ },
+ "expected": {
+  "route": "created",
+  "tag": "NONE",
+  "command": {
+   "kind": "none",
+   "num": "",
+   "allowed": false
+  },
+  "category": "Other",
+  "priority": "Medium",
+  "status": "New",
+  "title": "Gutter cleaning",
+  "count_increment": 1,
+  "ai_status": "ok",
+  "kept_action_items": 0,
+  "task_keys": [],
+  "due_dates": []
+ }
+}

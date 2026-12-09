@@ -1,0 +1,45 @@
+{
+ "id": "G064_html_quoted_history_closing",
+ "title": "html quoted history closing",
+ "slices": [
+  "html_footer"
+ ],
+ "known_failure": true,
+ "known_failure_reason": "WP2 text cleaning",
+ "label_note": "'closing' in quoted history falsely gives High (and Legal); correct answer is Other/Medium.",
+ "email": {
+  "id": "msg-064",
+  "conversationId": "conv-064",
+  "subject": "Re: Open house",
+  "from": "ian.shaw@example.com",
+  "received": "2026-12-09T06:53:00Z",
+  "body": "<p>Sounds good, see you then.</p><blockquote>On Mon, Dec 7, Jo wrote: Closing out this ticket on my side.</blockquote>"
+ },
+ "existing_issue": null,
+ "claim_row": null,
+ "ai": {
+  "status": "Succeeded",
+  "structuredOutput": {
+   "title": "Open house confirmation",
+   "action_items": []
+  }
+ },
+ "expected": {
+  "route": "created",
+  "tag": "NONE",
+  "command": {
+   "kind": "none",
+   "num": "",
+   "allowed": false
+  },
+  "category": "Other",
+  "priority": "Medium",
+  "status": "New",
+  "title": "Open house confirmation",
+  "count_increment": 1,
+  "ai_status": "ok",
+  "kept_action_items": 0,
+  "task_keys": [],
+  "due_dates": []
+ }
+}

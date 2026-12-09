@@ -1,0 +1,62 @@
+{
+ "id": "G003_normal_legal_high",
+ "title": "normal legal high",
+ "slices": [
+  "normal"
+ ],
+ "known_failure": false,
+ "known_failure_reason": "",
+ "label_note": "'closing' is in both Legal words and High words: Legal wins category (first in config order), High priority.",
+ "email": {
+  "id": "msg-003",
+  "conversationId": "conv-003",
+  "subject": "Closing documents - amendment needed ASAP",
+  "from": "carla.diaz@example.com",
+  "received": "2026-12-09T06:53:00Z",
+  "body": "Please review the attached amendment before the closing."
+ },
+ "existing_issue": null,
+ "claim_row": null,
+ "ai": {
+  "status": "Succeeded",
+  "structuredOutput": {
+   "title": "Review closing amendment",
+   "action_items": [
+    {
+     "text": "Review the amendment",
+     "owner": "us",
+     "due_date": ""
+    },
+    {
+     "text": "Send signed copy to attorney",
+     "owner": "us",
+     "due_date": "2026-12-12"
+    }
+   ]
+  }
+ },
+ "expected": {
+  "route": "created",
+  "tag": "NONE",
+  "command": {
+   "kind": "none",
+   "num": "",
+   "allowed": false
+  },
+  "category": "Legal",
+  "priority": "High",
+  "status": "New",
+  "title": "Review closing amendment",
+  "count_increment": 1,
+  "ai_status": "ok",
+  "kept_action_items": 2,
+  "task_keys": [
+   "ISS-NEW|reviewtheamendment",
+   "ISS-NEW|sendsignedcopytoattorney"
+  ],
+  "due_dates": [
+   null,
+   "2026-12-12"
+  ]
+ }
+}

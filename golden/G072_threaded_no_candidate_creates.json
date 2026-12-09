@@ -1,0 +1,64 @@
+{
+ "id": "G072_threaded_no_candidate_creates",
+ "title": "thread key present but the store returns no open issue from this sender",
+ "slices": [
+  "threaded"
+ ],
+ "known_failure": false,
+ "known_failure_reason": "",
+ "label_note": "Store returned nothing (closed, other sender, or older than the window).",
+ "email": {
+  "id": "msg-072",
+  "conversationId": "conv-072",
+  "subject": "Re: Water heater replacement",
+  "from": "quinn.ray@example.com",
+  "received": "2026-12-09T08:04:00Z",
+  "body": "Is the water heater replacement still planned?"
+ },
+ "existing_issue": null,
+ "thread_issue": null,
+ "claim_row": null,
+ "ai": {
+  "status": "Succeeded",
+  "structuredOutput": {
+   "is_issue": true,
+   "title": "Water heater replacement status",
+   "summary": "Water heater replacement status.",
+   "latest_update": "Follow-up received.",
+   "suggested_category": "Other",
+   "action_items": [
+    {
+     "text": "Confirm water heater replacement date",
+     "owner": "us",
+     "due_date": ""
+    }
+   ],
+   "suggested_done_task_keys": [],
+   "draft_reply": "Hi,"
+  }
+ },
+ "expected": {
+  "route": "created",
+  "tag": "NONE",
+  "thread_key": "water heater replacement",
+  "matched_by": "none",
+  "command": {
+   "kind": "none",
+   "num": "",
+   "allowed": false
+  },
+  "category": "Other",
+  "priority": "Medium",
+  "status": "New",
+  "title": "Water heater replacement status",
+  "count_increment": 1,
+  "ai_status": "ok",
+  "kept_action_items": 1,
+  "task_keys": [
+   "ISS-NEW|confirmwaterheaterreplacementdate"
+  ],
+  "due_dates": [
+   null
+  ]
+ }
+}

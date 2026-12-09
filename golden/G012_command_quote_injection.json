@@ -1,0 +1,31 @@
+{
+ "id": "G012_command_quote_injection",
+ "title": "command quote injection",
+ "slices": [
+  "command",
+  "hostile"
+ ],
+ "known_failure": false,
+ "known_failure_reason": "",
+ "label_note": "Single quotes are stripped from the number so it cannot break out of an OData filter.",
+ "email": {
+  "id": "msg-012",
+  "conversationId": "conv-012",
+  "subject": "[done tsk-1' or id gt '0]",
+  "from": "owner@example.com",
+  "received": "2026-12-09T06:53:00Z",
+  "body": ""
+ },
+ "existing_issue": null,
+ "claim_row": null,
+ "ai": null,
+ "expected": {
+  "route": "command",
+  "tag": "NONE",
+  "command": {
+   "kind": "done",
+   "num": "1 or id gt 0",
+   "allowed": true
+  }
+ }
+}

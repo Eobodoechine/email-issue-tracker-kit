@@ -1,0 +1,83 @@
+{
+ "id": "G059_dates_no_year_and_words",
+ "title": "dates no year and words",
+ "slices": [
+  "dates"
+ ],
+ "known_failure": false,
+ "known_failure_reason": "",
+ "label_note": "",
+ "email": {
+  "id": "msg-059",
+  "conversationId": "conv-059",
+  "subject": "Task list",
+  "from": "gia.holt@example.com",
+  "received": "2026-12-09T06:53:00Z",
+  "body": "Action items for the week (dates_no_year_and_words)."
+ },
+ "existing_issue": null,
+ "claim_row": null,
+ "ai": {
+  "status": "Succeeded",
+  "structuredOutput": {
+   "title": "Task list",
+   "action_items": [
+    {
+     "text": "Due check 1",
+     "owner": "us",
+     "due_date": "12-24"
+    },
+    {
+     "text": "Due check 2",
+     "owner": "us",
+     "due_date": "Dec 24"
+    },
+    {
+     "text": "Due check 3",
+     "owner": "us",
+     "due_date": "next Friday"
+    },
+    {
+     "text": "Due check 4",
+     "owner": "us",
+     "due_date": ""
+    },
+    {
+     "text": "Due check 5",
+     "owner": "us",
+     "due_date": "26-12-24"
+    }
+   ]
+  }
+ },
+ "expected": {
+  "route": "created",
+  "tag": "NONE",
+  "command": {
+   "kind": "none",
+   "num": "",
+   "allowed": false
+  },
+  "category": "Other",
+  "priority": "Medium",
+  "status": "New",
+  "title": "Task list",
+  "count_increment": 1,
+  "ai_status": "ok",
+  "kept_action_items": 5,
+  "task_keys": [
+   "ISS-NEW|duecheck1",
+   "ISS-NEW|duecheck2",
+   "ISS-NEW|duecheck3",
+   "ISS-NEW|duecheck4",
+   "ISS-NEW|duecheck5"
+  ],
+  "due_dates": [
+   null,
+   null,
+   null,
+   null,
+   null
+  ]
+ }
+}

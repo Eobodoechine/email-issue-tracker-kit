@@ -1,0 +1,56 @@
+{
+ "id": "G056_malformed_due_date_number",
+ "title": "malformed due date number",
+ "slices": [
+  "malformed_ai",
+  "dates"
+ ],
+ "known_failure": false,
+ "known_failure_reason": "",
+ "label_note": "",
+ "email": {
+  "id": "msg-056",
+  "conversationId": "conv-056",
+  "subject": "Bulb order",
+  "from": "fin.gray@example.com",
+  "received": "2026-12-09T06:53:00Z",
+  "body": "Replace bulb."
+ },
+ "existing_issue": null,
+ "claim_row": null,
+ "ai": {
+  "status": "Succeeded",
+  "structuredOutput": {
+   "title": "Bulb order",
+   "action_items": [
+    {
+     "text": "Replace bulb",
+     "owner": "us",
+     "due_date": 20261210
+    }
+   ]
+  }
+ },
+ "expected": {
+  "route": "created",
+  "tag": "NONE",
+  "command": {
+   "kind": "none",
+   "num": "",
+   "allowed": false
+  },
+  "category": "Other",
+  "priority": "Medium",
+  "status": "New",
+  "title": "Bulb order",
+  "count_increment": 1,
+  "ai_status": "ok",
+  "kept_action_items": 1,
+  "task_keys": [
+   "ISS-NEW|replacebulb"
+  ],
+  "due_dates": [
+   null
+  ]
+ }
+}

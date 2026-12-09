@@ -1,0 +1,52 @@
+{
+ "id": "G022_threaded_empty_category_derives",
+ "title": "threaded empty category derives",
+ "slices": [
+  "threaded"
+ ],
+ "known_failure": false,
+ "known_failure_reason": "",
+ "label_note": "Existing category is empty so words decide (wire -> Billing); no high words so existing Low kept.",
+ "email": {
+  "id": "msg-022",
+  "conversationId": "conv-022",
+  "subject": "Re: update wire details",
+  "from": "jon.park@example.com",
+  "received": "2026-12-09T06:53:00Z",
+  "body": "Please confirm the new instructions."
+ },
+ "existing_issue": {
+  "IssueKey": "ISS-0010",
+  "Category": "",
+  "Priority": "Low",
+  "Status": "In Progress",
+  "LastMessageId": "msg-old",
+  "EmailCount": 1
+ },
+ "claim_row": null,
+ "ai": {
+  "status": "Succeeded",
+  "structuredOutput": {
+   "title": "Wire details update",
+   "action_items": []
+  }
+ },
+ "expected": {
+  "route": "updated",
+  "tag": "NONE",
+  "command": {
+   "kind": "none",
+   "num": "",
+   "allowed": false
+  },
+  "category": "Billing",
+  "priority": "Low",
+  "status": "Waiting on Internal",
+  "title": "Wire details update",
+  "count_increment": 1,
+  "ai_status": "ok",
+  "kept_action_items": 0,
+  "task_keys": [],
+  "due_dates": []
+ }
+}

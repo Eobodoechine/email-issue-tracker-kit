@@ -1,0 +1,60 @@
+{
+ "id": "G027_threaded_suggested_done_keys_to_notes",
+ "title": "threaded suggested done keys to notes",
+ "slices": [
+  "threaded"
+ ],
+ "known_failure": false,
+ "known_failure_reason": "",
+ "label_note": "AI-suggested done keys are only written to Notes, never applied.",
+ "email": {
+  "id": "msg-027",
+  "conversationId": "conv-027",
+  "subject": "Re: shower repair",
+  "from": "nia.cole@example.com",
+  "received": "2026-12-09T06:53:00Z",
+  "body": "The estimate was sent over yesterday."
+ },
+ "existing_issue": {
+  "IssueKey": "ISS-0014",
+  "Category": "Technical",
+  "Priority": "Medium",
+  "Status": "In Progress",
+  "LastMessageId": "msg-old",
+  "EmailCount": 2
+ },
+ "claim_row": null,
+ "ai": {
+  "status": "Succeeded",
+  "structuredOutput": {
+   "title": "Shower repair estimate sent",
+   "action_items": [],
+   "suggested_done_task_keys": [
+    "TSK-0004",
+    "TSK-0005"
+   ]
+  }
+ },
+ "expected": {
+  "route": "updated",
+  "tag": "NONE",
+  "command": {
+   "kind": "none",
+   "num": "",
+   "allowed": false
+  },
+  "category": "Technical",
+  "priority": "Medium",
+  "status": "Waiting on Internal",
+  "title": "Shower repair estimate sent",
+  "count_increment": 1,
+  "ai_status": "ok",
+  "kept_action_items": 0,
+  "task_keys": [],
+  "due_dates": [],
+  "notes_contains": [
+   "TSK-0004",
+   "TSK-0005"
+  ]
+ }
+}

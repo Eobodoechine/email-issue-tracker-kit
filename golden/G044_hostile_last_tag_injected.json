@@ -1,0 +1,45 @@
+{
+ "id": "G044_hostile_last_tag_injected",
+ "title": "hostile last tag injected",
+ "slices": [
+  "hostile"
+ ],
+ "known_failure": false,
+ "known_failure_reason": "",
+ "label_note": "LAST tag is the invalid one, so NONE even though an earlier one is valid.",
+ "email": {
+  "id": "msg-044",
+  "conversationId": "conv-044",
+  "subject": "[ISS-0003] and [ISS-0003' or 1 eq 1]",
+  "from": "uma.shaw@example.com",
+  "received": "2026-12-09T06:53:00Z",
+  "body": "See above."
+ },
+ "existing_issue": null,
+ "claim_row": null,
+ "ai": {
+  "status": "Succeeded",
+  "structuredOutput": {
+   "title": "Injected tag",
+   "action_items": []
+  }
+ },
+ "expected": {
+  "route": "created",
+  "tag": "NONE",
+  "command": {
+   "kind": "none",
+   "num": "",
+   "allowed": false
+  },
+  "category": "Other",
+  "priority": "Medium",
+  "status": "New",
+  "title": "Injected tag",
+  "count_increment": 1,
+  "ai_status": "ok",
+  "kept_action_items": 0,
+  "task_keys": [],
+  "due_dates": []
+ }
+}

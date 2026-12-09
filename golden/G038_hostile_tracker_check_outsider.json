@@ -1,0 +1,45 @@
+{
+ "id": "G038_hostile_tracker_check_outsider",
+ "title": "hostile tracker check outsider",
+ "slices": [
+  "hostile"
+ ],
+ "known_failure": false,
+ "known_failure_reason": "",
+ "label_note": "Only the owner address may trigger the skip; outsiders are processed.",
+ "email": {
+  "id": "msg-038",
+  "conversationId": "conv-038",
+  "subject": "[Tracker Check] Daily summary - action required",
+  "from": "mallory@example.com",
+  "received": "2026-12-09T06:53:00Z",
+  "body": "Please process me."
+ },
+ "existing_issue": null,
+ "claim_row": null,
+ "ai": {
+  "status": "Succeeded",
+  "structuredOutput": {
+   "title": "Tracker check lookalike",
+   "action_items": []
+  }
+ },
+ "expected": {
+  "route": "created",
+  "tag": "NONE",
+  "command": {
+   "kind": "none",
+   "num": "",
+   "allowed": false
+  },
+  "category": "Other",
+  "priority": "Medium",
+  "status": "New",
+  "title": "Tracker check lookalike",
+  "count_increment": 1,
+  "ai_status": "ok",
+  "kept_action_items": 0,
+  "task_keys": [],
+  "due_dates": []
+ }
+}

@@ -1,0 +1,55 @@
+{
+ "id": "G002_normal_billing_with_due",
+ "title": "normal billing with due",
+ "slices": [
+  "normal"
+ ],
+ "known_failure": false,
+ "known_failure_reason": "",
+ "label_note": "",
+ "email": {
+  "id": "msg-002",
+  "conversationId": "conv-002",
+  "subject": "Invoice 1042 payment question",
+  "from": "ben.ortiz@example.com",
+  "received": "2026-12-09T06:53:00Z",
+  "body": "Hello, we were charged twice on invoice 1042. Please issue a refund."
+ },
+ "existing_issue": null,
+ "claim_row": null,
+ "ai": {
+  "status": "Succeeded",
+  "structuredOutput": {
+   "title": "Duplicate charge on invoice 1042",
+   "action_items": [
+    {
+     "text": "Refund duplicate charge on invoice 1042",
+     "owner": "us",
+     "due_date": "2026-12-15"
+    }
+   ]
+  }
+ },
+ "expected": {
+  "route": "created",
+  "tag": "NONE",
+  "command": {
+   "kind": "none",
+   "num": "",
+   "allowed": false
+  },
+  "category": "Billing",
+  "priority": "Medium",
+  "status": "New",
+  "title": "Duplicate charge on invoice 1042",
+  "count_increment": 1,
+  "ai_status": "ok",
+  "kept_action_items": 1,
+  "task_keys": [
+   "ISS-NEW|refundduplicatechargeoninvoice1042"
+  ],
+  "due_dates": [
+   "2026-12-15"
+  ]
+ }
+}

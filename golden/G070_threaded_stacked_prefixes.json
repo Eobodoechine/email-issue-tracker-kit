@@ -1,0 +1,72 @@
+{
+ "id": "G070_threaded_stacked_prefixes",
+ "title": "stacked FW/RE/Fwd prefixes reduce to the same key",
+ "slices": [
+  "threaded"
+ ],
+ "known_failure": false,
+ "known_failure_reason": "",
+ "label_note": "Three prefixes and doubled spaces.",
+ "email": {
+  "id": "msg-070",
+  "conversationId": "conv-070",
+  "subject": "FW: RE: Fwd:   Roof  leak in unit 7",
+  "from": "quinn.ray@example.com",
+  "received": "2026-12-09T08:02:00Z",
+  "body": "Forwarding the roofer's note about the leak."
+ },
+ "existing_issue": null,
+ "thread_issue": {
+  "IssueKey": "ISS-0044",
+  "Category": "Other",
+  "Priority": "Medium",
+  "Status": "Waiting on Customer",
+  "LastMessageId": "msg-old",
+  "EmailCount": 1,
+  "ThreadKey": "roof leak in unit 7"
+ },
+ "claim_row": null,
+ "ai": {
+  "status": "Succeeded",
+  "structuredOutput": {
+   "is_issue": true,
+   "title": "Roof leak in unit 7",
+   "summary": "Roof leak in unit 7.",
+   "latest_update": "Follow-up received.",
+   "suggested_category": "Other",
+   "action_items": [
+    {
+     "text": "Book roofer for unit 7",
+     "owner": "us",
+     "due_date": ""
+    }
+   ],
+   "suggested_done_task_keys": [],
+   "draft_reply": "Hi,"
+  }
+ },
+ "expected": {
+  "route": "updated",
+  "tag": "NONE",
+  "thread_key": "roof leak in unit 7",
+  "matched_by": "thread",
+  "command": {
+   "kind": "none",
+   "num": "",
+   "allowed": false
+  },
+  "category": "Other",
+  "priority": "Medium",
+  "status": "Waiting on Internal",
+  "title": "Roof leak in unit 7",
+  "count_increment": 1,
+  "ai_status": "ok",
+  "kept_action_items": 1,
+  "task_keys": [
+   "ISS-0044|bookrooferforunit7"
+  ],
+  "due_dates": [
+   null
+  ]
+ }
+}

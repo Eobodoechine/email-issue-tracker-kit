@@ -1,0 +1,52 @@
+{
+ "id": "G024_threaded_category_kept_priority_raised",
+ "title": "threaded category kept priority raised",
+ "slices": [
+  "threaded"
+ ],
+ "known_failure": false,
+ "known_failure_reason": "",
+ "label_note": "Existing category kept even though 'contract' is a Legal word; 'asap' raises priority to High.",
+ "email": {
+  "id": "msg-024",
+  "conversationId": "conv-024",
+  "subject": "Re: vendor payment",
+  "from": "lia.ford@example.com",
+  "received": "2026-12-09T06:53:00Z",
+  "body": "Need this asap, see contract."
+ },
+ "existing_issue": {
+  "IssueKey": "ISS-0012",
+  "Category": "Billing",
+  "Priority": "Low",
+  "Status": "Waiting on Customer",
+  "LastMessageId": "msg-old",
+  "EmailCount": 2
+ },
+ "claim_row": null,
+ "ai": {
+  "status": "Succeeded",
+  "structuredOutput": {
+   "title": "Vendor payment chase",
+   "action_items": []
+  }
+ },
+ "expected": {
+  "route": "updated",
+  "tag": "NONE",
+  "command": {
+   "kind": "none",
+   "num": "",
+   "allowed": false
+  },
+  "category": "Billing",
+  "priority": "High",
+  "status": "Waiting on Internal",
+  "title": "Vendor payment chase",
+  "count_increment": 1,
+  "ai_status": "ok",
+  "kept_action_items": 0,
+  "task_keys": [],
+  "due_dates": []
+ }
+}

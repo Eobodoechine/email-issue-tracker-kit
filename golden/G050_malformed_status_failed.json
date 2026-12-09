@@ -1,0 +1,42 @@
+{
+ "id": "G050_malformed_status_failed",
+ "title": "malformed status failed",
+ "slices": [
+  "malformed_ai"
+ ],
+ "known_failure": false,
+ "known_failure_reason": "",
+ "label_note": "'broken' is a Technical word.",
+ "email": {
+  "id": "msg-050",
+  "conversationId": "conv-050",
+  "subject": "Broken mailbox",
+  "from": "zed.park@example.com",
+  "received": "2026-12-09T06:53:00Z",
+  "body": "The mailbox door fell off."
+ },
+ "existing_issue": null,
+ "claim_row": null,
+ "ai": {
+  "status": "Failed",
+  "structuredOutput": null
+ },
+ "expected": {
+  "route": "created",
+  "tag": "NONE",
+  "command": {
+   "kind": "none",
+   "num": "",
+   "allowed": false
+  },
+  "category": "Technical",
+  "priority": "Medium",
+  "status": "New",
+  "title": "Broken mailbox",
+  "count_increment": 1,
+  "ai_status": "unavailable",
+  "kept_action_items": 0,
+  "task_keys": [],
+  "due_dates": []
+ }
+}

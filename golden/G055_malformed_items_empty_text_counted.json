@@ -1,0 +1,59 @@
+{
+ "id": "G055_malformed_items_empty_text_counted",
+ "title": "malformed items empty text counted",
+ "slices": [
+  "malformed_ai"
+ ],
+ "known_failure": false,
+ "known_failure_reason": "",
+ "label_note": "kept counts items after the cap (3); empty-text items just produce no task.",
+ "email": {
+  "id": "msg-055",
+  "conversationId": "conv-055",
+  "subject": "Filter order",
+  "from": "eli.ross@example.com",
+  "received": "2026-12-09T06:53:00Z",
+  "body": "Order filters."
+ },
+ "existing_issue": null,
+ "claim_row": null,
+ "ai": {
+  "status": "Succeeded",
+  "structuredOutput": {
+   "title": "Filter order",
+   "action_items": [
+    {
+     "text": ""
+    },
+    {
+     "owner": "us"
+    },
+    {
+     "text": "  Order filters  "
+    }
+   ]
+  }
+ },
+ "expected": {
+  "route": "created",
+  "tag": "NONE",
+  "command": {
+   "kind": "none",
+   "num": "",
+   "allowed": false
+  },
+  "category": "Other",
+  "priority": "Medium",
+  "status": "New",
+  "title": "Filter order",
+  "count_increment": 1,
+  "ai_status": "ok",
+  "kept_action_items": 3,
+  "task_keys": [
+   "ISS-NEW|orderfilters"
+  ],
+  "due_dates": [
+   null
+  ]
+ }
+}

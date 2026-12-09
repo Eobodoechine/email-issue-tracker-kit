@@ -1,0 +1,55 @@
+{
+ "id": "G007_normal_urgent_lockout",
+ "title": "normal urgent lockout",
+ "slices": [
+  "normal"
+ ],
+ "known_failure": false,
+ "known_failure_reason": "",
+ "label_note": "",
+ "email": {
+  "id": "msg-007",
+  "conversationId": "conv-007",
+  "subject": "URGENT: lockout at building B",
+  "from": "gus.lee@example.com",
+  "received": "2026-12-09T06:53:00Z",
+  "body": "Tenant is locked out."
+ },
+ "existing_issue": null,
+ "claim_row": null,
+ "ai": {
+  "status": "Succeeded",
+  "structuredOutput": {
+   "title": "Tenant locked out of building B",
+   "action_items": [
+    {
+     "text": "Send locksmith to building B",
+     "owner": "us",
+     "due_date": ""
+    }
+   ]
+  }
+ },
+ "expected": {
+  "route": "created",
+  "tag": "NONE",
+  "command": {
+   "kind": "none",
+   "num": "",
+   "allowed": false
+  },
+  "category": "Other",
+  "priority": "High",
+  "status": "New",
+  "title": "Tenant locked out of building B",
+  "count_increment": 1,
+  "ai_status": "ok",
+  "kept_action_items": 1,
+  "task_keys": [
+   "ISS-NEW|sendlocksmithtobuildingb"
+  ],
+  "due_dates": [
+   null
+  ]
+ }
+}

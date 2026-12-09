@@ -1,0 +1,72 @@
+{
+ "id": "G069_threaded_short_subject_never_merges",
+ "title": "generic short subject never thread-matches",
+ "slices": [
+  "threaded"
+ ],
+ "known_failure": false,
+ "known_failure_reason": "",
+ "label_note": "Key shorter than the minimum: no lookup, new issue.",
+ "email": {
+  "id": "msg-069",
+  "conversationId": "conv-069",
+  "subject": "Re: hi",
+  "from": "quinn.ray@example.com",
+  "received": "2026-12-09T08:01:00Z",
+  "body": "Quick question about the porch light timer."
+ },
+ "existing_issue": null,
+ "thread_issue": {
+  "IssueKey": "ISS-0043",
+  "Category": "Other",
+  "Priority": "Medium",
+  "Status": "New",
+  "LastMessageId": "msg-old",
+  "EmailCount": 1,
+  "ThreadKey": "hi"
+ },
+ "claim_row": null,
+ "ai": {
+  "status": "Succeeded",
+  "structuredOutput": {
+   "is_issue": true,
+   "title": "Porch light timer question",
+   "summary": "Porch light timer question.",
+   "latest_update": "Follow-up received.",
+   "suggested_category": "Other",
+   "action_items": [
+    {
+     "text": "Answer porch light timer question",
+     "owner": "us",
+     "due_date": ""
+    }
+   ],
+   "suggested_done_task_keys": [],
+   "draft_reply": "Hi,"
+  }
+ },
+ "expected": {
+  "route": "created",
+  "tag": "NONE",
+  "thread_key": "",
+  "matched_by": "none",
+  "command": {
+   "kind": "none",
+   "num": "",
+   "allowed": false
+  },
+  "category": "Other",
+  "priority": "Medium",
+  "status": "New",
+  "title": "Porch light timer question",
+  "count_increment": 1,
+  "ai_status": "ok",
+  "kept_action_items": 1,
+  "task_keys": [
+   "ISS-NEW|answerporchlighttimerquestion"
+  ],
+  "due_dates": [
+   null
+  ]
+ }
+}

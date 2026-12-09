@@ -1,0 +1,52 @@
+{
+ "id": "G026_threaded_last_tag_wins",
+ "title": "threaded last tag wins",
+ "slices": [
+  "threaded"
+ ],
+ "known_failure": false,
+ "known_failure_reason": "",
+ "label_note": "",
+ "email": {
+  "id": "msg-026",
+  "conversationId": "conv-other2",
+  "subject": "[ISS-0001] fwd [ISS-0007] update",
+  "from": "mo.hale@example.com",
+  "received": "2026-12-09T06:53:00Z",
+  "body": "Forwarding."
+ },
+ "existing_issue": {
+  "IssueKey": "ISS-0007",
+  "Category": "Other",
+  "Priority": "Medium",
+  "Status": "In Progress",
+  "LastMessageId": "msg-old",
+  "EmailCount": 1
+ },
+ "claim_row": null,
+ "ai": {
+  "status": "Succeeded",
+  "structuredOutput": {
+   "title": "Forwarded update",
+   "action_items": []
+  }
+ },
+ "expected": {
+  "route": "updated",
+  "tag": "0007",
+  "command": {
+   "kind": "none",
+   "num": "",
+   "allowed": false
+  },
+  "category": "Other",
+  "priority": "Medium",
+  "status": "Waiting on Internal",
+  "title": "Forwarded update",
+  "count_increment": 1,
+  "ai_status": "ok",
+  "kept_action_items": 0,
+  "task_keys": [],
+  "due_dates": []
+ }
+}

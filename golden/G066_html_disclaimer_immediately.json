@@ -1,0 +1,45 @@
+{
+ "id": "G066_html_disclaimer_immediately",
+ "title": "html disclaimer immediately",
+ "slices": [
+  "html_footer"
+ ],
+ "known_failure": true,
+ "known_failure_reason": "WP2 text cleaning",
+ "label_note": "Disclaimer word 'immediately' falsely gives High.",
+ "email": {
+  "id": "msg-066",
+  "conversationId": "conv-066",
+  "subject": "Move-in done",
+  "from": "kim.west@example.com",
+  "received": "2026-12-09T06:53:00Z",
+  "body": "<p>The new tenant moved in fine. No action needed.</p><p>Confidential: if you are not the intended recipient, notify the sender immediately and permanently delete this message.</p>"
+ },
+ "existing_issue": null,
+ "claim_row": null,
+ "ai": {
+  "status": "Succeeded",
+  "structuredOutput": {
+   "title": "Tenant moved in",
+   "action_items": []
+  }
+ },
+ "expected": {
+  "route": "created",
+  "tag": "NONE",
+  "command": {
+   "kind": "none",
+   "num": "",
+   "allowed": false
+  },
+  "category": "Other",
+  "priority": "Medium",
+  "status": "New",
+  "title": "Tenant moved in",
+  "count_increment": 1,
+  "ai_status": "ok",
+  "kept_action_items": 0,
+  "task_keys": [],
+  "due_dates": []
+ }
+}

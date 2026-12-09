@@ -1,0 +1,1556 @@
+{
+ "properties": {
+  "connectionReferences": {
+   "shared_office365": {
+    "runtimeSource": "embedded",
+    "connection": {
+     "connectionReferenceLogicalName": "djt_eit_outlook"
+    },
+    "api": {
+     "name": "shared_office365"
+    }
+   },
+   "shared_sharepointonline": {
+    "runtimeSource": "embedded",
+    "connection": {
+     "connectionReferenceLogicalName": "djt_eit_sharepoint"
+    },
+    "api": {
+     "name": "shared_sharepointonline"
+    }
+   },
+   "shared_commondataserviceforapps": {
+    "runtimeSource": "embedded",
+    "connection": {
+     "connectionReferenceLogicalName": "djt_eit_dataverse"
+    },
+    "api": {
+     "name": "shared_commondataserviceforapps"
+    }
+   }
+  },
+  "definition": {
+   "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+   "contentVersion": "1.0.0.0",
+   "parameters": {
+    "$connections": {
+     "defaultValue": {},
+     "type": "Object"
+    },
+    "$authentication": {
+     "defaultValue": {},
+     "type": "SecureObject"
+    }
+   },
+   "triggers": {
+    "When_a_new_email_arrives": {
+     "type": "OpenApiConnectionNotification",
+     "inputs": {
+      "host": {
+       "connectionName": "shared_office365",
+       "operationId": "OnNewEmailV3",
+       "apiId": "/providers/Microsoft.PowerApps/apis/shared_office365"
+      },
+      "parameters": {
+       "folderPath": "Inbox",
+       "importance": "Any",
+       "fetchOnlyWithAttachment": false,
+       "includeAttachments": false
+      },
+      "authentication": "@parameters('$authentication')"
+     },
+     "splitOn": "@triggerOutputs()?['body/value']",
+     "conditions": [
+      {
+       "expression": "@not(startsWith(coalesce(triggerOutputs()?['body/subject'],''),'[Tracker Check]'))"
+      }
+     ]
+    }
+   },
+   "actions": {
+    "Msg": {
+     "type": "Compose",
+     "inputs": {
+      "id": "@{triggerOutputs()?['body/id']}",
+      "conversationId": "@{triggerOutputs()?['body/conversationId']}",
+      "subject": "@{coalesce(triggerOutputs()?['body/subject'],'(no subject)')}",
+      "subjectLower": "@{toLower(coalesce(triggerOutputs()?['body/subject'],'(no subject)'))}",
+      "from": "@{triggerOutputs()?['body/from']}",
+      "fromLower": "@{toLower(coalesce(triggerOutputs()?['body/from'],''))}",
+      "received": "@{triggerOutputs()?['body/receivedDateTime']}",
+      "body": "@{substring(coalesce(triggerOutputs()?['body/body'],''),0,min(length(coalesce(triggerOutputs()?['body/body'],'')),15000))}",
+      "haystack": "@{toLower(concat(coalesce(triggerOutputs()?['body/subject'],'(no subject)'),' ',substring(coalesce(triggerOutputs()?['body/body'],''),0,min(length(coalesce(triggerOutputs()?['body/body'],'')),15000))))}",
+      "tagNumber": "@{if(contains(coalesce(triggerOutputs()?['body/subject'],'(no subject)'),'[ISS-'),first(split(last(split(coalesce(triggerOutputs()?['body/subject'],'(no subject)'),'[ISS-')),']')),'NONE')}"
+     },
+     "runAfter": {}
+    },
+    "Init_IssueId": {
+     "type": "InitializeVariable",
+     "inputs": {
+      "variables": [
+       {
+        "name": "IssueId",
+        "type": "integer",
+        "value": 0
+       }
+      ]
+     },
+     "runAfter": {
+      "Msg": [
+       "Succeeded"
+      ]
+     }
+    },
+    "Init_IssueTitle": {
+     "type": "InitializeVariable",
+     "inputs": {
+      "variables": [
+       {
+        "name": "IssueTitle",
+        "type": "string",
+        "value": ""
+       }
+      ]
+     },
+     "runAfter": {
+      "Init_IssueId": [
+       "Succeeded"
+      ]
+     }
+    },
+    "Init_IssueKey": {
+     "type": "InitializeVariable",
+     "inputs": {
+      "variables": [
+       {
+        "name": "IssueKey",
+        "type": "string",
+        "value": ""
+       }
+      ]
+     },
+     "runAfter": {
+      "Init_IssueTitle": [
+       "Succeeded"
+      ]
+     }
+    },
+    "Init_TasksOpened": {
+     "type": "InitializeVariable",
+     "inputs": {
+      "variables": [
+       {
+        "name": "TasksOpened",
+        "type": "integer",
+        "value": 0
+       }
+      ]
+     },
+     "runAfter": {
+      "Init_IssueKey": [
+       "Succeeded"
+      ]
+     }
+    },
+    "Init_TasksClosed": {
+     "type": "InitializeVariable",
+     "inputs": {
+      "variables": [
+       {
+        "name": "TasksClosed",
+        "type": "integer",
+        "value": 0
+       }
+      ]
+     },
+     "runAfter": {
+      "Init_TasksOpened": [
+       "Succeeded"
+      ]
+     }
+    },
+    "Init_Outcome": {
+     "type": "InitializeVariable",
+     "inputs": {
+      "variables": [
+       {
+        "name": "Outcome",
+        "type": "string",
+        "value": ""
+       }
+      ]
+     },
+     "runAfter": {
+      "Init_TasksClosed": [
+       "Succeeded"
+      ]
+     }
+    },
+    "Init_Notes": {
+     "type": "InitializeVariable",
+     "inputs": {
+      "variables": [
+       {
+        "name": "Notes",
+        "type": "string",
+        "value": ""
+       }
+      ]
+     },
+     "runAfter": {
+      "Init_Outcome": [
+       "Succeeded"
+      ]
+     }
+    },
+    "Cmd": {
+     "type": "Compose",
+     "inputs": {
+      "kind": "@{if(contains(outputs('Msg')?['subjectLower'],'[done tsk-'),'done',if(contains(outputs('Msg')?['subjectLower'],'[resolve iss-'),'resolve',if(contains(outputs('Msg')?['subjectLower'],'[close iss-'),'close','')))}",
+      "num": "@{replace(if(contains(outputs('Msg')?['subjectLower'],'[done tsk-'),first(split(last(split(outputs('Msg')?['subjectLower'],'[done tsk-')),']')),if(contains(outputs('Msg')?['subjectLower'],'[resolve iss-'),first(split(last(split(outputs('Msg')?['subjectLower'],'[resolve iss-')),']')),if(contains(outputs('Msg')?['subjectLower'],'[close iss-'),first(split(last(split(outputs('Msg')?['subjectLower'],'[close iss-')),']')),''))),'''','')}",
+      "allowed": "@contains(createArray('sender@example.com','ops@example.com','owner@example.com'),outputs('Msg')?['fromLower'])"
+     },
+     "runAfter": {
+      "Init_Notes": [
+       "Succeeded"
+      ]
+     }
+    },
+    "Ignore_sender_hits": {
+     "type": "Query",
+     "inputs": {
+      "from": "@createArray('noreply','no-reply','donotreply','do-not-reply','mailer-daemon','notifications@','calendar-notification')",
+      "where": "@contains(outputs('Msg')?['fromLower'],item())"
+     },
+     "runAfter": {
+      "Cmd": [
+       "Succeeded"
+      ]
+     }
+    },
+    "Ignore_subject_hits": {
+     "type": "Query",
+     "inputs": {
+      "from": "@createArray('signing complete','invitation:','accepted:','declined:','automatic reply','out of office','rental market update','home report')",
+      "where": "@contains(outputs('Msg')?['subjectLower'],item())"
+     },
+     "runAfter": {
+      "Ignore_sender_hits": [
+       "Succeeded"
+      ]
+     }
+    },
+    "High_hits": {
+     "type": "Query",
+     "inputs": {
+      "from": "@createArray('urgent','asap','immediately','today','deadline','closing')",
+      "where": "@contains(outputs('Msg')?['haystack'],item())"
+     },
+     "runAfter": {
+      "Ignore_subject_hits": [
+       "Succeeded"
+      ]
+     }
+    },
+    "Cat_Legal_hits": {
+     "type": "Query",
+     "inputs": {
+      "from": "@createArray('closing','attorney','amendment','agreement','contract','lawsuit','termination','psa','itca','title')",
+      "where": "@contains(outputs('Msg')?['haystack'],item())"
+     },
+     "runAfter": {
+      "High_hits": [
+       "Succeeded"
+      ]
+     }
+    },
+    "Cat_Billing_hits": {
+     "type": "Query",
+     "inputs": {
+      "from": "@createArray('invoice','payment','payoff','refund','charge','loan','wire')",
+      "where": "@contains(outputs('Msg')?['haystack'],item())"
+     },
+     "runAfter": {
+      "Cat_Legal_hits": [
+       "Succeeded"
+      ]
+     }
+    },
+    "Cat_Scheduling_hits": {
+     "type": "Query",
+     "inputs": {
+      "from": "@createArray('reschedule','schedule','appointment','meeting','check-in')",
+      "where": "@contains(outputs('Msg')?['haystack'],item())"
+     },
+     "runAfter": {
+      "Cat_Billing_hits": [
+       "Succeeded"
+      ]
+     }
+    },
+    "Cat_Technical_hits": {
+     "type": "Query",
+     "inputs": {
+      "from": "@createArray('error','outage','login','password','broken','repair','estimate')",
+      "where": "@contains(outputs('Msg')?['haystack'],item())"
+     },
+     "runAfter": {
+      "Cat_Scheduling_hits": [
+       "Succeeded"
+      ]
+     }
+    },
+    "Already_logged": {
+     "type": "OpenApiConnection",
+     "runAfter": {
+      "Cat_Technical_hits": [
+       "Succeeded"
+      ]
+     },
+     "inputs": {
+      "host": {
+       "connectionName": "shared_sharepointonline",
+       "operationId": "GetItems",
+       "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline"
+      },
+      "parameters": {
+       "dataset": "https://contoso.sharepoint.com",
+       "table": "51800b31-8d44-4beb-a584-d03b780b99b1",
+       "$filter": "MessageId eq '@{replace(outputs('Msg')?['id'],'''','''''')}'",
+       "$top": 1
+      },
+      "authentication": "@parameters('$authentication')"
+     }
+    },
+    "If_already_logged": {
+     "type": "If",
+     "expression": {
+      "greater": [
+       "@length(body('Already_logged')?['value'])",
+       0
+      ]
+     },
+     "actions": {
+      "Stop_duplicate": {
+       "type": "Terminate",
+       "inputs": {
+        "runStatus": "Succeeded"
+       },
+       "runAfter": {}
+      }
+     },
+     "else": {
+      "actions": {}
+     },
+     "runAfter": {
+      "Already_logged": [
+       "Succeeded"
+      ]
+     }
+    },
+    "If_command": {
+     "type": "If",
+     "expression": {
+      "and": [
+       {
+        "not": [
+         {
+          "equals": [
+           "@outputs('Cmd')?['kind']",
+           ""
+          ]
+         }
+        ]
+       },
+       {
+        "equals": [
+         "@outputs('Cmd')?['allowed']",
+         true
+        ]
+       }
+      ]
+     },
+     "actions": {
+      "Is_done_cmd": {
+       "type": "If",
+       "expression": {
+        "equals": [
+         "@outputs('Cmd')?['kind']",
+         "done"
+        ]
+       },
+       "actions": {
+        "Find_task_cmd": {
+         "type": "OpenApiConnection",
+         "runAfter": {},
+         "inputs": {
+          "host": {
+           "connectionName": "shared_sharepointonline",
+           "operationId": "GetItems",
+           "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline"
+          },
+          "parameters": {
+           "dataset": "https://contoso.sharepoint.com",
+           "table": "6651bc96-0126-4c28-9e6c-47b42b45eca9",
+           "$filter": "TaskKey eq 'TSK-@{outputs('Cmd')?['num']}'",
+           "$top": 1
+          },
+          "authentication": "@parameters('$authentication')"
+         }
+        },
+        "Task_is_open": {
+         "type": "If",
+         "expression": {
+          "and": [
+           {
+            "greater": [
+             "@length(body('Find_task_cmd')?['value'])",
+             0
+            ]
+           },
+           {
+            "equals": [
+             "@first(body('Find_task_cmd')?['value'])?['TaskStatus']?['Value']",
+             "Open"
+            ]
+           }
+          ]
+         },
+         "actions": {
+          "Event_done": {
+           "type": "OpenApiConnection",
+           "runAfter": {},
+           "inputs": {
+            "host": {
+             "connectionName": "shared_sharepointonline",
+             "operationId": "PostItem",
+             "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline"
+            },
+            "parameters": {
+             "dataset": "https://contoso.sharepoint.com",
+             "table": "15cb57cd-a91a-4f50-92f7-1a8fc9379c57",
+             "item/Title": "@first(body('Find_task_cmd')?['value'])?['Title']",
+             "item/TaskKey": "@first(body('Find_task_cmd')?['value'])?['TaskKey']",
+             "item/IssueKey": "@first(body('Find_task_cmd')?['value'])?['IssueKey']",
+             "item/EventType/Value": "Done",
+             "item/SourceMessageId": "@outputs('Msg')?['id']",
+             "item/EventAt": "@outputs('Msg')?['received']",
+             "item/Note": "Closed by command from an allowed sender"
+            },
+            "authentication": "@parameters('$authentication')"
+           }
+          },
+          "Task_done": {
+           "type": "OpenApiConnection",
+           "runAfter": {
+            "Event_done": [
+             "Succeeded"
+            ]
+           },
+           "inputs": {
+            "host": {
+             "connectionName": "shared_sharepointonline",
+             "operationId": "PatchItem",
+             "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline"
+            },
+            "parameters": {
+             "dataset": "https://contoso.sharepoint.com",
+             "table": "6651bc96-0126-4c28-9e6c-47b42b45eca9",
+             "id": "@first(body('Find_task_cmd')?['value'])?['ID']",
+             "item/Title": "@first(body('Find_task_cmd')?['value'])?['Title']",
+             "item/TaskStatus/Value": "Done",
+             "item/ClosedAt": "@outputs('Msg')?['received']",
+             "item/ClosedByMessageId": "@outputs('Msg')?['id']",
+             "item/LastEventAt": "@outputs('Msg')?['received']"
+            },
+            "authentication": "@parameters('$authentication')"
+           }
+          },
+          "Count_closed": {
+           "type": "SetVariable",
+           "inputs": {
+            "name": "TasksClosed",
+            "value": 1
+           },
+           "runAfter": {
+            "Task_done": [
+             "Succeeded"
+            ]
+           }
+          },
+          "Key_from_task": {
+           "type": "SetVariable",
+           "inputs": {
+            "name": "IssueKey",
+            "value": "@{first(body('Find_task_cmd')?['value'])?['IssueKey']}"
+           },
+           "runAfter": {
+            "Count_closed": [
+             "Succeeded"
+            ]
+           }
+          },
+          "Note_done": {
+           "type": "SetVariable",
+           "inputs": {
+            "name": "Notes",
+            "value": "Done TSK-@{outputs('Cmd')?['num']} (command)"
+           },
+           "runAfter": {
+            "Key_from_task": [
+             "Succeeded"
+            ]
+           }
+          }
+         },
+         "else": {
+          "actions": {
+           "Note_bad_task": {
+            "type": "SetVariable",
+            "inputs": {
+             "name": "Notes",
+             "value": "Command ignored: TSK-@{outputs('Cmd')?['num']} not found or not open"
+            },
+            "runAfter": {}
+           }
+          }
+         },
+         "runAfter": {
+          "Find_task_cmd": [
+           "Succeeded"
+          ]
+         }
+        }
+       },
+       "else": {
+        "actions": {
+         "Find_issue_cmd": {
+          "type": "OpenApiConnection",
+          "runAfter": {},
+          "inputs": {
+           "host": {
+            "connectionName": "shared_sharepointonline",
+            "operationId": "GetItems",
+            "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline"
+           },
+           "parameters": {
+            "dataset": "https://contoso.sharepoint.com",
+            "table": "8f72c4db-0782-4096-8bff-d8af08cd7db7",
+            "$filter": "IssueKey eq 'ISS-@{outputs('Cmd')?['num']}'",
+            "$top": 1
+           },
+           "authentication": "@parameters('$authentication')"
+          }
+         },
+         "Issue_found": {
+          "type": "If",
+          "expression": {
+           "greater": [
+            "@length(body('Find_issue_cmd')?['value'])",
+            0
+           ]
+          },
+          "actions": {
+           "Issue_resolve": {
+            "type": "OpenApiConnection",
+            "runAfter": {},
+            "inputs": {
+             "host": {
+              "connectionName": "shared_sharepointonline",
+              "operationId": "PatchItem",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline"
+             },
+             "parameters": {
+              "dataset": "https://contoso.sharepoint.com",
+              "table": "8f72c4db-0782-4096-8bff-d8af08cd7db7",
+              "id": "@first(body('Find_issue_cmd')?['value'])?['ID']",
+              "item/Title": "@first(body('Find_issue_cmd')?['value'])?['Title']",
+              "item/Status/Value": "@{if(equals(outputs('Cmd')?['kind'],'close'),'Closed','Resolved')}",
+              "item/LastActivity": "@outputs('Msg')?['received']"
+             },
+             "authentication": "@parameters('$authentication')"
+            }
+           },
+           "Key_from_issue": {
+            "type": "SetVariable",
+            "inputs": {
+             "name": "IssueKey",
+             "value": "ISS-@{outputs('Cmd')?['num']}"
+            },
+            "runAfter": {
+             "Issue_resolve": [
+              "Succeeded"
+             ]
+            }
+           },
+           "Note_resolved": {
+            "type": "SetVariable",
+            "inputs": {
+             "name": "Notes",
+             "value": "@{concat(if(equals(outputs('Cmd')?['kind'],'close'),'Closed','Resolved'),' ISS-',outputs('Cmd')?['num'],' (command)')}"
+            },
+            "runAfter": {
+             "Key_from_issue": [
+              "Succeeded"
+             ]
+            }
+           }
+          },
+          "else": {
+           "actions": {
+            "Note_bad_issue": {
+             "type": "SetVariable",
+             "inputs": {
+              "name": "Notes",
+              "value": "Command ignored: ISS-@{outputs('Cmd')?['num']} not found"
+             },
+             "runAfter": {}
+            }
+           }
+          },
+          "runAfter": {
+           "Find_issue_cmd": [
+            "Succeeded"
+           ]
+          }
+         }
+        }
+       },
+       "runAfter": {}
+      },
+      "Log_command": {
+       "type": "OpenApiConnection",
+       "runAfter": {
+        "Is_done_cmd": [
+         "Succeeded"
+        ]
+       },
+       "inputs": {
+        "host": {
+         "connectionName": "shared_sharepointonline",
+         "operationId": "PostItem",
+         "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline"
+        },
+        "parameters": {
+         "dataset": "https://contoso.sharepoint.com",
+         "table": "51800b31-8d44-4beb-a584-d03b780b99b1",
+         "item/Title": "@outputs('Msg')?['subject']",
+         "item/MessageId": "@outputs('Msg')?['id']",
+         "item/ConversationId": "@outputs('Msg')?['conversationId']",
+         "item/FromAddress": "@outputs('Msg')?['from']",
+         "item/ReceivedAt": "@outputs('Msg')?['received']",
+         "item/IssueKey": "@variables('IssueKey')",
+         "item/Outcome/Value": "Command",
+         "item/TasksOpened": "@variables('TasksOpened')",
+         "item/TasksClosed": "@variables('TasksClosed')",
+         "item/Notes": "@variables('Notes')"
+        },
+        "authentication": "@parameters('$authentication')"
+       }
+      },
+      "Stop_after_command": {
+       "type": "Terminate",
+       "inputs": {
+        "runStatus": "Succeeded"
+       },
+       "runAfter": {
+        "Log_command": [
+         "Succeeded"
+        ]
+       }
+      }
+     },
+     "else": {
+      "actions": {}
+     },
+     "runAfter": {
+      "If_already_logged": [
+       "Succeeded"
+      ]
+     }
+    },
+    "Find_issue": {
+     "type": "OpenApiConnection",
+     "runAfter": {
+      "If_command": [
+       "Succeeded"
+      ]
+     },
+     "inputs": {
+      "host": {
+       "connectionName": "shared_sharepointonline",
+       "operationId": "GetItems",
+       "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline"
+      },
+      "parameters": {
+       "dataset": "https://contoso.sharepoint.com",
+       "table": "8f72c4db-0782-4096-8bff-d8af08cd7db7",
+       "$filter": "ConversationId eq '@{replace(outputs('Msg')?['conversationId'],'''','''''')}' or IssueKey eq 'ISS-@{outputs('Msg')?['tagNumber']}'",
+       "$top": 1
+      },
+      "authentication": "@parameters('$authentication')"
+     }
+    },
+    "If_ignored": {
+     "type": "If",
+     "expression": {
+      "and": [
+       {
+        "equals": [
+         "@empty(body('Find_issue')?['value'])",
+         true
+        ]
+       },
+       {
+        "greater": [
+         "@add(length(body('Ignore_sender_hits')),length(body('Ignore_subject_hits')))",
+         0
+        ]
+       }
+      ]
+     },
+     "actions": {
+      "Note_ignored": {
+       "type": "SetVariable",
+       "inputs": {
+        "name": "Notes",
+        "value": "@{concat('Ignored by rule: ',join(union(body('Ignore_sender_hits'),body('Ignore_subject_hits')),', '))}"
+       },
+       "runAfter": {}
+      },
+      "Log_ignored": {
+       "type": "OpenApiConnection",
+       "runAfter": {
+        "Note_ignored": [
+         "Succeeded"
+        ]
+       },
+       "inputs": {
+        "host": {
+         "connectionName": "shared_sharepointonline",
+         "operationId": "PostItem",
+         "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline"
+        },
+        "parameters": {
+         "dataset": "https://contoso.sharepoint.com",
+         "table": "51800b31-8d44-4beb-a584-d03b780b99b1",
+         "item/Title": "@outputs('Msg')?['subject']",
+         "item/MessageId": "@outputs('Msg')?['id']",
+         "item/ConversationId": "@outputs('Msg')?['conversationId']",
+         "item/FromAddress": "@outputs('Msg')?['from']",
+         "item/ReceivedAt": "@outputs('Msg')?['received']",
+         "item/IssueKey": "@variables('IssueKey')",
+         "item/Outcome/Value": "Ignored",
+         "item/TasksOpened": "@variables('TasksOpened')",
+         "item/TasksClosed": "@variables('TasksClosed')",
+         "item/Notes": "@variables('Notes')"
+        },
+        "authentication": "@parameters('$authentication')"
+       }
+      },
+      "Stop_after_ignore": {
+       "type": "Terminate",
+       "inputs": {
+        "runStatus": "Succeeded"
+       },
+       "runAfter": {
+        "Log_ignored": [
+         "Succeeded"
+        ]
+       }
+      }
+     },
+     "else": {
+      "actions": {}
+     },
+     "runAfter": {
+      "Find_issue": [
+       "Succeeded"
+      ]
+     }
+    },
+    "Process": {
+     "type": "Scope",
+     "actions": {
+      "Open_tasks": {
+       "type": "OpenApiConnection",
+       "runAfter": {},
+       "inputs": {
+        "host": {
+         "connectionName": "shared_sharepointonline",
+         "operationId": "GetItems",
+         "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline"
+        },
+        "parameters": {
+         "dataset": "https://contoso.sharepoint.com",
+         "table": "6651bc96-0126-4c28-9e6c-47b42b45eca9",
+         "$filter": "IssueKey eq '@{coalesce(first(body('Find_issue')?['value'])?['IssueKey'],'NONE')}' and TaskStatus eq 'Open'",
+         "$top": 50
+        },
+        "authentication": "@parameters('$authentication')"
+       }
+      },
+      "Open_task_lines": {
+       "type": "Select",
+       "inputs": {
+        "from": "@body('Open_tasks')?['value']",
+        "select": "@concat(item()?['TaskKey'],': ',item()?['Title'])"
+       },
+       "runAfter": {
+        "Open_tasks": [
+         "Succeeded"
+        ]
+       }
+      },
+      "Open_tasks_text": {
+       "type": "Compose",
+       "inputs": "@{if(empty(body('Open_task_lines')),'NONE',join(body('Open_task_lines'),decodeUriComponent('%0A')))}",
+       "runAfter": {
+        "Open_task_lines": [
+         "Succeeded"
+        ]
+       }
+      },
+      "Existing_text": {
+       "type": "Compose",
+       "inputs": "@{if(empty(body('Find_issue')?['value']),'NONE',concat('Key: ',coalesce(first(body('Find_issue')?['value'])?['IssueKey'],''),'; Title: ',coalesce(first(body('Find_issue')?['value'])?['Title'],''),'; Status: ',coalesce(first(body('Find_issue')?['value'])?['Status']?['Value'],''),'; Summary: ',coalesce(first(body('Find_issue')?['value'])?['Summary'],'')))}",
+       "runAfter": {
+        "Open_tasks_text": [
+         "Succeeded"
+        ]
+       }
+      },
+      "Past_issues": {
+       "type": "OpenApiConnection",
+       "runAfter": {
+        "Existing_text": [
+         "Succeeded"
+        ]
+       },
+       "inputs": {
+        "host": {
+         "connectionName": "shared_sharepointonline",
+         "operationId": "GetItems",
+         "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline"
+        },
+        "parameters": {
+         "dataset": "https://contoso.sharepoint.com",
+         "table": "8f72c4db-0782-4096-8bff-d8af08cd7db7",
+         "$filter": "Status eq 'Resolved' or Status eq 'Closed'",
+         "$top": 5,
+         "$orderby": "Modified desc"
+        },
+        "authentication": "@parameters('$authentication')"
+       }
+      },
+      "Past_lines": {
+       "type": "Select",
+       "inputs": {
+        "from": "@body('Past_issues')?['value']",
+        "select": "@concat(coalesce(item()?['IssueKey'],''),' ',coalesce(item()?['Title'],''),': ',coalesce(item()?['Resolution'],item()?['LatestUpdate'],''))"
+       },
+       "runAfter": {
+        "Past_issues": [
+         "Succeeded"
+        ]
+       }
+      },
+      "Past_text": {
+       "type": "Compose",
+       "inputs": "@{if(empty(body('Past_lines')),'NONE',join(body('Past_lines'),' || '))}",
+       "runAfter": {
+        "Past_lines": [
+         "Succeeded"
+        ]
+       }
+      },
+      "Run_triage_prompt": {
+       "type": "OpenApiConnection",
+       "runAfter": {
+        "Past_text": [
+         "Succeeded"
+        ]
+       },
+       "inputs": {
+        "host": {
+         "connectionName": "shared_commondataserviceforapps",
+         "operationId": "aibuilderpredict_customprompt",
+         "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+        },
+        "parameters": {
+         "recordId": "5b4a8a1d-522b-4e4f-a4e0-df9e8fca668e",
+         "item/requestv2/EmailSubject": "@outputs('Msg')?['subject']",
+         "item/requestv2/EmailFrom": "@outputs('Msg')?['from']",
+         "item/requestv2/EmailBody": "@{concat('[Email received ',formatDateTime(outputs('Msg')?['received'],'dddd, yyyy-MM-dd'),'. A date with no year means its next occurrence on or after that day.] ',outputs('Msg')?['body'])}",
+         "item/requestv2/ExistingIssue": "@outputs('Existing_text')",
+         "item/requestv2/OpenTasks": "@outputs('Open_tasks_text')",
+         "item/requestv2/PastResolutions": "@outputs('Past_text')"
+        },
+        "authentication": "@parameters('$authentication')"
+       }
+      },
+      "AI": {
+       "type": "Compose",
+       "inputs": "@coalesce(body('Run_triage_prompt')?['responsev2']?['predictionOutput']?['structuredOutput'],json('{}'))",
+       "runAfter": {
+        "Run_triage_prompt": [
+         "Succeeded",
+         "Failed",
+         "TimedOut",
+         "Skipped"
+        ]
+       }
+      },
+      "AI_ok": {
+       "type": "Compose",
+       "inputs": "@equals(actions('Run_triage_prompt')?['status'],'Succeeded')",
+       "runAfter": {
+        "AI": [
+         "Succeeded"
+        ]
+       }
+      },
+      "Decide": {
+       "type": "Compose",
+       "inputs": {
+        "status": "@{if(empty(body('Find_issue')?['value']),'New','Waiting on Internal')}",
+        "priority": "@{if(greater(length(body('High_hits')),0),'High',coalesce(first(body('Find_issue')?['value'])?['Priority']?['Value'],'Medium'))}",
+        "category": "@{if(and(not(empty(body('Find_issue')?['value'])),not(empty(first(body('Find_issue')?['value'])?['Category']))),first(body('Find_issue')?['value'])?['Category'],if(greater(length(body('Cat_Legal_hits')),0),'Legal',if(greater(length(body('Cat_Billing_hits')),0),'Billing',if(greater(length(body('Cat_Scheduling_hits')),0),'Scheduling',if(greater(length(body('Cat_Technical_hits')),0),'Technical','Other')))))}",
+        "title": "@{substring(coalesce(outputs('AI')?['title'],outputs('Msg')?['subject']),0,min(length(coalesce(outputs('AI')?['title'],outputs('Msg')?['subject'])),80))}"
+       },
+       "runAfter": {
+        "AI_ok": [
+         "Succeeded"
+        ]
+       }
+      },
+      "Has_existing": {
+       "type": "If",
+       "expression": {
+        "not": [
+         {
+          "equals": [
+           "@empty(body('Find_issue')?['value'])",
+           true
+          ]
+         }
+        ]
+       },
+       "actions": {
+        "Update_issue": {
+         "type": "OpenApiConnection",
+         "runAfter": {},
+         "inputs": {
+          "host": {
+           "connectionName": "shared_sharepointonline",
+           "operationId": "PatchItem",
+           "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline"
+          },
+          "parameters": {
+           "dataset": "https://contoso.sharepoint.com",
+           "table": "8f72c4db-0782-4096-8bff-d8af08cd7db7",
+           "id": "@first(body('Find_issue')?['value'])?['ID']",
+           "item/Title": "@first(body('Find_issue')?['value'])?['Title']",
+           "item/EmailCount": "@add(coalesce(first(body('Find_issue')?['value'])?['EmailCount'],0),1)",
+           "item/Status/Value": "@outputs('Decide')?['status']",
+           "item/Priority/Value": "@outputs('Decide')?['priority']",
+           "item/Category": "@outputs('Decide')?['category']",
+           "item/SuggestedStatus": "@{coalesce(outputs('AI')?['suggested_status'],'')}",
+           "item/SuggestedPriority": "@{coalesce(outputs('AI')?['suggested_priority'],'')}",
+           "item/SuggestedCategory": "@{coalesce(outputs('AI')?['suggested_category'],'')}",
+           "item/Summary": "@{coalesce(outputs('AI')?['summary'],substring(coalesce(outputs('Msg')?['body'],''),0,min(length(coalesce(outputs('Msg')?['body'],'')),400)))}",
+           "item/LatestUpdate": "@{coalesce(outputs('AI')?['latest_update'],concat('Email from ',outputs('Msg')?['from'],': ',coalesce(outputs('Msg')?['subject'],'')))}",
+           "item/LastActivity": "@outputs('Msg')?['received']",
+           "item/LastMessageId": "@outputs('Msg')?['id']"
+          },
+          "authentication": "@parameters('$authentication')"
+         }
+        },
+        "Id_existing": {
+         "type": "SetVariable",
+         "inputs": {
+          "name": "IssueId",
+          "value": "@first(body('Find_issue')?['value'])?['ID']"
+         },
+         "runAfter": {
+          "Update_issue": [
+           "Succeeded"
+          ]
+         }
+        },
+        "Title_existing": {
+         "type": "SetVariable",
+         "inputs": {
+          "name": "IssueTitle",
+          "value": "@first(body('Find_issue')?['value'])?['Title']"
+         },
+         "runAfter": {
+          "Id_existing": [
+           "Succeeded"
+          ]
+         }
+        },
+        "Key_existing": {
+         "type": "SetVariable",
+         "inputs": {
+          "name": "IssueKey",
+          "value": "@{coalesce(first(body('Find_issue')?['value'])?['IssueKey'],'')}"
+         },
+         "runAfter": {
+          "Title_existing": [
+           "Succeeded"
+          ]
+         }
+        },
+        "Outcome_updated": {
+         "type": "SetVariable",
+         "inputs": {
+          "name": "Outcome",
+          "value": "Updated issue"
+         },
+         "runAfter": {
+          "Key_existing": [
+           "Succeeded"
+          ]
+         }
+        }
+       },
+       "else": {
+        "actions": {
+         "Create_issue": {
+          "type": "OpenApiConnection",
+          "runAfter": {},
+          "inputs": {
+           "host": {
+            "connectionName": "shared_sharepointonline",
+            "operationId": "PostItem",
+            "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline"
+           },
+           "parameters": {
+            "dataset": "https://contoso.sharepoint.com",
+            "table": "8f72c4db-0782-4096-8bff-d8af08cd7db7",
+            "item/Title": "@outputs('Decide')?['title']",
+            "item/RequesterName": "@{coalesce(outputs('AI')?['requester_name'],'')}",
+            "item/RequesterEmail": "@outputs('Msg')?['from']",
+            "item/ConversationId": "@outputs('Msg')?['conversationId']",
+            "item/FirstReceived": "@outputs('Msg')?['received']",
+            "item/EmailCount": 1,
+            "item/Status/Value": "@outputs('Decide')?['status']",
+            "item/Priority/Value": "@outputs('Decide')?['priority']",
+            "item/Category": "@outputs('Decide')?['category']",
+            "item/SuggestedStatus": "@{coalesce(outputs('AI')?['suggested_status'],'')}",
+            "item/SuggestedPriority": "@{coalesce(outputs('AI')?['suggested_priority'],'')}",
+            "item/SuggestedCategory": "@{coalesce(outputs('AI')?['suggested_category'],'')}",
+            "item/Summary": "@{coalesce(outputs('AI')?['summary'],substring(coalesce(outputs('Msg')?['body'],''),0,min(length(coalesce(outputs('Msg')?['body'],'')),400)))}",
+            "item/LatestUpdate": "@{coalesce(outputs('AI')?['latest_update'],concat('Email from ',outputs('Msg')?['from'],': ',coalesce(outputs('Msg')?['subject'],'')))}",
+            "item/LastActivity": "@outputs('Msg')?['received']",
+            "item/LastMessageId": "@outputs('Msg')?['id']"
+           },
+           "authentication": "@parameters('$authentication')"
+          }
+         },
+         "Set_issue_key": {
+          "type": "OpenApiConnection",
+          "runAfter": {
+           "Create_issue": [
+            "Succeeded"
+           ]
+          },
+          "inputs": {
+           "host": {
+            "connectionName": "shared_sharepointonline",
+            "operationId": "PatchItem",
+            "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline"
+           },
+           "parameters": {
+            "dataset": "https://contoso.sharepoint.com",
+            "table": "8f72c4db-0782-4096-8bff-d8af08cd7db7",
+            "id": "@body('Create_issue')?['ID']",
+            "item/Title": "@body('Create_issue')?['Title']",
+            "item/IssueKey": "@{concat('ISS-',formatNumber(body('Create_issue')?['ID'],'0000'))}"
+           },
+           "authentication": "@parameters('$authentication')"
+          }
+         },
+         "Id_new": {
+          "type": "SetVariable",
+          "inputs": {
+           "name": "IssueId",
+           "value": "@body('Create_issue')?['ID']"
+          },
+          "runAfter": {
+           "Set_issue_key": [
+            "Succeeded"
+           ]
+          }
+         },
+         "Title_new": {
+          "type": "SetVariable",
+          "inputs": {
+           "name": "IssueTitle",
+           "value": "@body('Create_issue')?['Title']"
+          },
+          "runAfter": {
+           "Id_new": [
+            "Succeeded"
+           ]
+          }
+         },
+         "Key_new": {
+          "type": "SetVariable",
+          "inputs": {
+           "name": "IssueKey",
+           "value": "@{concat('ISS-',formatNumber(body('Create_issue')?['ID'],'0000'))}"
+          },
+          "runAfter": {
+           "Title_new": [
+            "Succeeded"
+           ]
+          }
+         },
+         "Outcome_created": {
+          "type": "SetVariable",
+          "inputs": {
+           "name": "Outcome",
+           "value": "Created issue"
+          },
+          "runAfter": {
+           "Key_new": [
+            "Succeeded"
+           ]
+          }
+         }
+        }
+       },
+       "runAfter": {
+        "Decide": [
+         "Succeeded"
+        ]
+       }
+      },
+      "Set_vars": {
+       "type": "SetVariable",
+       "inputs": {
+        "name": "Notes",
+        "value": "@{concat(if(equals(outputs('AI_ok'),true),'','AI unavailable: code-only fallback used (no AI tasks or draft). '),if(equals(outputs('AI')?['is_issue'],false),'AI suggests this is not an issue. ',''),if(greater(length(coalesce(outputs('AI')?['suggested_done_task_keys'],createArray())),0),concat('AI suggests done: ',join(outputs('AI')?['suggested_done_task_keys'],', '),' (send [done KEY] to confirm). '),''))}"
+       },
+       "runAfter": {
+        "Has_existing": [
+         "Succeeded"
+        ]
+       }
+      },
+      "Tasks_from_email": {
+       "type": "Foreach",
+       "runAfter": {
+        "Set_vars": [
+         "Succeeded"
+        ]
+       },
+       "foreach": "@coalesce(outputs('AI')?['action_items'],createArray())",
+       "runtimeConfiguration": {
+        "concurrency": {
+         "repetitions": 1
+        }
+       },
+       "actions": {
+        "Task_text": {
+         "type": "Compose",
+         "inputs": "@{substring(trim(coalesce(item()?['text'],'')),0,min(length(trim(coalesce(item()?['text'],''))),250))}",
+         "runAfter": {}
+        },
+        "Norm": {
+         "type": "Compose",
+         "inputs": "@{replace(replace(replace(replace(replace(replace(replace(toLower(outputs('Task_text')),' ',''),'.',''),',',''),'''',''),'-',''),':',''),'\"','')}",
+         "runAfter": {
+          "Task_text": [
+           "Succeeded"
+          ]
+         }
+        },
+        "Text_key": {
+         "type": "Compose",
+         "inputs": "@{concat(variables('IssueKey'),'|',substring(outputs('Norm'),0,min(length(outputs('Norm')),200)))}",
+         "runAfter": {
+          "Norm": [
+           "Succeeded"
+          ]
+         }
+        },
+        "Due_raw": {
+         "type": "Compose",
+         "inputs": "@{trim(coalesce(item()?['due_date'],''))}",
+         "runAfter": {
+          "Text_key": [
+           "Succeeded"
+          ]
+         }
+        },
+        "Due_shape": {
+         "type": "Compose",
+         "inputs": "@and(equals(length(outputs('Due_raw')),10),contains('0123456789',substring(concat(outputs('Due_raw'),'xxxxxxxxxx'),0,1)),contains('0123456789',substring(concat(outputs('Due_raw'),'xxxxxxxxxx'),1,1)),contains('0123456789',substring(concat(outputs('Due_raw'),'xxxxxxxxxx'),2,1)),contains('0123456789',substring(concat(outputs('Due_raw'),'xxxxxxxxxx'),3,1)),contains('0123456789',substring(concat(outputs('Due_raw'),'xxxxxxxxxx'),5,1)),contains('0123456789',substring(concat(outputs('Due_raw'),'xxxxxxxxxx'),6,1)),contains('0123456789',substring(concat(outputs('Due_raw'),'xxxxxxxxxx'),8,1)),contains('0123456789',substring(concat(outputs('Due_raw'),'xxxxxxxxxx'),9,1)),equals(substring(concat(outputs('Due_raw'),'xxxxxxxxxx'),4,1),'-'),equals(substring(concat(outputs('Due_raw'),'xxxxxxxxxx'),7,1),'-'))",
+         "runAfter": {
+          "Due_raw": [
+           "Succeeded"
+          ]
+         }
+        },
+        "Due_safe": {
+         "type": "Compose",
+         "inputs": "@{if(equals(outputs('Due_shape'),true),outputs('Due_raw'),'2000-01-01')}",
+         "runAfter": {
+          "Due_shape": [
+           "Succeeded"
+          ]
+         }
+        },
+        "Due_valid": {
+         "type": "Compose",
+         "inputs": "@and(equals(outputs('Due_shape'),true),greaterOrEquals(int(substring(outputs('Due_safe'),5,2)),1),lessOrEquals(int(substring(outputs('Due_safe'),5,2)),12),greaterOrEquals(int(substring(outputs('Due_safe'),8,2)),1),lessOrEquals(int(substring(outputs('Due_safe'),8,2)),if(equals(min(max(int(substring(outputs('Due_safe'),5,2)),1),12),2),if(equals(mod(int(substring(outputs('Due_safe'),0,4)),4),0),29,28),int(substring('312831303130313130313031',mul(sub(min(max(int(substring(outputs('Due_safe'),5,2)),1),12),1),2),2)))))",
+         "runAfter": {
+          "Due_safe": [
+           "Succeeded"
+          ]
+         }
+        },
+        "Due": {
+         "type": "Compose",
+         "inputs": "@if(and(equals(outputs('Due_valid'),true),greaterOrEquals(ticks(if(equals(outputs('Due_valid'),true),outputs('Due_safe'),formatDateTime(outputs('Msg')?['received'],'yyyy-MM-dd'))),ticks(addDays(outputs('Msg')?['received'],-1))),lessOrEquals(ticks(if(equals(outputs('Due_valid'),true),outputs('Due_safe'),formatDateTime(outputs('Msg')?['received'],'yyyy-MM-dd'))),ticks(addDays(outputs('Msg')?['received'],400)))),outputs('Due_safe'),null)",
+         "runAfter": {
+          "Due_valid": [
+           "Succeeded"
+          ]
+         }
+        },
+        "Find_dupe": {
+         "type": "OpenApiConnection",
+         "runAfter": {
+          "Due": [
+           "Succeeded"
+          ]
+         },
+         "inputs": {
+          "host": {
+           "connectionName": "shared_sharepointonline",
+           "operationId": "GetItems",
+           "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline"
+          },
+          "parameters": {
+           "dataset": "https://contoso.sharepoint.com",
+           "table": "6651bc96-0126-4c28-9e6c-47b42b45eca9",
+           "$filter": "TextKey eq '@{outputs('Text_key')}'",
+           "$top": 1
+          },
+          "authentication": "@parameters('$authentication')"
+         }
+        },
+        "Is_new_task": {
+         "type": "If",
+         "expression": {
+          "and": [
+           {
+            "equals": [
+             "@length(body('Find_dupe')?['value'])",
+             0
+            ]
+           },
+           {
+            "greater": [
+             "@length(outputs('Task_text'))",
+             0
+            ]
+           }
+          ]
+         },
+         "actions": {
+          "Create_task": {
+           "type": "OpenApiConnection",
+           "runAfter": {},
+           "inputs": {
+            "host": {
+             "connectionName": "shared_sharepointonline",
+             "operationId": "PostItem",
+             "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline"
+            },
+            "parameters": {
+             "dataset": "https://contoso.sharepoint.com",
+             "table": "6651bc96-0126-4c28-9e6c-47b42b45eca9",
+             "item/Title": "@outputs('Task_text')",
+             "item/IssueKey": "@variables('IssueKey')",
+             "item/TextKey": "@outputs('Text_key')",
+             "item/TaskStatus/Value": "Open",
+             "item/TaskOwner": "@{if(contains(createArray('us','them'),toLower(coalesce(item()?['owner'],''))),toLower(item()?['owner']),'us')}",
+             "item/DueDate": "@outputs('Due')",
+             "item/OpenedAt": "@outputs('Msg')?['received']",
+             "item/OpenedByMessageId": "@outputs('Msg')?['id']",
+             "item/LastEventAt": "@outputs('Msg')?['received']"
+            },
+            "authentication": "@parameters('$authentication')"
+           }
+          },
+          "Set_task_key": {
+           "type": "OpenApiConnection",
+           "runAfter": {
+            "Create_task": [
+             "Succeeded"
+            ]
+           },
+           "inputs": {
+            "host": {
+             "connectionName": "shared_sharepointonline",
+             "operationId": "PatchItem",
+             "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline"
+            },
+            "parameters": {
+             "dataset": "https://contoso.sharepoint.com",
+             "table": "6651bc96-0126-4c28-9e6c-47b42b45eca9",
+             "id": "@body('Create_task')?['ID']",
+             "item/Title": "@body('Create_task')?['Title']",
+             "item/TaskKey": "@{concat('TSK-',formatNumber(body('Create_task')?['ID'],'0000'))}"
+            },
+            "authentication": "@parameters('$authentication')"
+           }
+          },
+          "Event_opened": {
+           "type": "OpenApiConnection",
+           "runAfter": {
+            "Set_task_key": [
+             "Succeeded"
+            ]
+           },
+           "inputs": {
+            "host": {
+             "connectionName": "shared_sharepointonline",
+             "operationId": "PostItem",
+             "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline"
+            },
+            "parameters": {
+             "dataset": "https://contoso.sharepoint.com",
+             "table": "15cb57cd-a91a-4f50-92f7-1a8fc9379c57",
+             "item/Title": "@outputs('Task_text')",
+             "item/TaskKey": "@{concat('TSK-',formatNumber(body('Create_task')?['ID'],'0000'))}",
+             "item/IssueKey": "@variables('IssueKey')",
+             "item/EventType/Value": "Opened",
+             "item/SourceMessageId": "@outputs('Msg')?['id']",
+             "item/EventAt": "@outputs('Msg')?['received']",
+             "item/DueDate": "@outputs('Due')",
+             "item/Note": "Candidate action item from the AI; opened by code after de-duplication"
+            },
+            "authentication": "@parameters('$authentication')"
+           }
+          },
+          "Count_opened": {
+           "type": "IncrementVariable",
+           "inputs": {
+            "name": "TasksOpened",
+            "value": 1
+           },
+           "runAfter": {
+            "Event_opened": [
+             "Succeeded"
+            ]
+           }
+          }
+         },
+         "else": {
+          "actions": {}
+         },
+         "runAfter": {
+          "Find_dupe": [
+           "Succeeded"
+          ]
+         }
+        }
+       }
+      },
+      "Log_processed": {
+       "type": "OpenApiConnection",
+       "runAfter": {
+        "Tasks_from_email": [
+         "Succeeded"
+        ]
+       },
+       "inputs": {
+        "host": {
+         "connectionName": "shared_sharepointonline",
+         "operationId": "PostItem",
+         "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline"
+        },
+        "parameters": {
+         "dataset": "https://contoso.sharepoint.com",
+         "table": "51800b31-8d44-4beb-a584-d03b780b99b1",
+         "item/Title": "@outputs('Msg')?['subject']",
+         "item/MessageId": "@outputs('Msg')?['id']",
+         "item/ConversationId": "@outputs('Msg')?['conversationId']",
+         "item/FromAddress": "@outputs('Msg')?['from']",
+         "item/ReceivedAt": "@outputs('Msg')?['received']",
+         "item/IssueKey": "@variables('IssueKey')",
+         "item/Outcome/Value": "@variables('Outcome')",
+         "item/TasksOpened": "@variables('TasksOpened')",
+         "item/TasksClosed": "@variables('TasksClosed')",
+         "item/Notes": "@variables('Notes')"
+        },
+        "authentication": "@parameters('$authentication')"
+       }
+      }
+     },
+     "runAfter": {
+      "If_ignored": [
+       "Succeeded"
+      ]
+     }
+    },
+    "Should_draft": {
+     "type": "If",
+     "expression": {
+      "and": [
+       {
+        "greater": [
+         "@variables('IssueId')",
+         0
+        ]
+       },
+       {
+        "not": [
+         {
+          "equals": [
+           "@empty(coalesce(outputs('AI')?['draft_reply'],''))",
+           true
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     "actions": {
+      "Draft_body": {
+       "type": "Compose",
+       "inputs": {
+        "comment": "@outputs('AI')?['draft_reply']"
+       },
+       "runAfter": {}
+      },
+      "Create_draft_reply": {
+       "type": "OpenApiConnection",
+       "runAfter": {
+        "Draft_body": [
+         "Succeeded"
+        ]
+       },
+       "inputs": {
+        "host": {
+         "connectionName": "shared_office365",
+         "operationId": "HttpRequest",
+         "apiId": "/providers/Microsoft.PowerApps/apis/shared_office365"
+        },
+        "parameters": {
+         "Uri": "https://graph.microsoft.com/v1.0/me/messages/@{outputs('Msg')?['id']}/createReply",
+         "Method": "POST",
+         "Body": "@{string(outputs('Draft_body'))}",
+         "ContentType": "application/json"
+        },
+        "authentication": "@parameters('$authentication')"
+       }
+      },
+      "Mark_drafted": {
+       "type": "OpenApiConnection",
+       "runAfter": {
+        "Create_draft_reply": [
+         "Succeeded"
+        ]
+       },
+       "inputs": {
+        "host": {
+         "connectionName": "shared_sharepointonline",
+         "operationId": "PatchItem",
+         "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline"
+        },
+        "parameters": {
+         "dataset": "https://contoso.sharepoint.com",
+         "table": "8f72c4db-0782-4096-8bff-d8af08cd7db7",
+         "id": "@variables('IssueId')",
+         "item/Title": "@variables('IssueTitle')",
+         "item/LastDraftAt": "@utcNow()"
+        },
+        "authentication": "@parameters('$authentication')"
+       }
+      }
+     },
+     "else": {
+      "actions": {}
+     },
+     "runAfter": {
+      "Process": [
+       "Succeeded"
+      ]
+     }
+    },
+    "On_error": {
+     "type": "Scope",
+     "runAfter": {
+      "Process": [
+       "Failed",
+       "TimedOut"
+      ]
+     },
+     "actions": {
+      "Note_error": {
+       "type": "SetVariable",
+       "inputs": {
+        "name": "Notes",
+        "value": "@{substring(string(result('Process')),0,min(length(string(result('Process'))),4000))}"
+       },
+       "runAfter": {}
+      },
+      "Log_error": {
+       "type": "OpenApiConnection",
+       "runAfter": {
+        "Note_error": [
+         "Succeeded"
+        ]
+       },
+       "inputs": {
+        "host": {
+         "connectionName": "shared_sharepointonline",
+         "operationId": "PostItem",
+         "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline"
+        },
+        "parameters": {
+         "dataset": "https://contoso.sharepoint.com",
+         "table": "51800b31-8d44-4beb-a584-d03b780b99b1",
+         "item/Title": "@outputs('Msg')?['subject']",
+         "item/MessageId": "@outputs('Msg')?['id']",
+         "item/ConversationId": "@outputs('Msg')?['conversationId']",
+         "item/FromAddress": "@outputs('Msg')?['from']",
+         "item/ReceivedAt": "@outputs('Msg')?['received']",
+         "item/IssueKey": "@variables('IssueKey')",
+         "item/Outcome/Value": "Error",
+         "item/TasksOpened": "@variables('TasksOpened')",
+         "item/TasksClosed": "@variables('TasksClosed')",
+         "item/Notes": "@variables('Notes')"
+        },
+        "authentication": "@parameters('$authentication')"
+       }
+      },
+      "Fail_run": {
+       "type": "Terminate",
+       "runAfter": {
+        "Log_error": [
+         "Succeeded"
+        ]
+       },
+       "inputs": {
+        "runStatus": "Failed",
+        "runError": {
+         "message": "Processing failed; logged to Email Log as Error."
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "templateName": ""
+ },
+ "schemaVersion": "1.0.0.0"
+}

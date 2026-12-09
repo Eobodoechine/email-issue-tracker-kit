@@ -1,0 +1,55 @@
+{
+ "id": "G067_html_clean_baseline",
+ "title": "html clean baseline",
+ "slices": [
+  "html_footer"
+ ],
+ "known_failure": false,
+ "known_failure_reason": "",
+ "label_note": "HTML without false triggers already gives the right answer.",
+ "email": {
+  "id": "msg-067",
+  "conversationId": "conv-067",
+  "subject": "Signed copy",
+  "from": "lou.avery@example.com",
+  "received": "2026-12-09T06:53:00Z",
+  "body": "<p>Please send the signed agreement by <b>Friday</b>.</p>"
+ },
+ "existing_issue": null,
+ "claim_row": null,
+ "ai": {
+  "status": "Succeeded",
+  "structuredOutput": {
+   "title": "Send signed agreement",
+   "action_items": [
+    {
+     "text": "Send signed agreement",
+     "owner": "us",
+     "due_date": ""
+    }
+   ]
+  }
+ },
+ "expected": {
+  "route": "created",
+  "tag": "NONE",
+  "command": {
+   "kind": "none",
+   "num": "",
+   "allowed": false
+  },
+  "category": "Legal",
+  "priority": "Medium",
+  "status": "New",
+  "title": "Send signed agreement",
+  "count_increment": 1,
+  "ai_status": "ok",
+  "kept_action_items": 1,
+  "task_keys": [
+   "ISS-NEW|sendsignedagreement"
+  ],
+  "due_dates": [
+   null
+  ]
+ }
+}

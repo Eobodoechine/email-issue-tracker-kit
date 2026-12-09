@@ -1,0 +1,83 @@
+{
+ "id": "G061_dates_leap_and_zero",
+ "title": "dates leap and zero",
+ "slices": [
+  "dates"
+ ],
+ "known_failure": false,
+ "known_failure_reason": "",
+ "label_note": "",
+ "email": {
+  "id": "msg-061",
+  "conversationId": "conv-061",
+  "subject": "Task list",
+  "from": "gia.holt@example.com",
+  "received": "2027-02-27T12:00:00Z",
+  "body": "Action items for the week (dates_leap_and_zero)."
+ },
+ "existing_issue": null,
+ "claim_row": null,
+ "ai": {
+  "status": "Succeeded",
+  "structuredOutput": {
+   "title": "Task list",
+   "action_items": [
+    {
+     "text": "Due check 1",
+     "owner": "us",
+     "due_date": "2028-02-29"
+    },
+    {
+     "text": "Due check 2",
+     "owner": "us",
+     "due_date": "2027-02-29"
+    },
+    {
+     "text": "Due check 3",
+     "owner": "us",
+     "due_date": "2027-02-28"
+    },
+    {
+     "text": "Due check 4",
+     "owner": "us",
+     "due_date": "2027-00-10"
+    },
+    {
+     "text": "Due check 5",
+     "owner": "us",
+     "due_date": "2027-03-00"
+    }
+   ]
+  }
+ },
+ "expected": {
+  "route": "created",
+  "tag": "NONE",
+  "command": {
+   "kind": "none",
+   "num": "",
+   "allowed": false
+  },
+  "category": "Other",
+  "priority": "Medium",
+  "status": "New",
+  "title": "Task list",
+  "count_increment": 1,
+  "ai_status": "ok",
+  "kept_action_items": 5,
+  "task_keys": [
+   "ISS-NEW|duecheck1",
+   "ISS-NEW|duecheck2",
+   "ISS-NEW|duecheck3",
+   "ISS-NEW|duecheck4",
+   "ISS-NEW|duecheck5"
+  ],
+  "due_dates": [
+   "2028-02-29",
+   null,
+   "2027-02-28",
+   null,
+   null
+  ]
+ }
+}

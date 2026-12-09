@@ -1,0 +1,45 @@
+{
+ "id": "G043_hostile_tag_empty",
+ "title": "hostile tag empty",
+ "slices": [
+  "hostile"
+ ],
+ "known_failure": false,
+ "known_failure_reason": "",
+ "label_note": "",
+ "email": {
+  "id": "msg-043",
+  "conversationId": "conv-043",
+  "subject": "[ISS-] hello",
+  "from": "tess.wood@example.com",
+  "received": "2026-12-09T06:53:00Z",
+  "body": "Hello there."
+ },
+ "existing_issue": null,
+ "claim_row": null,
+ "ai": {
+  "status": "Succeeded",
+  "structuredOutput": {
+   "title": "Hello",
+   "action_items": []
+  }
+ },
+ "expected": {
+  "route": "created",
+  "tag": "NONE",
+  "command": {
+   "kind": "none",
+   "num": "",
+   "allowed": false
+  },
+  "category": "Other",
+  "priority": "Medium",
+  "status": "New",
+  "title": "Hello",
+  "count_increment": 1,
+  "ai_status": "ok",
+  "kept_action_items": 0,
+  "task_keys": [],
+  "due_dates": []
+ }
+}

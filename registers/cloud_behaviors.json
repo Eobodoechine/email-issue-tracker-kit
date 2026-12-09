@@ -1,0 +1,1582 @@
+{
+ "_doc": "What the Power Automate cloud really does with each expression function the generated flows use. expr_eval.py is a stand-in for the cloud: the gate (python3 cloud_behaviors.py) fails if a used function has no entry here or if the evaluator disagrees with a recorded cloud result. Cases without 'cloud' are not yet observed: 'python3 cloud_behaviors.py --probe' builds a flow that records them on a tenant, and '--record' writes the results back. The cloud is the truth; when they disagree, fix expr_eval.py.",
+ "context_functions": [
+  "outputs",
+  "body",
+  "item",
+  "items",
+  "variables",
+  "parameters",
+  "triggeroutputs",
+  "actions",
+  "result",
+  "workflow"
+ ],
+ "cases": [
+  {
+   "id": "R1",
+   "fn": "replace",
+   "expr": "replace('aAa','a','x')",
+   "why": "case rule of replace (keyword cleanup, 381 uses)",
+   "cloud": {
+    "ok": "xAx"
+   },
+   "evidence": "trial probe 2026-12-09 (probes/results/cloud_probe_2026-12-09.json, hash 1afda875e4efc087)"
+  },
+  {
+   "id": "R2",
+   "fn": "replace",
+   "expr": "replace('','a','x')",
+   "why": "empty input",
+   "cloud": {
+    "ok": ""
+   },
+   "evidence": "trial probe 2026-12-09 (probes/results/cloud_probe_2026-12-09.json, hash 1afda875e4efc087)"
+  },
+  {
+   "id": "R3",
+   "fn": "replace",
+   "expr": "replace('abc','','x')",
+   "why": "empty search text",
+   "cloud": {
+    "error": "replace: The value cannot be an empty string (Parameter 'oldValue')"
+   },
+   "evidence": "trial probe 2026-12-09 (probes/results/cloud_probe_2026-12-09.json, hash 1afda875e4efc087)"
+  },
+  {
+   "id": "R4",
+   "fn": "replace",
+   "expr": "replace('a.b','.','')",
+   "why": "delete a character",
+   "cloud": {
+    "ok": "ab"
+   },
+   "evidence": "trial probe 2026-12-09 (probes/results/cloud_probe_2026-12-09.json, hash 1afda875e4efc087)"
+  },
+  {
+   "id": "T1",
+   "fn": "trim",
+   "expr": "trim('  a  ')",
+   "why": "spaces",
+   "cloud": {
+    "ok": "a"
+   },
+   "evidence": "trial probe 2026-12-09 (probes/results/cloud_probe_2026-12-09.json, hash 1afda875e4efc087)"
+  },
+  {
+   "id": "T2",
+   "fn": "trim",
+   "expr": "trim(concat(decodeUriComponent('%0A'),' a ',decodeUriComponent('%09')))",
+   "why": "newline and tab",
+   "cloud": {
+    "ok": "a"
+   },
+   "evidence": "trial probe 2026-12-09 (probes/results/cloud_probe_2026-12-09.json, hash 1afda875e4efc087)"
+  },
+  {
+   "id": "T3",
+   "fn": "trim",
+   "expr": "length(trim(decodeUriComponent('%C2%A0x%C2%A0')))",
+   "why": "non-breaking space (common in Outlook bodies)",
+   "cloud": {
+    "ok": 1
+   },
+   "evidence": "trial probe 2026-12-09 (probes/results/cloud_probe_2026-12-09.json, hash 1afda875e4efc087)"
+  },
+  {
+   "id": "T4",
+   "fn": "trim",
+   "expr": "trim(null)",
+   "why": "null input",
+   "cloud": {
+    "error": "trim: the provided parameters are not valid (null)"
+   },
+   "evidence": "trial probe 2026-12-09 (probes/results/cloud_probe_2026-12-09.json, hash 1afda875e4efc087)"
+  },
+  {
+   "id": "LO1",
+   "fn": "tolower",
+   "expr": "toLower(decodeUriComponent('%C3%80B'))",
+   "why": "accented capital",
+   "cloud": {
+    "ok": "àb"
+   },
+   "evidence": "trial probe 2026-12-09 (probes/results/cloud_probe_2026-12-09.json, hash 1afda875e4efc087)"
+  },
+  {
+   "id": "LO2",
+   "fn": "tolower",
+   "expr": "toLower(null)",
+   "why": "null input",
+   "cloud": {
+    "error": "toLower expects a string; got Null"
+   },
+   "evidence": "trial probe 2026-12-09 (probes/results/cloud_probe_2026-12-09.json, hash 1afda875e4efc087)"
+  },
+  {
+   "id": "UP1",
+   "fn": "toupper",
+   "expr": "toUpper('ab')",
+   "why": "basic",
+   "cloud": {
+    "ok": "AB"
+   },
+   "evidence": "trial probe 2026-12-09 (probes/results/cloud_probe_2026-12-09.json, hash 1afda875e4efc087)"
+  },
+  {
+   "id": "L1",
+   "fn": "length",
+   "expr": "length('')",
+   "why": "empty text",
+   "cloud": {
+    "ok": 0
+   },
+   "evidence": "trial probe 2026-12-09 (probes/results/cloud_probe_2026-12-09.json, hash 1afda875e4efc087)"
+  },
+  {
+   "id": "L2",
+   "fn": "length",
+   "expr": "length(null)",
+   "why": "null input",
+   "cloud": {
+    "error": "length expects an array or a string; got Null"
+   },
+   "evidence": "trial probe 2026-12-09 (probes/results/cloud_probe_2026-12-09.json, hash 1afda875e4efc087)"
+  },
+  {
+   "id": "L3",
+   "fn": "length",
+   "expr": "length(decodeUriComponent('%F0%9F%98%80'))",
+   "why": "emoji: UTF-16 units or code points (all text cuts depend on it)",
+   "cloud": {
+    "ok": 2
+   },
+   "evidence": "trial probe 2026-12-09 (probes/results/cloud_probe_2026-12-09.json, hash 1afda875e4efc087)"
+  },
+  {
+   "id": "L4",
+   "fn": "length",
+   "expr": "length(createArray(1,2))",
+   "why": "array",
+   "cloud": {
+    "ok": 2
+   },
+   "evidence": "trial probe 2026-12-09 (probes/results/cloud_probe_2026-12-09.json, hash 1afda875e4efc087)"
+  },
+  {
+   "id": "L5",
+   "fn": "length",
+   "expr": "length(json('{\"a\":1,\"b\":2}'))",
+   "why": "object",
+   "cloud": {
+    "error": "length expects an array or a string; got Object"
+   },
+   "evidence": "trial probe 2026-12-09 (probes/results/cloud_probe_2026-12-09.json, hash 1afda875e4efc087)"
+  },
+  {
+   "id": "CC1",
+   "fn": "concat",
+   "expr": "concat('a',1,true)",
+   "why": "non-text arguments",
+   "cloud": {
+    "ok": "a1True"
+   },
+   "evidence": "trial probe 2026-12-09 (probes/results/cloud_probe_2026-12-09.json, hash 1afda875e4efc087)"
+  },
+  {
+   "id": "CC2",
+   "fn": "concat",
+   "expr": "concat('a',null,'b')",
+   "why": "null argument",
+   "cloud": {
+    "ok": "ab"
+   },
+   "evidence": "trial probe 2026-12-09 (probes/results/cloud_probe_2026-12-09.json, hash 1afda875e4efc087)"
+  },
+  {
+   "id": "CC3",
+   "fn": "concat",
+   "expr": "concat('a',createArray(1))",
+   "why": "array argument",
+   "cloud": {
+    "ok": "a[1]"
+   },
+   "evidence": "trial probe 2026-12-09 (probes/results/cloud_probe_2026-12-09.json, hash 1afda875e4efc087)"
+  },
+  {
+   "id": "SU1",
+   "fn": "substring",
+   "expr": "substring('abc',3,0)",
+   "why": "start = length",
+   "cloud": {
+    "error": "start index out of range"
+   },
+   "evidence": "LIVE_TEST_LOG row 16 (probes/probe_att.py, trial tenant)"
+  },
+  {
+   "id": "SU2",
+   "fn": "substring",
+   "expr": "substring('',0,0)",
+   "why": "empty text",
+   "cloud": {
+    "error": "start index out of range"
+   },
+   "evidence": "LIVE_TEST_LOG row 16 (probes/probe_att.py, trial tenant)"
+  },
+  {
+   "id": "SU3",
+   "fn": "substring",
+   "expr": "substring('abc',3)",
+   "why": "start = length, no length",
+   "cloud": {
+    "error": "start index out of range"
+   },
+   "evidence": "LIVE_TEST_LOG row 16 (probes/probe_att.py, trial tenant)"
+  },
+  {
+   "id": "SU4",
+   "fn": "substring",
+   "expr": "substring('abc',2,1)",
+   "why": "last character",
+   "cloud": {
+    "ok": "c"
+   },
+   "evidence": "LIVE_TEST_LOG row 16 (probes/probe_att.py, trial tenant)"
+  },
+  {
+   "id": "SU5",
+   "fn": "substring",
+   "expr": "substring('abc',1)",
+   "why": "no length",
+   "cloud": {
+    "ok": "bc"
+   },
+   "evidence": "trial probe 2026-12-09 (probes/results/cloud_probe_2026-12-09.json, hash 1afda875e4efc087)"
+  },
+  {
+   "id": "SU6",
+   "fn": "substring",
+   "expr": "substring('abc',0,5)",
+   "why": "length past the end",
+   "cloud": {
+    "error": "substring parameters are out of range"
+   },
+   "evidence": "trial probe 2026-12-09 (probes/results/cloud_probe_2026-12-09.json, hash 1afda875e4efc087)"
+  },
+  {
+   "id": "TK1",
+   "fn": "take",
+   "expr": "take('',5)",
+   "why": "empty text",
+   "cloud": {
+    "ok": ""
+   },
+   "evidence": "LIVE_TEST_LOG row 16 (probes/probe_att.py, trial tenant)"
+  },
+  {
+   "id": "TK2",
+   "fn": "take",
+   "expr": "take('abcdef',2)",
+   "why": "basic",
+   "cloud": {
+    "ok": "ab"
+   },
+   "evidence": "LIVE_TEST_LOG row 16 (probes/probe_att.py, trial tenant)"
+  },
+  {
+   "id": "TK3",
+   "fn": "take",
+   "expr": "take('abc',0)",
+   "why": "zero",
+   "cloud": {
+    "ok": ""
+   },
+   "evidence": "trial probe 2026-12-09 (probes/results/cloud_probe_2026-12-09.json, hash 1afda875e4efc087)"
+  },
+  {
+   "id": "TK4",
+   "fn": "take",
+   "expr": "take('abc',-1)",
+   "why": "negative count",
+   "cloud": {
+    "error": "take: count must be a positive integer; got -1"
+   },
+   "evidence": "trial probe 2026-12-09 (probes/results/cloud_probe_2026-12-09.json, hash 1afda875e4efc087)"
+  },
+  {
+   "id": "TK5",
+   "fn": "take",
+   "expr": "take(null,2)",
+   "why": "null input",
+   "cloud": {
+    "error": "take expects an array or a string; got Null"
+   },
+   "evidence": "trial probe 2026-12-09 (probes/results/cloud_probe_2026-12-09.json, hash 1afda875e4efc087)"
+  },
+  {
+   "id": "TK6",
+   "fn": "take",
+   "expr": "take(createArray(1,2,3),2)",
+   "why": "array",
+   "cloud": {
+    "ok": [
+     1,
+     2
+    ]
+   },
+   "evidence": "trial probe 2026-12-09 (probes/results/cloud_probe_2026-12-09.json, hash 1afda875e4efc087)"
+  },
+  {
+   "id": "TK7",
+   "fn": "take",
+   "expr": "length(take(concat('a',decodeUriComponent('%F0%9F%98%80')),2))",
+   "why": "cut inside an emoji",
+   "cloud": {
+    "ok": 2
+   },
+   "evidence": "trial probe 2026-12-09 (probes/results/cloud_probe_2026-12-09.json, hash 1afda875e4efc087)"
+  },
+  {
+   "id": "SK1",
+   "fn": "skip",
+   "expr": "skip('abc',5)",
+   "why": "past the end",
+   "cloud": {
+    "ok": ""
+   },
+   "evidence": "trial probe 2026-12-09 (probes/results/cloud_probe_2026-12-09.json, hash 1afda875e4efc087)"
+  },
+  {
+   "id": "SK2",
+   "fn": "skip",
+   "expr": "skip(createArray(1,2),1)",
+   "why": "array",
+   "cloud": {
+    "ok": [
+     2
+    ]
+   },
+   "evidence": "trial probe 2026-12-09 (probes/results/cloud_probe_2026-12-09.json, hash 1afda875e4efc087)"
+  },
+  {
+   "id": "SP1",
+   "fn": "split",
+   "expr": "split('a;;b',';')",
+   "why": "empty middle part",
+   "cloud": {
+    "ok": [
+     "a",
+     "",
+     "b"
+    ]
+   },
+   "evidence": "trial probe 2026-12-09 (probes/results/cloud_probe_2026-12-09.json, hash 1afda875e4efc087)"
+  },
+  {
+   "id": "SP2",
+   "fn": "split",
+   "expr": "split('',';')",
+   "why": "empty text",
+   "cloud": {
+    "ok": [
+     ""
+    ]
+   },
+   "evidence": "trial probe 2026-12-09 (probes/results/cloud_probe_2026-12-09.json, hash 1afda875e4efc087)"
+  },
+  {
+   "id": "SP3",
+   "fn": "split",
+   "expr": "split('a, b;c',', ')",
+   "why": "two-character delimiter: whole string or character set",
+   "cloud": {
+    "ok": [
+     "a",
+     "b;c"
+    ]
+   },
+   "evidence": "trial probe 2026-12-09 (probes/results/cloud_probe_2026-12-09.json, hash 1afda875e4efc087)"
+  },
+  {
+   "id": "SP4",
+   "fn": "split",
+   "expr": "split('abc','')",
+   "why": "empty delimiter",
+   "cloud": {
+    "ok": [
+     "abc"
+    ]
+   },
+   "evidence": "trial probe 2026-12-09 (probes/results/cloud_probe_2026-12-09.json, hash 1afda875e4efc087)"
+  },
+  {
+   "id": "J1",
+   "fn": "join",
+   "expr": "join(createArray('a',1,true),';')",
+   "why": "non-text elements",
+   "cloud": {
+    "ok": "a;1;True"
+   },
+   "evidence": "trial probe 2026-12-09 (probes/results/cloud_probe_2026-12-09.json, hash 1afda875e4efc087)"
+  },
+  {
+   "id": "J2",
+   "fn": "join",
+   "expr": "join(createArray(),',')",
+   "why": "empty array",
+   "cloud": {
+    "error": "createArray() with no arguments is refused: expects a comma separated list of parameters"
+   },
+   "evidence": "trial probe 2026-12-09 (probes/results/cloud_probe_2026-12-09.json, hash 1afda875e4efc087)"
+  },
+  {
+   "id": "IX1",
+   "fn": "indexof",
+   "expr": "indexOf('ABC','b')",
+   "why": "case rule",
+   "cloud": {
+    "ok": 1
+   },
+   "evidence": "trial probe 2026-12-09 (probes/results/cloud_probe_2026-12-09.json, hash 1afda875e4efc087)"
+  },
+  {
+   "id": "IX2",
+   "fn": "indexof",
+   "expr": "indexOf('abc','')",
+   "why": "empty search",
+   "cloud": {
+    "ok": 0
+   },
+   "evidence": "trial probe 2026-12-09 (probes/results/cloud_probe_2026-12-09.json, hash 1afda875e4efc087)"
+  },
+  {
+   "id": "IX3",
+   "fn": "indexof",
+   "expr": "indexOf('abc','z')",
+   "why": "absent",
+   "cloud": {
+    "ok": -1
+   },
+   "evidence": "trial probe 2026-12-09 (probes/results/cloud_probe_2026-12-09.json, hash 1afda875e4efc087)"
+  },
+  {
+   "id": "LX1",
+   "fn": "lastindexof",
+   "expr": "lastIndexOf('abcABC','b')",
+   "why": "case rule",
+   "cloud": {
+    "ok": 4
+   },
+   "evidence": "trial probe 2026-12-09 (probes/results/cloud_probe_2026-12-09.json, hash 1afda875e4efc087)"
+  },
+  {
+   "id": "S1",
+   "fn": "startswith",
+   "expr": "startsWith('Hello','he')",
+   "why": "case rule (subject prefixes, 73 uses)",
+   "cloud": {
+    "ok": true
+   },
+   "evidence": "trial probe 2026-12-09 (probes/results/cloud_probe_2026-12-09.json, hash 1afda875e4efc087)"
+  },
+  {
+   "id": "S2",
+   "fn": "startswith",
+   "expr": "startsWith('abc','')",
+   "why": "empty prefix",
+   "cloud": {
+    "ok": true
+   },
+   "evidence": "trial probe 2026-12-09 (probes/results/cloud_probe_2026-12-09.json, hash 1afda875e4efc087)"
+  },
+  {
+   "id": "S3",
+   "fn": "startswith",
+   "expr": "startsWith(null,'a')",
+   "why": "null input",
+   "cloud": {
+    "error": "startsWith expects a string; got Null"
+   },
+   "evidence": "trial probe 2026-12-09 (probes/results/cloud_probe_2026-12-09.json, hash 1afda875e4efc087)"
+  },
+  {
+   "id": "EW1",
+   "fn": "endswith",
+   "expr": "endsWith('Hello','LO')",
+   "why": "case rule",
+   "cloud": {
+    "ok": true
+   },
+   "evidence": "trial probe 2026-12-09 (probes/results/cloud_probe_2026-12-09.json, hash 1afda875e4efc087)"
+  },
+  {
+   "id": "K1",
+   "fn": "contains",
+   "expr": "contains('Hello','hello')",
+   "why": "case rule for text (keyword match, 172 uses)",
+   "cloud": {
+    "ok": false
+   },
+   "evidence": "trial probe 2026-12-09 (probes/results/cloud_probe_2026-12-09.json, hash 1afda875e4efc087)"
+  },
+  {
+   "id": "K2",
+   "fn": "contains",
+   "expr": "contains('abc','')",
+   "why": "empty search",
+   "cloud": {
+    "ok": true
+   },
+   "evidence": "trial probe 2026-12-09 (probes/results/cloud_probe_2026-12-09.json, hash 1afda875e4efc087)"
+  },
+  {
+   "id": "K3",
+   "fn": "contains",
+   "expr": "contains(createArray('A'),'a')",
+   "why": "case rule for arrays",
+   "cloud": {
+    "ok": false
+   },
+   "evidence": "trial probe 2026-12-09 (probes/results/cloud_probe_2026-12-09.json, hash 1afda875e4efc087)"
+  },
+  {
+   "id": "K4",
+   "fn": "contains",
+   "expr": "contains(json('{\"Ab\":1}'),'ab')",
+   "why": "case rule for object keys",
+   "cloud": {
+    "ok": true
+   },
+   "evidence": "trial probe 2026-12-09 (probes/results/cloud_probe_2026-12-09.json, hash 1afda875e4efc087)"
+  },
+  {
+   "id": "K5",
+   "fn": "contains",
+   "expr": "contains(null,'a')",
+   "why": "null input",
+   "cloud": {
+    "error": "contains expects an object, array or string; got Null"
+   },
+   "evidence": "trial probe 2026-12-09 (probes/results/cloud_probe_2026-12-09.json, hash 1afda875e4efc087)"
+  },
+  {
+   "id": "ST1",
+   "fn": "string",
+   "expr": "string(true)",
+   "why": "boolean casing",
+   "cloud": {
+    "ok": "True"
+   },
+   "evidence": "trial probe 2026-12-09 (probes/results/cloud_probe_2026-12-09.json, hash 1afda875e4efc087)"
+  },
+  {
+   "id": "ST2",
+   "fn": "string",
+   "expr": "string(null)",
+   "why": "null",
+   "cloud": {
+    "ok": ""
+   },
+   "evidence": "trial probe 2026-12-09 (probes/results/cloud_probe_2026-12-09.json, hash 1afda875e4efc087)"
+  },
+  {
+   "id": "ST3",
+   "fn": "string",
+   "expr": "string(createArray('a',1))",
+   "why": "array spacing",
+   "cloud": {
+    "ok": "[\"a\",1]"
+   },
+   "evidence": "trial probe 2026-12-09 (probes/results/cloud_probe_2026-12-09.json, hash 1afda875e4efc087)"
+  },
+  {
+   "id": "ST4",
+   "fn": "string",
+   "expr": "string(json('{\"a\":1,\"b\":\"x\"}'))",
+   "why": "object spacing",
+   "cloud": {
+    "ok": "{\"a\":1,\"b\":\"x\"}"
+   },
+   "evidence": "trial probe 2026-12-09 (probes/results/cloud_probe_2026-12-09.json, hash 1afda875e4efc087)"
+  },
+  {
+   "id": "ST5",
+   "fn": "string",
+   "expr": "string(1.5)",
+   "why": "decimal",
+   "cloud": {
+    "ok": "1.5"
+   },
+   "evidence": "trial probe 2026-12-09 (probes/results/cloud_probe_2026-12-09.json, hash 1afda875e4efc087)"
+  },
+  {
+   "id": "ST6",
+   "fn": "string",
+   "expr": "string(div(1,3))",
+   "why": "integer division shown as text",
+   "cloud": {
+    "ok": "0"
+   },
+   "evidence": "trial probe 2026-12-09 (probes/results/cloud_probe_2026-12-09.json, hash 1afda875e4efc087)"
+  },
+  {
+   "id": "D1",
+   "fn": "decodeuricomponent",
+   "expr": "decodeUriComponent('a%20b')",
+   "why": "basic",
+   "cloud": {
+    "ok": "a b"
+   },
+   "evidence": "trial probe 2026-12-09 (probes/results/cloud_probe_2026-12-09.json, hash 1afda875e4efc087)"
+  },
+  {
+   "id": "D2",
+   "fn": "decodeuricomponent",
+   "expr": "decodeUriComponent('100%')",
+   "why": "stray percent sign",
+   "cloud": {
+    "ok": "100%"
+   },
+   "evidence": "trial probe 2026-12-09 (probes/results/cloud_probe_2026-12-09.json, hash 1afda875e4efc087)"
+  },
+  {
+   "id": "D3",
+   "fn": "decodeuricomponent",
+   "expr": "decodeUriComponent('a+b')",
+   "why": "plus sign",
+   "cloud": {
+    "ok": "a b"
+   },
+   "evidence": "trial probe 2026-12-09 (probes/results/cloud_probe_2026-12-09.json, hash 1afda875e4efc087)"
+  },
+  {
+   "id": "EU1",
+   "fn": "encodeuricomponent",
+   "expr": "encodeUriComponent('a b/c?')",
+   "why": "not modelled offline",
+   "offline": false,
+   "cloud": {
+    "ok": "a%20b%2Fc%3F"
+   },
+   "evidence": "trial probe 2026-12-09 (probes/results/cloud_probe_2026-12-09.json, hash 1afda875e4efc087)"
+  },
+  {
+   "id": "B1",
+   "fn": "base64tostring",
+   "expr": "base64ToString('aGk=')",
+   "why": "not modelled offline",
+   "offline": false,
+   "cloud": {
+    "ok": "hi"
+   },
+   "evidence": "trial probe 2026-12-09 (probes/results/cloud_probe_2026-12-09.json, hash 1afda875e4efc087)"
+  },
+  {
+   "id": "BB1",
+   "fn": "base64tobinary",
+   "expr": "string(base64ToBinary('aGk='))",
+   "why": "not modelled offline",
+   "offline": false,
+   "cloud": {
+    "ok": "hi"
+   },
+   "evidence": "trial probe 2026-12-09 (probes/results/cloud_probe_2026-12-09.json, hash 1afda875e4efc087)"
+  },
+  {
+   "id": "GU1",
+   "fn": "guid",
+   "expr": "length(guid())",
+   "why": "not modelled offline",
+   "offline": false,
+   "cloud": {
+    "ok": 36
+   },
+   "evidence": "trial probe 2026-12-09 (probes/results/cloud_probe_2026-12-09.json, hash 1afda875e4efc087)"
+  },
+  {
+   "id": "I1",
+   "fn": "if",
+   "expr": "if(true,'y','n')",
+   "why": "basic",
+   "cloud": {
+    "ok": "y"
+   },
+   "evidence": "trial probe 2026-12-09 (probes/results/cloud_probe_2026-12-09.json, hash 1afda875e4efc087)"
+  },
+  {
+   "id": "I2",
+   "fn": "if",
+   "expr": "if(equals(1,1),'y',string(div(1,0)))",
+   "why": "does if() evaluate the branch it does not take",
+   "cloud": {
+    "ok": "y"
+   },
+   "evidence": "trial probe 2026-12-09 (probes/results/cloud_probe_2026-12-09.json, hash 1afda875e4efc087)"
+  },
+  {
+   "id": "I3",
+   "fn": "if",
+   "expr": "if(json('\"true\"'),1,2)",
+   "why": "text 'true' as a condition",
+   "cloud": {
+    "error": "if expects a boolean first parameter"
+   },
+   "evidence": "trial probe 2026-12-09 (probes/results/cloud_probe_2026-12-09.json, hash 1afda875e4efc087)"
+  },
+  {
+   "id": "A1",
+   "fn": "and",
+   "expr": "and(true,false)",
+   "why": "basic",
+   "cloud": {
+    "ok": false
+   },
+   "evidence": "trial probe 2026-12-09 (probes/results/cloud_probe_2026-12-09.json, hash 1afda875e4efc087)"
+  },
+  {
+   "id": "A2",
+   "fn": "and",
+   "expr": "and(false,equals(div(1,0),0))",
+   "why": "short-circuit",
+   "cloud": {
+    "ok": false
+   },
+   "evidence": "trial probe 2026-12-09 (probes/results/cloud_probe_2026-12-09.json, hash 1afda875e4efc087)"
+  },
+  {
+   "id": "O1",
+   "fn": "or",
+   "expr": "or(false,true)",
+   "why": "basic",
+   "cloud": {
+    "ok": true
+   },
+   "evidence": "trial probe 2026-12-09 (probes/results/cloud_probe_2026-12-09.json, hash 1afda875e4efc087)"
+  },
+  {
+   "id": "O2",
+   "fn": "or",
+   "expr": "or(true,equals(div(1,0),0))",
+   "why": "short-circuit",
+   "cloud": {
+    "ok": true
+   },
+   "evidence": "trial probe 2026-12-09 (probes/results/cloud_probe_2026-12-09.json, hash 1afda875e4efc087)"
+  },
+  {
+   "id": "N1",
+   "fn": "not",
+   "expr": "not(false)",
+   "why": "basic",
+   "cloud": {
+    "ok": true
+   },
+   "evidence": "trial probe 2026-12-09 (probes/results/cloud_probe_2026-12-09.json, hash 1afda875e4efc087)"
+  },
+  {
+   "id": "CO1",
+   "fn": "coalesce",
+   "expr": "coalesce(null,'x')",
+   "why": "null first",
+   "cloud": {
+    "ok": "x"
+   },
+   "evidence": "trial probe 2026-12-09 (probes/results/cloud_probe_2026-12-09.json, hash 1afda875e4efc087)"
+  },
+  {
+   "id": "CO2",
+   "fn": "coalesce",
+   "expr": "coalesce('','x')",
+   "why": "empty text is not null",
+   "cloud": {
+    "ok": ""
+   },
+   "evidence": "trial probe 2026-12-09 (probes/results/cloud_probe_2026-12-09.json, hash 1afda875e4efc087)"
+  },
+  {
+   "id": "CO3",
+   "fn": "coalesce",
+   "expr": "coalesce(null,null)",
+   "why": "all null",
+   "cloud": {
+    "ok": null
+   },
+   "evidence": "trial probe 2026-12-09 (probes/results/cloud_probe_2026-12-09.json, hash 1afda875e4efc087)"
+  },
+  {
+   "id": "CO4",
+   "fn": "coalesce",
+   "expr": "coalesce(createArray(),'x')",
+   "why": "empty array is not null",
+   "cloud": {
+    "error": "createArray() with no arguments is refused: expects a comma separated list of parameters"
+   },
+   "evidence": "trial probe 2026-12-09 (probes/results/cloud_probe_2026-12-09.json, hash 1afda875e4efc087)"
+  },
+  {
+   "id": "EM1",
+   "fn": "empty",
+   "expr": "empty('')",
+   "why": "empty text",
+   "cloud": {
+    "ok": true
+   },
+   "evidence": "trial probe 2026-12-09 (probes/results/cloud_probe_2026-12-09.json, hash 1afda875e4efc087)"
+  },
+  {
+   "id": "EM2",
+   "fn": "empty",
+   "expr": "empty(null)",
+   "why": "null",
+   "cloud": {
+    "ok": true
+   },
+   "evidence": "trial probe 2026-12-09 (probes/results/cloud_probe_2026-12-09.json, hash 1afda875e4efc087)"
+  },
+  {
+   "id": "EM3",
+   "fn": "empty",
+   "expr": "empty(createArray())",
+   "why": "empty array",
+   "cloud": {
+    "error": "createArray() with no arguments is refused: expects a comma separated list of parameters"
+   },
+   "evidence": "trial probe 2026-12-09 (probes/results/cloud_probe_2026-12-09.json, hash 1afda875e4efc087)"
+  },
+  {
+   "id": "EM4",
+   "fn": "empty",
+   "expr": "empty(' ')",
+   "why": "a space",
+   "cloud": {
+    "ok": false
+   },
+   "evidence": "trial probe 2026-12-09 (probes/results/cloud_probe_2026-12-09.json, hash 1afda875e4efc087)"
+  },
+  {
+   "id": "EM5",
+   "fn": "empty",
+   "expr": "empty(json('{}'))",
+   "why": "empty object",
+   "cloud": {
+    "ok": true
+   },
+   "evidence": "trial probe 2026-12-09 (probes/results/cloud_probe_2026-12-09.json, hash 1afda875e4efc087)"
+  },
+  {
+   "id": "E1",
+   "fn": "equals",
+   "expr": "equals('A','a')",
+   "why": "case rule (161 uses)",
+   "cloud": {
+    "ok": false
+   },
+   "evidence": "trial probe 2026-12-09 (probes/results/cloud_probe_2026-12-09.json, hash 1afda875e4efc087)"
+  },
+  {
+   "id": "E2",
+   "fn": "equals",
+   "expr": "equals(1,1.0)",
+   "why": "int and decimal",
+   "cloud": {
+    "ok": true
+   },
+   "evidence": "trial probe 2026-12-09 (probes/results/cloud_probe_2026-12-09.json, hash 1afda875e4efc087)"
+  },
+  {
+   "id": "E3",
+   "fn": "equals",
+   "expr": "equals('1',1)",
+   "why": "text and number",
+   "cloud": {
+    "ok": false
+   },
+   "evidence": "trial probe 2026-12-09 (probes/results/cloud_probe_2026-12-09.json, hash 1afda875e4efc087)"
+  },
+  {
+   "id": "E4",
+   "fn": "equals",
+   "expr": "equals(null,'')",
+   "why": "null and empty text",
+   "cloud": {
+    "ok": false
+   },
+   "evidence": "trial probe 2026-12-09 (probes/results/cloud_probe_2026-12-09.json, hash 1afda875e4efc087)"
+  },
+  {
+   "id": "E5",
+   "fn": "equals",
+   "expr": "equals(createArray(1),createArray(1))",
+   "why": "arrays",
+   "cloud": {
+    "ok": true
+   },
+   "evidence": "trial probe 2026-12-09 (probes/results/cloud_probe_2026-12-09.json, hash 1afda875e4efc087)"
+  },
+  {
+   "id": "G1",
+   "fn": "greater",
+   "expr": "greater('b','B')",
+   "why": "text comparison rule",
+   "cloud": {
+    "ok": false
+   },
+   "evidence": "trial probe 2026-12-09 (probes/results/cloud_probe_2026-12-09.json, hash 1afda875e4efc087)"
+  },
+  {
+   "id": "G2",
+   "fn": "greater",
+   "expr": "greater(2,10)",
+   "why": "numbers",
+   "cloud": {
+    "ok": false
+   },
+   "evidence": "trial probe 2026-12-09 (probes/results/cloud_probe_2026-12-09.json, hash 1afda875e4efc087)"
+  },
+  {
+   "id": "G3",
+   "fn": "greater",
+   "expr": "greater('2','10')",
+   "why": "numbers as text",
+   "cloud": {
+    "ok": true
+   },
+   "evidence": "trial probe 2026-12-09 (probes/results/cloud_probe_2026-12-09.json, hash 1afda875e4efc087)"
+  },
+  {
+   "id": "G4",
+   "fn": "greater",
+   "expr": "greater(null,1)",
+   "why": "null",
+   "cloud": {
+    "error": "greater expects numbers (or strings); got Null"
+   },
+   "evidence": "trial probe 2026-12-09 (probes/results/cloud_probe_2026-12-09.json, hash 1afda875e4efc087)"
+  },
+  {
+   "id": "LE1",
+   "fn": "less",
+   "expr": "less('a','B')",
+   "why": "text comparison rule",
+   "cloud": {
+    "ok": true
+   },
+   "evidence": "trial probe 2026-12-09 (probes/results/cloud_probe_2026-12-09.json, hash 1afda875e4efc087)"
+  },
+  {
+   "id": "GE1",
+   "fn": "greaterorequals",
+   "expr": "greaterOrEquals(1,1.0)",
+   "why": "int and decimal",
+   "cloud": {
+    "ok": true
+   },
+   "evidence": "trial probe 2026-12-09 (probes/results/cloud_probe_2026-12-09.json, hash 1afda875e4efc087)"
+  },
+  {
+   "id": "LQ1",
+   "fn": "lessorequals",
+   "expr": "lessOrEquals('2026-01-02T00:00:00Z','2026-01-10T00:00:00Z')",
+   "why": "timestamps as text",
+   "cloud": {
+    "ok": true
+   },
+   "evidence": "trial probe 2026-12-09 (probes/results/cloud_probe_2026-12-09.json, hash 1afda875e4efc087)"
+  },
+  {
+   "id": "M1",
+   "fn": "add",
+   "expr": "add(0.1,0.2)",
+   "why": "decimal rounding",
+   "cloud": {
+    "ok": 0.30000000000000004
+   },
+   "evidence": "trial probe 2026-12-09 (probes/results/cloud_probe_2026-12-09.json, hash 1afda875e4efc087)"
+  },
+  {
+   "id": "M2",
+   "fn": "sub",
+   "expr": "sub(5,7)",
+   "why": "negative result",
+   "cloud": {
+    "ok": -2
+   },
+   "evidence": "trial probe 2026-12-09 (probes/results/cloud_probe_2026-12-09.json, hash 1afda875e4efc087)"
+  },
+  {
+   "id": "M3",
+   "fn": "mul",
+   "expr": "mul(3,0.5)",
+   "why": "int times decimal",
+   "cloud": {
+    "ok": 1.5
+   },
+   "evidence": "trial probe 2026-12-09 (probes/results/cloud_probe_2026-12-09.json, hash 1afda875e4efc087)"
+  },
+  {
+   "id": "M4",
+   "fn": "div",
+   "expr": "div(7,2)",
+   "why": "integer division",
+   "cloud": {
+    "ok": 3
+   },
+   "evidence": "trial probe 2026-12-09 (probes/results/cloud_probe_2026-12-09.json, hash 1afda875e4efc087)"
+  },
+  {
+   "id": "M5",
+   "fn": "div",
+   "expr": "div(-7,2)",
+   "why": "negative integer division",
+   "cloud": {
+    "ok": -3
+   },
+   "evidence": "trial probe 2026-12-09 (probes/results/cloud_probe_2026-12-09.json, hash 1afda875e4efc087)"
+  },
+  {
+   "id": "M6",
+   "fn": "div",
+   "expr": "div(7.0,2)",
+   "why": "decimal division",
+   "cloud": {
+    "ok": 3.5
+   },
+   "evidence": "trial probe 2026-12-09 (probes/results/cloud_probe_2026-12-09.json, hash 1afda875e4efc087)"
+  },
+  {
+   "id": "M7",
+   "fn": "mod",
+   "expr": "mod(-7,3)",
+   "why": "sign of the remainder",
+   "cloud": {
+    "ok": -1
+   },
+   "evidence": "trial probe 2026-12-09 (probes/results/cloud_probe_2026-12-09.json, hash 1afda875e4efc087)"
+  },
+  {
+   "id": "IN1",
+   "fn": "int",
+   "expr": "int('42')",
+   "why": "text",
+   "cloud": {
+    "ok": 42
+   },
+   "evidence": "trial probe 2026-12-09 (probes/results/cloud_probe_2026-12-09.json, hash 1afda875e4efc087)"
+  },
+  {
+   "id": "IN2",
+   "fn": "int",
+   "expr": "int('4.2')",
+   "why": "decimal text",
+   "cloud": {
+    "error": "int: the value cannot be converted"
+   },
+   "evidence": "trial probe 2026-12-09 (probes/results/cloud_probe_2026-12-09.json, hash 1afda875e4efc087)"
+  },
+  {
+   "id": "IN3",
+   "fn": "int",
+   "expr": "int(' 7')",
+   "why": "leading space",
+   "cloud": {
+    "ok": 7
+   },
+   "evidence": "trial probe 2026-12-09 (probes/results/cloud_probe_2026-12-09.json, hash 1afda875e4efc087)"
+  },
+  {
+   "id": "IN4",
+   "fn": "int",
+   "expr": "int('')",
+   "why": "empty text",
+   "cloud": {
+    "error": "int: the value cannot be converted"
+   },
+   "evidence": "trial probe 2026-12-09 (probes/results/cloud_probe_2026-12-09.json, hash 1afda875e4efc087)"
+  },
+  {
+   "id": "MN1",
+   "fn": "min",
+   "expr": "min(1,2.5)",
+   "why": "mixed",
+   "cloud": {
+    "ok": 1
+   },
+   "evidence": "trial probe 2026-12-09 (probes/results/cloud_probe_2026-12-09.json, hash 1afda875e4efc087)"
+  },
+  {
+   "id": "MN2",
+   "fn": "min",
+   "expr": "min(createArray(3,9,1))",
+   "why": "array",
+   "cloud": {
+    "ok": 1
+   },
+   "evidence": "trial probe 2026-12-09 (probes/results/cloud_probe_2026-12-09.json, hash 1afda875e4efc087)"
+  },
+  {
+   "id": "MX1",
+   "fn": "max",
+   "expr": "max(createArray(3,9,1))",
+   "why": "array",
+   "cloud": {
+    "ok": 9
+   },
+   "evidence": "trial probe 2026-12-09 (probes/results/cloud_probe_2026-12-09.json, hash 1afda875e4efc087)"
+  },
+  {
+   "id": "FN1",
+   "fn": "formatnumber",
+   "expr": "formatNumber(42,'0000')",
+   "why": "issue numbers like ISS-0042",
+   "cloud": {
+    "ok": "0042"
+   },
+   "evidence": "trial probe 2026-12-09 (probes/results/cloud_probe_2026-12-09.json, hash 1afda875e4efc087)"
+  },
+  {
+   "id": "FN2",
+   "fn": "formatnumber",
+   "expr": "formatNumber(12345,'0000')",
+   "why": "more digits than the format",
+   "cloud": {
+    "ok": "12345"
+   },
+   "evidence": "trial probe 2026-12-09 (probes/results/cloud_probe_2026-12-09.json, hash 1afda875e4efc087)"
+  },
+  {
+   "id": "FN3",
+   "fn": "formatnumber",
+   "expr": "formatNumber(2.5,'0')",
+   "why": "rounding rule",
+   "cloud": {
+    "ok": "3"
+   },
+   "evidence": "trial probe 2026-12-09 (probes/results/cloud_probe_2026-12-09.json, hash 1afda875e4efc087)"
+  },
+  {
+   "id": "RA1",
+   "fn": "range",
+   "expr": "range(1,3)",
+   "why": "basic",
+   "cloud": {
+    "ok": [
+     1,
+     2,
+     3
+    ]
+   },
+   "evidence": "trial probe 2026-12-09 (probes/results/cloud_probe_2026-12-09.json, hash 1afda875e4efc087)"
+  },
+  {
+   "id": "RA2",
+   "fn": "range",
+   "expr": "range(0,0)",
+   "why": "empty",
+   "cloud": {
+    "ok": []
+   },
+   "evidence": "trial probe 2026-12-09 (probes/results/cloud_probe_2026-12-09.json, hash 1afda875e4efc087)"
+  },
+  {
+   "id": "F1",
+   "fn": "first",
+   "expr": "first('')",
+   "why": "empty text",
+   "cloud": {
+    "ok": ""
+   },
+   "evidence": "trial probe 2026-12-09 (probes/results/cloud_probe_2026-12-09.json, hash 1afda875e4efc087)"
+  },
+  {
+   "id": "F2",
+   "fn": "first",
+   "expr": "first(createArray())",
+   "why": "empty array",
+   "cloud": {
+    "error": "createArray() with no arguments is refused: expects a comma separated list of parameters"
+   },
+   "evidence": "trial probe 2026-12-09 (probes/results/cloud_probe_2026-12-09.json, hash 1afda875e4efc087)"
+  },
+  {
+   "id": "F3",
+   "fn": "first",
+   "expr": "first(null)",
+   "why": "null",
+   "cloud": {
+    "error": "first expects an array or a string; got Null"
+   },
+   "evidence": "trial probe 2026-12-09 (probes/results/cloud_probe_2026-12-09.json, hash 1afda875e4efc087)"
+  },
+  {
+   "id": "F4",
+   "fn": "first",
+   "expr": "first('abc')",
+   "why": "text",
+   "cloud": {
+    "ok": "a"
+   },
+   "evidence": "trial probe 2026-12-09 (probes/results/cloud_probe_2026-12-09.json, hash 1afda875e4efc087)"
+  },
+  {
+   "id": "LA1",
+   "fn": "last",
+   "expr": "last('abc')",
+   "why": "text",
+   "cloud": {
+    "ok": "c"
+   },
+   "evidence": "trial probe 2026-12-09 (probes/results/cloud_probe_2026-12-09.json, hash 1afda875e4efc087)"
+  },
+  {
+   "id": "LA2",
+   "fn": "last",
+   "expr": "last(createArray())",
+   "why": "empty array",
+   "cloud": {
+    "error": "createArray() with no arguments is refused: expects a comma separated list of parameters"
+   },
+   "evidence": "trial probe 2026-12-09 (probes/results/cloud_probe_2026-12-09.json, hash 1afda875e4efc087)"
+  },
+  {
+   "id": "CA1",
+   "fn": "createarray",
+   "expr": "createArray()",
+   "why": "no items",
+   "cloud": {
+    "error": "createArray() with no arguments is refused: expects a comma separated list of parameters"
+   },
+   "evidence": "trial probe 2026-12-09 (probes/results/cloud_probe_2026-12-09.json, hash 1afda875e4efc087)"
+  },
+  {
+   "id": "CA2",
+   "fn": "createarray",
+   "expr": "createArray(null)",
+   "why": "a null item",
+   "cloud": {
+    "ok": [
+     null
+    ]
+   },
+   "evidence": "trial probe 2026-12-09 (probes/results/cloud_probe_2026-12-09.json, hash 1afda875e4efc087)"
+  },
+  {
+   "id": "UN1",
+   "fn": "union",
+   "expr": "union(createArray(1,1),createArray(2))",
+   "why": "duplicates inside one array",
+   "cloud": {
+    "ok": [
+     1,
+     2
+    ]
+   },
+   "evidence": "trial probe 2026-12-09 (probes/results/cloud_probe_2026-12-09.json, hash 1afda875e4efc087)"
+  },
+  {
+   "id": "UN2",
+   "fn": "union",
+   "expr": "union(createArray('a'),createArray('A'))",
+   "why": "case rule",
+   "cloud": {
+    "ok": [
+     "a",
+     "A"
+    ]
+   },
+   "evidence": "trial probe 2026-12-09 (probes/results/cloud_probe_2026-12-09.json, hash 1afda875e4efc087)"
+  },
+  {
+   "id": "IS1",
+   "fn": "intersection",
+   "expr": "intersection(createArray(1,2,2),createArray(2,3))",
+   "why": "duplicates",
+   "cloud": {
+    "ok": [
+     2
+    ]
+   },
+   "evidence": "trial probe 2026-12-09 (probes/results/cloud_probe_2026-12-09.json, hash 1afda875e4efc087)"
+  },
+  {
+   "id": "JS1",
+   "fn": "json",
+   "expr": "json('{\"a\":1}')?['a']",
+   "why": "basic",
+   "cloud": {
+    "ok": 1
+   },
+   "evidence": "trial probe 2026-12-09 (probes/results/cloud_probe_2026-12-09.json, hash 1afda875e4efc087)"
+  },
+  {
+   "id": "JS2",
+   "fn": "json",
+   "expr": "json('not json')",
+   "why": "invalid text",
+   "cloud": {
+    "error": "json: 'not json' cannot be parsed"
+   },
+   "evidence": "trial probe 2026-12-09 (probes/results/cloud_probe_2026-12-09.json, hash 1afda875e4efc087)"
+  },
+  {
+   "id": "JS3",
+   "fn": "json",
+   "expr": "json('{\"Ab\":1}')?['ab']",
+   "why": "property name case",
+   "cloud": {
+    "ok": 1
+   },
+   "evidence": "trial probe 2026-12-09 (probes/results/cloud_probe_2026-12-09.json, hash 1afda875e4efc087)"
+  },
+  {
+   "id": "JS4",
+   "fn": "json",
+   "expr": "json('{\"a\":null}')?['a']?['b']",
+   "why": "null-safe chain",
+   "cloud": {
+    "ok": null
+   },
+   "evidence": "trial probe 2026-12-09 (probes/results/cloud_probe_2026-12-09.json, hash 1afda875e4efc087)"
+  },
+  {
+   "id": "SO1",
+   "fn": "sort",
+   "expr": "sort(createArray('b','A','a'))",
+   "why": "text order rule",
+   "cloud": {
+    "ok": [
+     "A",
+     "a",
+     "b"
+    ]
+   },
+   "evidence": "trial probe 2026-12-09 (probes/results/cloud_probe_2026-12-09.json, hash 1afda875e4efc087)"
+  },
+  {
+   "id": "SO2",
+   "fn": "sort",
+   "expr": "sort(createArray(json('{\"k\":2}'),json('{\"k\":1}')),'k')",
+   "why": "by key",
+   "cloud": {
+    "ok": [
+     {
+      "k": 1
+     },
+     {
+      "k": 2
+     }
+    ]
+   },
+   "evidence": "trial probe 2026-12-09 (probes/results/cloud_probe_2026-12-09.json, hash 1afda875e4efc087)"
+  },
+  {
+   "id": "X1",
+   "fn": "index",
+   "expr": "createArray(1)?[5]",
+   "why": "null-safe index past the end",
+   "cloud": {
+    "ok": null
+   },
+   "evidence": "trial probe 2026-12-09 (probes/results/cloud_probe_2026-12-09.json, hash 1afda875e4efc087)"
+  },
+  {
+   "id": "U1",
+   "fn": "utcnow",
+   "expr": "length(utcNow())",
+   "why": "default timestamp format",
+   "cloud": {
+    "ok": 28
+   },
+   "evidence": "trial probe 2026-12-09 (probes/results/cloud_probe_2026-12-09.json, hash 1afda875e4efc087)"
+  },
+  {
+   "id": "U2",
+   "fn": "utcnow",
+   "expr": "substring(utcNow(),10,1)",
+   "why": "date/time separator",
+   "cloud": {
+    "ok": "T"
+   },
+   "evidence": "trial probe 2026-12-09 (probes/results/cloud_probe_2026-12-09.json, hash 1afda875e4efc087)"
+  },
+  {
+   "id": "TI1",
+   "fn": "ticks",
+   "expr": "ticks('2026-01-01T00:00:00Z')",
+   "why": "basic",
+   "cloud": {
+    "ok": 639028224000000000
+   },
+   "evidence": "trial probe 2026-12-09 (probes/results/cloud_probe_2026-12-09.json, hash 1afda875e4efc087)"
+  },
+  {
+   "id": "TI2",
+   "fn": "ticks",
+   "expr": "ticks('2026-01-01')",
+   "why": "date only",
+   "cloud": {
+    "ok": 639028224000000000
+   },
+   "evidence": "trial probe 2026-12-09 (probes/results/cloud_probe_2026-12-09.json, hash 1afda875e4efc087)"
+  },
+  {
+   "id": "TI3",
+   "fn": "ticks",
+   "expr": "ticks('2026-01-01T05:00:00+05:00')",
+   "why": "offset",
+   "cloud": {
+    "ok": 639028224000000000
+   },
+   "evidence": "trial probe 2026-12-09 (probes/results/cloud_probe_2026-12-09.json, hash 1afda875e4efc087)"
+  },
+  {
+   "id": "TI4",
+   "fn": "ticks",
+   "expr": "ticks('')",
+   "why": "empty text",
+   "cloud": {
+    "error": "ticks: '' is not a valid date time string"
+   },
+   "evidence": "trial probe 2026-12-09 (probes/results/cloud_probe_2026-12-09.json, hash 1afda875e4efc087)"
+  },
+  {
+   "id": "FD1",
+   "fn": "formatdatetime",
+   "expr": "formatDateTime('2026-03-05T14:07:09Z','yyyy-MM-dd')",
+   "why": "date only",
+   "cloud": {
+    "ok": "2026-03-05"
+   },
+   "evidence": "trial probe 2026-12-09 (probes/results/cloud_probe_2026-12-09.json, hash 1afda875e4efc087)"
+  },
+  {
+   "id": "FD2",
+   "fn": "formatdatetime",
+   "expr": "formatDateTime('2026-03-05T14:07:09Z')",
+   "why": "default format",
+   "cloud": {
+    "ok": "2026-03-05T14:07:09.0000000Z"
+   },
+   "evidence": "trial probe 2026-12-09 (probes/results/cloud_probe_2026-12-09.json, hash 1afda875e4efc087)"
+  },
+  {
+   "id": "FD3",
+   "fn": "formatdatetime",
+   "expr": "formatDateTime('2026-03-05T14:07:09.1234567Z','yyyy-MM-ddTHH:mm:ssZ')",
+   "why": "drop fractions",
+   "cloud": {
+    "ok": "2026-03-05T14:07:09Z"
+   },
+   "evidence": "trial probe 2026-12-09 (probes/results/cloud_probe_2026-12-09.json, hash 1afda875e4efc087)"
+  },
+  {
+   "id": "AD1",
+   "fn": "adddays",
+   "expr": "addDays('2026-01-31T00:00:00Z',1)",
+   "why": "month end",
+   "cloud": {
+    "ok": "2026-02-01T00:00:00.0000000Z"
+   },
+   "evidence": "trial probe 2026-12-09 (probes/results/cloud_probe_2026-12-09.json, hash 1afda875e4efc087)"
+  },
+  {
+   "id": "AD2",
+   "fn": "adddays",
+   "expr": "addDays('2026-01-31',1)",
+   "why": "date only",
+   "cloud": {
+    "ok": "2026-02-01T00:00:00.0000000"
+   },
+   "evidence": "trial probe 2026-12-09 (probes/results/cloud_probe_2026-12-09.json, hash 1afda875e4efc087)"
+  },
+  {
+   "id": "AD3",
+   "fn": "adddays",
+   "expr": "addDays('2026-01-31T00:00:00Z',1,'yyyy-MM-dd')",
+   "why": "with format",
+   "cloud": {
+    "ok": "2026-02-01"
+   },
+   "evidence": "trial probe 2026-12-09 (probes/results/cloud_probe_2026-12-09.json, hash 1afda875e4efc087)"
+  },
+  {
+   "id": "AH1",
+   "fn": "addhours",
+   "expr": "addHours('2026-01-01T23:30:00Z',1)",
+   "why": "day change",
+   "cloud": {
+    "ok": "2026-01-02T00:30:00.0000000Z"
+   },
+   "evidence": "trial probe 2026-12-09 (probes/results/cloud_probe_2026-12-09.json, hash 1afda875e4efc087)"
+  },
+  {
+   "id": "AM1",
+   "fn": "addminutes",
+   "expr": "addMinutes('2026-01-01T00:00:00Z',-1)",
+   "why": "negative",
+   "cloud": {
+    "ok": "2025-12-31T23:59:00.0000000Z"
+   },
+   "evidence": "trial probe 2026-12-09 (probes/results/cloud_probe_2026-12-09.json, hash 1afda875e4efc087)"
+  },
+  {
+   "id": "EA1",
+   "fn": "json",
+   "expr": "json('[]')",
+   "why": "the empty array the flows use instead of createArray()",
+   "cloud": {
+    "ok": []
+   },
+   "evidence": "trial probe 2026-12-09, second run (probes/results/cloud_probe_2026-12-09b.json)"
+  },
+  {
+   "id": "EA2",
+   "fn": "json",
+   "expr": "length(json('[]'))",
+   "why": "empty array length",
+   "cloud": {
+    "ok": 0
+   },
+   "evidence": "trial probe 2026-12-09, second run (probes/results/cloud_probe_2026-12-09b.json)"
+  },
+  {
+   "id": "EA3",
+   "fn": "coalesce",
+   "expr": "coalesce(null,json('[]'))",
+   "why": "the fallback shape used in the flows",
+   "cloud": {
+    "ok": []
+   },
+   "evidence": "trial probe 2026-12-09, second run (probes/results/cloud_probe_2026-12-09b.json)"
+  },
+  {
+   "id": "EA4",
+   "fn": "if",
+   "expr": "if(false,createArray(1),json('[]'))",
+   "why": "the AI-guard fallback shape",
+   "cloud": {
+    "ok": []
+   },
+   "evidence": "trial probe 2026-12-09, second run (probes/results/cloud_probe_2026-12-09b.json)"
+  },
+  {
+   "id": "CO5",
+   "fn": "coalesce",
+   "expr": "coalesce('x',createArray())",
+   "why": "coalesce stops at the first non-null argument",
+   "cloud": {
+    "ok": "x"
+   },
+   "evidence": "trial probe 2026-12-09, second run (probes/results/cloud_probe_2026-12-09b.json)"
+  },
+  {
+   "id": "JS5",
+   "fn": "json",
+   "expr": "json('{\"a\":1}')?['A']",
+   "why": "property name case (upper case asked)",
+   "cloud": {
+    "ok": 1
+   },
+   "evidence": "trial probe 2026-12-09, second run (probes/results/cloud_probe_2026-12-09b.json)"
+  }
+ ]
+}

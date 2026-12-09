@@ -1,0 +1,61 @@
+{
+ "id": "G001_normal_new_issue",
+ "title": "normal new issue",
+ "slices": [
+  "normal"
+ ],
+ "known_failure": false,
+ "known_failure_reason": "",
+ "label_note": "",
+ "email": {
+  "id": "msg-001",
+  "conversationId": "conv-001",
+  "subject": "Dishwasher not draining",
+  "from": "alice.kim@example.com",
+  "received": "2026-12-09T06:53:00Z",
+  "body": "Hi, the dishwasher in unit 4 is not draining after cycles. Please send someone."
+ },
+ "existing_issue": null,
+ "claim_row": null,
+ "ai": {
+  "status": "Succeeded",
+  "structuredOutput": {
+   "is_issue": true,
+   "title": "Dishwasher in unit 4 not draining",
+   "summary": "Dishwasher will not drain.",
+   "latest_update": "Tenant reports drain failure.",
+   "suggested_category": "Technical",
+   "action_items": [
+    {
+     "text": "Send a technician to unit 4",
+     "owner": "us",
+     "due_date": ""
+    }
+   ],
+   "suggested_done_task_keys": [],
+   "draft_reply": "Hi,"
+  }
+ },
+ "expected": {
+  "route": "created",
+  "tag": "NONE",
+  "command": {
+   "kind": "none",
+   "num": "",
+   "allowed": false
+  },
+  "category": "Other",
+  "priority": "Medium",
+  "status": "New",
+  "title": "Dishwasher in unit 4 not draining",
+  "count_increment": 1,
+  "ai_status": "ok",
+  "kept_action_items": 1,
+  "task_keys": [
+   "ISS-NEW|sendatechniciantounit4"
+  ],
+  "due_dates": [
+   null
+  ]
+ }
+}

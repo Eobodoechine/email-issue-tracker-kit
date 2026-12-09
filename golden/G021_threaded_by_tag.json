@@ -1,0 +1,62 @@
+{
+ "id": "G021_threaded_by_tag",
+ "title": "threaded by tag",
+ "slices": [
+  "threaded"
+ ],
+ "known_failure": false,
+ "known_failure_reason": "",
+ "label_note": "",
+ "email": {
+  "id": "msg-021",
+  "conversationId": "conv-other",
+  "subject": "Re: Payoff statement [ISS-0002]",
+  "from": "ivy.moss@example.com",
+  "received": "2026-12-09T06:53:00Z",
+  "body": "Attached is the corrected payoff."
+ },
+ "existing_issue": {
+  "IssueKey": "ISS-0002",
+  "Category": "Legal",
+  "Priority": "Medium",
+  "Status": "Waiting on Customer",
+  "LastMessageId": "msg-old",
+  "EmailCount": 3
+ },
+ "claim_row": null,
+ "ai": {
+  "status": "Succeeded",
+  "structuredOutput": {
+   "title": "Payoff statement corrected",
+   "action_items": [
+    {
+     "text": "Confirm payoff with lender",
+     "owner": "us",
+     "due_date": ""
+    }
+   ]
+  }
+ },
+ "expected": {
+  "route": "updated",
+  "tag": "0002",
+  "command": {
+   "kind": "none",
+   "num": "",
+   "allowed": false
+  },
+  "category": "Legal",
+  "priority": "Medium",
+  "status": "Waiting on Internal",
+  "title": "Payoff statement corrected",
+  "count_increment": 1,
+  "ai_status": "ok",
+  "kept_action_items": 1,
+  "task_keys": [
+   "ISS-0002|confirmpayoffwithlender"
+  ],
+  "due_dates": [
+   null
+  ]
+ }
+}

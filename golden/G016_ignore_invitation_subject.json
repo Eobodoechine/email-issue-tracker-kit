@@ -1,0 +1,30 @@
+{
+ "id": "G016_ignore_invitation_subject",
+ "title": "ignore invitation subject",
+ "slices": [
+  "ignore"
+ ],
+ "known_failure": false,
+ "known_failure_reason": "",
+ "label_note": "",
+ "email": {
+  "id": "msg-016",
+  "conversationId": "conv-016",
+  "subject": "Invitation: Team sync @ Mon",
+  "from": "calendar@example.com",
+  "received": "2026-12-09T06:53:00Z",
+  "body": "Join us."
+ },
+ "existing_issue": null,
+ "claim_row": null,
+ "ai": null,
+ "expected": {
+  "route": "ignored",
+  "tag": "NONE",
+  "command": {
+   "kind": "none",
+   "num": "",
+   "allowed": false
+  }
+ }
+}

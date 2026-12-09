@@ -1,0 +1,30 @@
+{
+ "id": "G011_command_sender_case_insensitive",
+ "title": "command sender case insensitive",
+ "slices": [
+  "command"
+ ],
+ "known_failure": false,
+ "known_failure_reason": "",
+ "label_note": "",
+ "email": {
+  "id": "msg-011",
+  "conversationId": "conv-011",
+  "subject": "[DONE TSK-0007]",
+  "from": "BOSS@Example.com",
+  "received": "2026-12-09T06:53:00Z",
+  "body": ""
+ },
+ "existing_issue": null,
+ "claim_row": null,
+ "ai": null,
+ "expected": {
+  "route": "command",
+  "tag": "NONE",
+  "command": {
+   "kind": "done",
+   "num": "0007",
+   "allowed": true
+  }
+ }
+}

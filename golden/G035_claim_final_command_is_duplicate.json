@@ -1,0 +1,28 @@
+{
+ "id": "G035_claim_final_command_is_duplicate",
+ "title": "claim final command is duplicate",
+ "slices": [
+  "rerun",
+  "claim"
+ ],
+ "known_failure": false,
+ "known_failure_reason": "",
+ "label_note": "",
+ "email": {
+  "id": "msg-035",
+  "conversationId": "conv-035",
+  "subject": "[done tsk-0001]",
+  "from": "boss@example.com",
+  "received": "2026-12-09T06:53:00Z",
+  "body": ""
+ },
+ "existing_issue": null,
+ "claim_row": {
+  "Outcome": "Command",
+  "Attempts": 1
+ },
+ "ai": null,
+ "expected": {
+  "route": "duplicate"
+ }
+}

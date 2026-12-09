@@ -1,0 +1,48 @@
+{
+ "id": "G053_malformed_object_and_blank_title",
+ "title": "malformed object and blank title",
+ "slices": [
+  "malformed_ai"
+ ],
+ "known_failure": false,
+ "known_failure_reason": "",
+ "label_note": "",
+ "email": {
+  "id": "msg-053",
+  "conversationId": "conv-053",
+  "subject": "Trash pickup",
+  "from": "cal.fox@example.com",
+  "received": "2026-12-09T06:53:00Z",
+  "body": "Trash was not picked up."
+ },
+ "existing_issue": null,
+ "claim_row": null,
+ "ai": {
+  "status": "Succeeded",
+  "structuredOutput": {
+   "title": {
+    "text": "X"
+   },
+   "action_items": [],
+   "suggested_done_task_keys": "TSK-0001"
+  }
+ },
+ "expected": {
+  "route": "created",
+  "tag": "NONE",
+  "command": {
+   "kind": "none",
+   "num": "",
+   "allowed": false
+  },
+  "category": "Other",
+  "priority": "Medium",
+  "status": "New",
+  "title": "Trash pickup",
+  "count_increment": 1,
+  "ai_status": "ok",
+  "kept_action_items": 0,
+  "task_keys": [],
+  "due_dates": []
+ }
+}

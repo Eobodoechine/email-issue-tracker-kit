@@ -1,0 +1,46 @@
+{
+ "id": "G052_malformed_array_output",
+ "title": "malformed array output",
+ "slices": [
+  "malformed_ai"
+ ],
+ "known_failure": false,
+ "known_failure_reason": "",
+ "label_note": "",
+ "email": {
+  "id": "msg-052",
+  "conversationId": "conv-052",
+  "subject": "Bulb replacement",
+  "from": "bea.cruz@example.com",
+  "received": "2026-12-09T06:53:00Z",
+  "body": "The hallway bulb is out."
+ },
+ "existing_issue": null,
+ "claim_row": null,
+ "ai": {
+  "status": "Succeeded",
+  "structuredOutput": [
+   {
+    "text": "x"
+   }
+  ]
+ },
+ "expected": {
+  "route": "created",
+  "tag": "NONE",
+  "command": {
+   "kind": "none",
+   "num": "",
+   "allowed": false
+  },
+  "category": "Other",
+  "priority": "Medium",
+  "status": "New",
+  "title": "Bulb replacement",
+  "count_increment": 1,
+  "ai_status": "invalid_output",
+  "kept_action_items": 0,
+  "task_keys": [],
+  "due_dates": []
+ }
+}

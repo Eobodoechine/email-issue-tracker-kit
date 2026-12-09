@@ -1,0 +1,470 @@
+{
+ "properties": {
+  "connectionReferences": {
+   "shared_office365": {
+    "runtimeSource": "embedded",
+    "connection": {
+     "connectionReferenceLogicalName": "djt_eit_outlook"
+    },
+    "api": {
+     "name": "shared_office365"
+    }
+   },
+   "shared_sharepointonline": {
+    "runtimeSource": "embedded",
+    "connection": {
+     "connectionReferenceLogicalName": "djt_eit_sharepoint"
+    },
+    "api": {
+     "name": "shared_sharepointonline"
+    }
+   }
+  },
+  "definition": {
+   "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+   "contentVersion": "1.0.0.0",
+   "parameters": {
+    "$connections": {
+     "defaultValue": {},
+     "type": "Object"
+    },
+    "$authentication": {
+     "defaultValue": {},
+     "type": "SecureObject"
+    }
+   },
+   "triggers": {
+    "Every_morning": {
+     "type": "Recurrence",
+     "recurrence": {
+      "frequency": "Day",
+      "interval": 1,
+      "timeZone": "Eastern Standard Time",
+      "schedule": {
+       "hours": [
+        "7"
+       ],
+       "minutes": [
+        5
+       ]
+      }
+     }
+    }
+   },
+   "actions": {
+    "Recent_emails": {
+     "type": "OpenApiConnection",
+     "runAfter": {},
+     "inputs": {
+      "host": {
+       "connectionName": "shared_office365",
+       "operationId": "GetEmailsV3",
+       "apiId": "/providers/Microsoft.PowerApps/apis/shared_office365"
+      },
+      "parameters": {
+       "folderPath": "Inbox",
+       "fetchOnlyUnread": false,
+       "includeAttachments": false,
+       "top": 250
+      },
+      "authentication": "@parameters('$authentication')"
+     }
+    },
+    "Emails_in_window": {
+     "type": "Query",
+     "inputs": {
+      "from": "@body('Recent_emails')?['value']",
+      "where": "@and(greaterOrEquals(ticks(item()?['receivedDateTime']),ticks(addHours(utcNow(),-26))),lessOrEquals(ticks(item()?['receivedDateTime']),ticks(addMinutes(utcNow(),-15))),not(startsWith(coalesce(item()?['subject'],''),'[Tracker Check]')))"
+     },
+     "runAfter": {
+      "Recent_emails": [
+       "Succeeded"
+      ]
+     }
+    },
+    "Control_row": {
+     "type": "Compose",
+     "inputs": {
+      "id": "CONTROL-PLANT",
+      "subject": "control",
+      "from": "control",
+      "receivedDateTime": "@{utcNow()}"
+     },
+     "runAfter": {
+      "Emails_in_window": [
+       "Succeeded"
+      ]
+     }
+    },
+    "Emails_plus_control": {
+     "type": "Compose",
+     "inputs": "@union(body('Emails_in_window'),createArray(outputs('Control_row')))",
+     "runAfter": {
+      "Control_row": [
+       "Succeeded"
+      ]
+     }
+    },
+    "Log_all": {
+     "type": "OpenApiConnection",
+     "runAfter": {
+      "Emails_plus_control": [
+       "Succeeded"
+      ]
+     },
+     "inputs": {
+      "host": {
+       "connectionName": "shared_sharepointonline",
+       "operationId": "GetItems",
+       "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline"
+      },
+      "parameters": {
+       "dataset": "https://contoso.sharepoint.com",
+       "table": "51800b31-8d44-4beb-a584-d03b780b99b1",
+       "$filter": "ID gt 0",
+       "$top": 5000
+      },
+      "authentication": "@parameters('$authentication')"
+     }
+    },
+    "Logged_ids": {
+     "type": "Select",
+     "inputs": {
+      "from": "@body('Log_all')?['value']",
+      "select": "@item()?['MessageId']"
+     },
+     "runAfter": {
+      "Log_all": [
+       "Succeeded"
+      ]
+     }
+    },
+    "Missing_all": {
+     "type": "Query",
+     "inputs": {
+      "from": "@outputs('Emails_plus_control')",
+      "where": "@not(contains(body('Logged_ids'),item()?['id']))"
+     },
+     "runAfter": {
+      "Logged_ids": [
+       "Succeeded"
+      ]
+     }
+    },
+    "Missing_ids": {
+     "type": "Select",
+     "inputs": {
+      "from": "@body('Missing_all')",
+      "select": "@item()?['id']"
+     },
+     "runAfter": {
+      "Missing_all": [
+       "Succeeded"
+      ]
+     }
+    },
+    "Missing_real": {
+     "type": "Query",
+     "inputs": {
+      "from": "@body('Missing_all')",
+      "where": "@not(equals(item()?['id'],'CONTROL-PLANT'))"
+     },
+     "runAfter": {
+      "Missing_ids": [
+       "Succeeded"
+      ]
+     }
+    },
+    "Control_caught": {
+     "type": "Compose",
+     "inputs": "@contains(body('Missing_ids'),'CONTROL-PLANT')",
+     "runAfter": {
+      "Missing_real": [
+       "Succeeded"
+      ]
+     }
+    },
+    "Errors_logged": {
+     "type": "Query",
+     "inputs": {
+      "from": "@body('Log_all')?['value']",
+      "where": "@and(equals(item()?['Outcome']?['Value'],'Error'),greaterOrEquals(ticks(item()?['ReceivedAt']),ticks(addHours(utcNow(),-26))))"
+     },
+     "runAfter": {
+      "Control_caught": [
+       "Succeeded"
+      ]
+     }
+    },
+    "Tasks_all": {
+     "type": "OpenApiConnection",
+     "runAfter": {
+      "Errors_logged": [
+       "Succeeded"
+      ]
+     },
+     "inputs": {
+      "host": {
+       "connectionName": "shared_sharepointonline",
+       "operationId": "GetItems",
+       "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline"
+      },
+      "parameters": {
+       "dataset": "https://contoso.sharepoint.com",
+       "table": "6651bc96-0126-4c28-9e6c-47b42b45eca9",
+       "$filter": "ID gt 0",
+       "$top": 5000
+      },
+      "authentication": "@parameters('$authentication')"
+     }
+    },
+    "Events_all": {
+     "type": "OpenApiConnection",
+     "runAfter": {
+      "Tasks_all": [
+       "Succeeded"
+      ]
+     },
+     "inputs": {
+      "host": {
+       "connectionName": "shared_sharepointonline",
+       "operationId": "GetItems",
+       "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline"
+      },
+      "parameters": {
+       "dataset": "https://contoso.sharepoint.com",
+       "table": "15cb57cd-a91a-4f50-92f7-1a8fc9379c57",
+       "$filter": "ID gt 0",
+       "$top": 5000
+      },
+      "authentication": "@parameters('$authentication')"
+     }
+    },
+    "Uncited_events": {
+     "type": "Query",
+     "inputs": {
+      "from": "@body('Events_all')?['value']",
+      "where": "@not(contains(body('Logged_ids'),item()?['SourceMessageId']))"
+     },
+     "runAfter": {
+      "Events_all": [
+       "Succeeded"
+      ]
+     }
+    },
+    "Init_problems": {
+     "type": "InitializeVariable",
+     "inputs": {
+      "variables": [
+       {
+        "name": "Problems",
+        "type": "array",
+        "value": []
+       }
+      ]
+     },
+     "runAfter": {
+      "Uncited_events": [
+       "Succeeded"
+      ]
+     }
+    },
+    "Check_each_task": {
+     "type": "Foreach",
+     "runAfter": {
+      "Init_problems": [
+       "Succeeded"
+      ]
+     },
+     "runtimeConfiguration": {
+      "concurrency": {
+       "repetitions": 1
+      }
+     },
+     "foreach": "@body('Tasks_all')?['value']",
+     "actions": {
+      "Task_events": {
+       "type": "Query",
+       "inputs": {
+        "from": "@body('Events_all')?['value']",
+        "where": "@equals(item()?['TaskKey'],items('Check_each_task')?['TaskKey'])"
+       },
+       "runAfter": {}
+      },
+      "Derived": {
+       "type": "Compose",
+       "inputs": "@{if(empty(body('Task_events')),'NO EVENTS',if(equals(last(sort(body('Task_events'),'EventAt'))?['EventType']?['Value'],'Done'),'Done',if(equals(last(sort(body('Task_events'),'EventAt'))?['EventType']?['Value'],'Cancelled'),'Cancelled','Open')))}",
+       "runAfter": {
+        "Task_events": [
+         "Succeeded"
+        ]
+       }
+      },
+      "Opened_count": {
+       "type": "Query",
+       "inputs": {
+        "from": "@body('Task_events')",
+        "where": "@equals(item()?['EventType']?['Value'],'Opened')"
+       },
+       "runAfter": {
+        "Derived": [
+         "Succeeded"
+        ]
+       }
+      },
+      "Mismatch": {
+       "type": "If",
+       "expression": {
+        "or": [
+         {
+          "not": [
+           {
+            "equals": [
+             "@outputs('Derived')",
+             "@items('Check_each_task')?['TaskStatus']?['Value']"
+            ]
+           }
+          ]
+         },
+         {
+          "not": [
+           {
+            "equals": [
+             "@length(body('Opened_count'))",
+             1
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       "actions": {
+        "Add_problem": {
+         "type": "AppendToArrayVariable",
+         "runAfter": {},
+         "inputs": {
+          "name": "Problems",
+          "value": "@{concat(items('Check_each_task')?['TaskKey'],': list says ',items('Check_each_task')?['TaskStatus']?['Value'],', events say ',outputs('Derived'),', opened events ',string(length(body('Opened_count'))))}"
+         }
+        }
+       },
+       "else": {
+        "actions": {}
+       },
+       "runAfter": {
+        "Opened_count": [
+         "Succeeded"
+        ]
+       }
+      }
+     }
+    },
+    "Open_tasks": {
+     "type": "Query",
+     "inputs": {
+      "from": "@body('Tasks_all')?['value']",
+      "where": "@equals(item()?['TaskStatus']?['Value'],'Open')"
+     },
+     "runAfter": {
+      "Check_each_task": [
+       "Succeeded"
+      ]
+     }
+    },
+    "Open_lines": {
+     "type": "Select",
+     "inputs": {
+      "from": "@body('Open_tasks')",
+      "select": "@concat(item()?['TaskKey'],' | ',item()?['IssueKey'],' | ',item()?['Title'],' | owner ',coalesce(item()?['TaskOwner'],'?'),' | age ',string(div(sub(ticks(utcNow()),ticks(coalesce(item()?['OpenedAt'],utcNow()))),864000000000)),'d',if(and(not(empty(item()?['DueDate'])),less(ticks(coalesce(item()?['DueDate'],utcNow())),ticks(utcNow()))),' | OVERDUE',''))"
+     },
+     "runAfter": {
+      "Open_tasks": [
+       "Succeeded"
+      ]
+     }
+    },
+    "Suggestions": {
+     "type": "Query",
+     "inputs": {
+      "from": "@body('Log_all')?['value']",
+      "where": "@and(contains(coalesce(item()?['Notes'],''),'AI suggests done'),greaterOrEquals(ticks(item()?['ReceivedAt']),ticks(addHours(utcNow(),-26))))"
+     },
+     "runAfter": {
+      "Open_lines": [
+       "Succeeded"
+      ]
+     }
+    },
+    "Suggestion_lines": {
+     "type": "Select",
+     "inputs": {
+      "from": "@body('Suggestions')",
+      "select": "@concat(coalesce(item()?['IssueKey'],''),' | ',item()?['Notes'])"
+     },
+     "runAfter": {
+      "Suggestions": [
+       "Succeeded"
+      ]
+     }
+    },
+    "AI_fallbacks": {
+     "type": "Query",
+     "inputs": {
+      "from": "@body('Log_all')?['value']",
+      "where": "@and(contains(coalesce(item()?['Notes'],''),'AI unavailable'),greaterOrEquals(ticks(item()?['ReceivedAt']),ticks(addHours(utcNow(),-26))))"
+     },
+     "runAfter": {
+      "Suggestion_lines": [
+       "Succeeded"
+      ]
+     }
+    },
+    "Problem_count": {
+     "type": "Compose",
+     "inputs": "@add(add(add(length(body('Missing_real')),length(variables('Problems'))),add(length(body('Uncited_events')),length(body('Errors_logged')))),if(equals(outputs('Control_caught'),true),0,1))",
+     "runAfter": {
+      "AI_fallbacks": [
+       "Succeeded"
+      ]
+     }
+    },
+    "Missing_lines": {
+     "type": "Select",
+     "inputs": {
+      "from": "@body('Missing_real')",
+      "select": "@concat(item()?['receivedDateTime'],' | ',coalesce(item()?['from'],''),' | ',coalesce(item()?['subject'],''))"
+     },
+     "runAfter": {
+      "Problem_count": [
+       "Succeeded"
+      ]
+     }
+    },
+    "Send_digest": {
+     "type": "OpenApiConnection",
+     "runAfter": {
+      "Missing_lines": [
+       "Succeeded"
+      ]
+     },
+     "inputs": {
+      "host": {
+       "connectionName": "shared_office365",
+       "operationId": "SendEmailV2",
+       "apiId": "/providers/Microsoft.PowerApps/apis/shared_office365"
+      },
+      "parameters": {
+       "emailMessage/To": "owner@example.com",
+       "emailMessage/Subject": "[Tracker Check] @{if(equals(outputs('Problem_count'),0),'OK - every email and task accounted for',concat(string(outputs('Problem_count')),' problem(s)'))} | @{length(body('Open_tasks'))} open task(s)",
+       "emailMessage/Body": "<p><b>Control:</b> @{if(equals(outputs('Control_caught'),true),'caught (the check works)','NOT CAUGHT - the check is broken')}</p><p><b>Emails with no log row (last 26h):</b> @{length(body('Missing_real'))}<br>@{join(body('Missing_lines'),'<br>')}</p><p><b>Emails that errored (last 26h):</b> @{length(body('Errors_logged'))}</p><p><b>Emails processed without AI (code-only fallback, last 26h):</b> @{length(body('AI_fallbacks'))}</p><p><b>Task ledger problems:</b> @{length(variables('Problems'))}<br>@{join(variables('Problems'),'<br>')}</p><p><b>Task events citing an email not in the log:</b> @{length(body('Uncited_events'))}</p><p><b>Open tasks:</b> @{length(body('Open_tasks'))}<br>@{join(body('Open_lines'),'<br>')}</p><p><b>AI suggestions waiting for you</b> (send an email with [done TSK-nnnn] in the subject to confirm):<br>@{join(body('Suggestion_lines'),'<br>')}</p>",
+       "emailMessage/Importance": "@{if(equals(outputs('Problem_count'),0),'Normal','High')}"
+      },
+      "authentication": "@parameters('$authentication')"
+     }
+    }
+   }
+  },
+  "templateName": ""
+ },
+ "schemaVersion": "1.0.0.0"
+}

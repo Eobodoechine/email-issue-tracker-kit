@@ -1,0 +1,73 @@
+{
+ "id": "G077_clients_invalid_priority_ignored",
+ "title": "a client priority that is not Low/Medium/High/Urgent is ignored; its category still applies",
+ "slices": [
+  "clients"
+ ],
+ "known_failure": false,
+ "known_failure_reason": "",
+ "label_note": "Domains list with spaces and commas; 'super high' is not a priority.",
+ "email": {
+  "id": "msg-077",
+  "conversationId": "conv-077",
+  "subject": "Hello from Typo",
+  "from": "pat@typo2.example.com",
+  "received": "2026-12-09T08:04:00Z",
+  "body": "Quick note about the order"
+ },
+ "existing_issue": null,
+ "thread_issue": null,
+ "claim_row": null,
+ "ai": {
+  "status": "Succeeded",
+  "structuredOutput": {
+   "is_issue": true,
+   "title": "Water heater replacement status",
+   "summary": "Water heater replacement status.",
+   "latest_update": "Follow-up received.",
+   "suggested_category": "Other",
+   "action_items": [
+    {
+     "text": "Confirm water heater replacement date",
+     "owner": "us",
+     "due_date": ""
+    }
+   ],
+   "suggested_done_task_keys": [],
+   "draft_reply": "Hi,"
+  }
+ },
+ "expected": {
+  "route": "created",
+  "tag": "NONE",
+  "thread_key": "hello from typo",
+  "matched_by": "none",
+  "command": {
+   "kind": "none",
+   "num": "",
+   "allowed": false
+  },
+  "category": "Vendor",
+  "priority": "Medium",
+  "status": "New",
+  "title": "Water heater replacement status",
+  "count_increment": 1,
+  "ai_status": "ok",
+  "kept_action_items": 1,
+  "task_keys": [
+   "ISS-NEW|confirmwaterheaterreplacementdate"
+  ],
+  "due_dates": [
+   null
+  ]
+ },
+ "clients": [
+  {
+   "Title": "Typo Inc",
+   "Domains": " TYPO.example.com ,typo2.example.com",
+   "Priority": "super high",
+   "Category": "Vendor",
+   "Active": true
+  }
+ ]
+}

@@ -1,0 +1,73 @@
+{
+ "id": "G078_clients_subdomain_is_not_a_match",
+ "title": "mail.acme.example.com does not match a client listed as acme.example.com (exact domain only)",
+ "slices": [
+  "clients"
+ ],
+ "known_failure": false,
+ "known_failure_reason": "",
+ "label_note": "Exact domain match: list subdomains explicitly.",
+ "email": {
+  "id": "msg-078",
+  "conversationId": "conv-078",
+  "subject": "Automated status",
+  "from": "bot@mail.acme.example.com",
+  "received": "2026-12-09T08:04:00Z",
+  "body": "Status ping"
+ },
+ "existing_issue": null,
+ "thread_issue": null,
+ "claim_row": null,
+ "ai": {
+  "status": "Succeeded",
+  "structuredOutput": {
+   "is_issue": true,
+   "title": "Water heater replacement status",
+   "summary": "Water heater replacement status.",
+   "latest_update": "Follow-up received.",
+   "suggested_category": "Other",
+   "action_items": [
+    {
+     "text": "Confirm water heater replacement date",
+     "owner": "us",
+     "due_date": ""
+    }
+   ],
+   "suggested_done_task_keys": [],
+   "draft_reply": "Hi,"
+  }
+ },
+ "expected": {
+  "route": "created",
+  "tag": "NONE",
+  "thread_key": "automated status",
+  "matched_by": "none",
+  "command": {
+   "kind": "none",
+   "num": "",
+   "allowed": false
+  },
+  "category": "Other",
+  "priority": "Medium",
+  "status": "New",
+  "title": "Water heater replacement status",
+  "count_increment": 1,
+  "ai_status": "ok",
+  "kept_action_items": 1,
+  "task_keys": [
+   "ISS-NEW|confirmwaterheaterreplacementdate"
+  ],
+  "due_dates": [
+   null
+  ]
+ },
+ "clients": [
+  {
+   "Title": "Acme Corp",
+   "Domains": "acme.example.com; @Acme-UK.example.com",
+   "Priority": "Urgent",
+   "Category": "Key client",
+   "Active": true
+  }
+ ]
+}

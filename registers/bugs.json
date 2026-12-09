@@ -1,0 +1,174 @@
+{
+ "_doc": "Every bug seen live, with the checks that now catch its whole class. check_registers.py verifies that each check exists, is run by a release gate, and that the live-log row exists. A live bug with no check fails the release.",
+ "bugs": [
+  {
+   "id": "BUG-PAGINATION",
+   "live_row": 1,
+   "symptom": "Daily check refused: InvalidPaginationPolicy (plan caps reads at 5,000 rows)",
+   "caught_by": [
+    {
+     "file": "check_definitions.py",
+     "marker": "def g3("
+    },
+    {
+     "file": "tests/test_check_definitions.py",
+     "marker": "def plant_f2_page"
+    }
+   ]
+  },
+  {
+   "id": "BUG-THREAD-SPLIT",
+   "live_row": 7,
+   "symptom": "A Gmail reply in the same thread opened a second issue",
+   "caught_by": [
+    {
+     "file": "tests/test_thread_key.py",
+     "marker": "mutation"
+    }
+   ]
+  },
+  {
+   "id": "BUG-NEW-COLUMN",
+   "live_row": 12,
+   "symptom": "Deploy right after adding list columns failed for 11 minutes",
+   "kind": "platform limit: retried by the deploy script and documented",
+   "caught_by": [
+    {
+     "file": "make_update.py",
+     "marker": "WorkflowOperationParametersExtraParameter"
+    }
+   ]
+  },
+  {
+   "id": "BUG-ATT-KEY",
+   "live_row": 14,
+   "symptom": "Attachment rows with the same file name overwrote each other",
+   "caught_by": [
+    {
+     "file": "tests/test_attachment_plan.py",
+     "marker": "same names"
+    }
+   ]
+  },
+  {
+   "id": "BUG-SUBSTRING-EMPTY",
+   "live_row": 16,
+   "symptom": "substring() fails in the cloud when start >= length, even on empty text",
+   "caught_by": [
+    {
+     "file": "check_definitions.py",
+     "marker": "def g9("
+    },
+    {
+     "file": "tests/test_check_definitions.py",
+     "marker": "def plant_9"
+    },
+    {
+     "file": "tests/test_expr_eval.py",
+     "marker": "substring('',0,0)"
+    },
+    {
+     "file": "registers/cloud_behaviors.json",
+     "case": "SU2"
+    }
+   ]
+  },
+  {
+   "id": "BUG-NESTING",
+   "live_row": 23,
+   "symptom": "Backfill flow refused: actions nested at level 9 (limit 8)",
+   "caught_by": [
+    {
+     "file": "check_definitions.py",
+     "marker": "def g13("
+    },
+    {
+     "file": "tests/test_check_definitions.py",
+     "marker": "def plant_b_deep"
+    }
+   ]
+  },
+  {
+   "id": "BUG-BF-DUP",
+   "live_row": 24,
+   "symptom": "Backfill opened duplicates for conversations Outlook had moved to a new conversation id",
+   "caught_by": [
+    {
+     "file": "tests/test_bug_classes.py",
+     "marker": "def bug_backfill_owns_live_conversations"
+    }
+   ]
+  },
+  {
+   "id": "BUG-SIGNOFF-STATUS",
+   "live_row": 28,
+   "symptom": "A 'Thanks!' sign-off set the issue to Waiting on Internal",
+   "caught_by": [
+    {
+     "file": "tests/test_followups_flow.py",
+     "marker": "def signoff_mismatches"
+    }
+   ]
+  },
+  {
+   "id": "BUG-DIGEST-RECEIVEDAT",
+   "live_row": 30,
+   "symptom": "Digest flagged backfill events: their log rows had no ReceivedAt",
+   "caught_by": [
+    {
+     "file": "tests/test_bug_classes.py",
+     "marker": "def bug_log_rows_have_received_at"
+    }
+   ]
+  },
+  {
+   "id": "BUG-CREATEARRAY-EMPTY",
+   "live_row": 31,
+   "symptom": "createArray() with no arguments fails in the cloud; six fallbacks in flows 1 and 5 used it, and expr_eval said fine",
+   "caught_by": [
+    {
+     "file": "check_definitions.py",
+     "marker": "def g15("
+    },
+    {
+     "file": "tests/test_check_definitions.py",
+     "marker": "def plant_15"
+    },
+    {
+     "file": "registers/cloud_behaviors.json",
+     "case": "CA1"
+    },
+    {
+     "file": "registers/cloud_behaviors.json",
+     "case": "EA1"
+    }
+   ]
+  },
+  {
+   "id": "BUG-EVALUATOR-DRIFT",
+   "live_row": 31,
+   "symptom": "expr_eval disagreed with the cloud on 19 edge cases (UTF-16 length, lazy and/or/coalesce, case rules, split, decode, int, dates)",
+   "caught_by": [
+    {
+     "file": "cloud_behaviors.py",
+     "marker": "def gate("
+    },
+    {
+     "file": "registers/cloud_behaviors.json",
+     "case": "L3"
+    }
+   ]
+  },
+  {
+   "id": "BUG-SIGNOFF-IGNORED",
+   "live_row": 35,
+   "symptom": "The AI ignored the owner's sign-off: the prompt's fixed closing wins",
+   "caught_by": [
+    {
+     "file": "tests/test_context_flow.py",
+     "marker": "def signoff_mismatches"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,42 @@
+{
+ "id": "G049_malformed_non_json_text",
+ "title": "malformed non json text",
+ "slices": [
+  "malformed_ai"
+ ],
+ "known_failure": false,
+ "known_failure_reason": "",
+ "label_note": "",
+ "email": {
+  "id": "msg-049",
+  "conversationId": "conv-049",
+  "subject": "Noise complaint",
+  "from": "yan.gold@example.com",
+  "received": "2026-12-09T06:53:00Z",
+  "body": "Loud music from unit 9 every night."
+ },
+ "existing_issue": null,
+ "claim_row": null,
+ "ai": {
+  "status": "Succeeded",
+  "structuredOutput": "I'm sorry, I can't help with that."
+ },
+ "expected": {
+  "route": "created",
+  "tag": "NONE",
+  "command": {
+   "kind": "none",
+   "num": "",
+   "allowed": false
+  },
+  "category": "Other",
+  "priority": "Medium",
+  "status": "New",
+  "title": "Noise complaint",
+  "count_increment": 1,
+  "ai_status": "invalid_output",
+  "kept_action_items": 0,
+  "task_keys": [],
+  "due_dates": []
+ }
+}

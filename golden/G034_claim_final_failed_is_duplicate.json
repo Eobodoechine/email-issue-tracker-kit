@@ -1,0 +1,28 @@
+{
+ "id": "G034_claim_final_failed_is_duplicate",
+ "title": "claim final failed is duplicate",
+ "slices": [
+  "rerun",
+  "claim"
+ ],
+ "known_failure": false,
+ "known_failure_reason": "",
+ "label_note": "Failed is a final outcome so it is a duplicate even though Attempts >= cap.",
+ "email": {
+  "id": "msg-034",
+  "conversationId": "conv-034",
+  "subject": "Gutter cleaning",
+  "from": "pam.reed@example.com",
+  "received": "2026-12-09T06:53:00Z",
+  "body": "Please clean the gutters (redelivered after failure)."
+ },
+ "existing_issue": null,
+ "claim_row": {
+  "Outcome": "Failed",
+  "Attempts": 3
+ },
+ "ai": null,
+ "expected": {
+  "route": "duplicate"
+ }
+}

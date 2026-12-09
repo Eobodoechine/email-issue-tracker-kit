@@ -1,0 +1,141 @@
+{
+ "_doc": "Every feature and its live evidence (LIVE_TEST_LOG rows whose Result says PASS). A feature with no live evidence is 'in progress': offline gates pass, but release.py --package refuses to package it until a live row exists. A feature may set pass_pattern: a regular expression its rows' Result must match instead of PASS.",
+ "features": [
+  {
+   "id": "incoming",
+   "name": "Process incoming email: log, thread, issue, tasks",
+   "since": "1.0.0",
+   "live_rows": [
+    2,
+    3,
+    4,
+    8
+   ]
+  },
+  {
+   "id": "fault-recovery",
+   "name": "A failed run is logged as Error with the failing step",
+   "since": "1.1.0",
+   "live_rows": [
+    5
+   ]
+  },
+  {
+   "id": "commands",
+   "name": "Commands by email: [done TSK-n], [resolve ISS-n], [close ISS-n]",
+   "since": "1.0.0",
+   "live_rows": [
+    36
+   ]
+  },
+  {
+   "id": "daily-check",
+   "name": "Daily check digest and self-checks",
+   "since": "1.0.0",
+   "live_rows": [
+    9
+   ]
+  },
+  {
+   "id": "ledger-checker",
+   "name": "verify.js ledger checks with planted controls",
+   "since": "1.1.0",
+   "live_rows": [
+    10,
+    15,
+    21,
+    29
+   ],
+   "pass_pattern": "controls (\\d+)/\\1\\b",
+   "note": "The checker is proven when every planted control is caught. Its one failing data check (ISS-03) waits on the fault-test Resubmit."
+  },
+  {
+   "id": "attachments",
+   "name": "Attachments read (text, Office via PDF, OCR, forwarded mail)",
+   "since": "1.3.0",
+   "live_rows": [
+    17,
+    18,
+    19,
+    20
+   ]
+  },
+  {
+   "id": "followups",
+   "name": "Who owes the next email: reply / await tasks",
+   "since": "1.4.0",
+   "live_rows": [
+    22,
+    26,
+    27,
+    28
+   ]
+  },
+  {
+   "id": "sent-flow",
+   "name": "Process sent email",
+   "since": "1.4.0",
+   "live_rows": [
+    27
+   ]
+  },
+  {
+   "id": "backfill",
+   "name": "Backfill a year of history",
+   "since": "1.4.0",
+   "live_rows": [
+    25
+   ]
+  },
+  {
+   "id": "digest-followups",
+   "name": "Digest sections: you owe a reply / waiting on them",
+   "since": "1.4.0",
+   "live_rows": [
+    30
+   ]
+  },
+  {
+   "id": "clients",
+   "name": "Client list: domain sets a priority floor and category",
+   "since": "1.5.0",
+   "live_rows": [
+    34
+   ]
+  },
+  {
+   "id": "agent-context",
+   "name": "Agent Context sheet given to the AI",
+   "since": "1.5.0",
+   "live_rows": [
+    35,
+    37
+   ]
+  },
+  {
+   "id": "context-importer",
+   "name": "CSV templates and importer for Clients and Agent Context",
+   "since": "1.5.0",
+   "live_rows": [
+    33
+   ]
+  },
+  {
+   "id": "cloud-register",
+   "name": "Cloud-behaviour register: expr_eval checked against the real cloud",
+   "since": "1.5.0",
+   "live_rows": [
+    31
+   ],
+   "pass_pattern": "FOUND BUG, now fixed|PASS"
+  },
+  {
+   "id": "signoff",
+   "name": "Sign-off applied by code from the Agent Context",
+   "since": "1.5.0",
+   "live_rows": [
+    37
+   ]
+  }
+ ]
+}

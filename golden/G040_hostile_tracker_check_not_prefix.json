@@ -1,0 +1,45 @@
+{
+ "id": "G040_hostile_tracker_check_not_prefix",
+ "title": "hostile tracker check not prefix",
+ "slices": [
+  "hostile"
+ ],
+ "known_failure": false,
+ "known_failure_reason": "",
+ "label_note": "Subject does not START with the marker, so no skip.",
+ "email": {
+  "id": "msg-040",
+  "conversationId": "conv-040",
+  "subject": "Re: [Tracker Check] daily",
+  "from": "owner@example.com",
+  "received": "2026-12-09T06:53:00Z",
+  "body": "Looks fine."
+ },
+ "existing_issue": null,
+ "claim_row": null,
+ "ai": {
+  "status": "Succeeded",
+  "structuredOutput": {
+   "title": "Reply to tracker check",
+   "action_items": []
+  }
+ },
+ "expected": {
+  "route": "created",
+  "tag": "NONE",
+  "command": {
+   "kind": "none",
+   "num": "",
+   "allowed": true
+  },
+  "category": "Other",
+  "priority": "Medium",
+  "status": "New",
+  "title": "Reply to tracker check",
+  "count_increment": 1,
+  "ai_status": "ok",
+  "kept_action_items": 0,
+  "task_keys": [],
+  "due_dates": []
+ }
+}

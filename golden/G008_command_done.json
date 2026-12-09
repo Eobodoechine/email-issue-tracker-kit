@@ -1,0 +1,30 @@
+{
+ "id": "G008_command_done",
+ "title": "command done",
+ "slices": [
+  "command"
+ ],
+ "known_failure": false,
+ "known_failure_reason": "",
+ "label_note": "",
+ "email": {
+  "id": "msg-008",
+  "conversationId": "conv-008",
+  "subject": "[done tsk-0004] shower estimate sent",
+  "from": "boss@example.com",
+  "received": "2026-12-09T06:53:00Z",
+  "body": ""
+ },
+ "existing_issue": null,
+ "claim_row": null,
+ "ai": null,
+ "expected": {
+  "route": "command",
+  "tag": "NONE",
+  "command": {
+   "kind": "done",
+   "num": "0004",
+   "allowed": true
+  }
+ }
+}

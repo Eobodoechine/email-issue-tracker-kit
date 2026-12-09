@@ -1,0 +1,603 @@
+{
+ "R1": {
+  "s": "Succeeded",
+  "o": "xAx"
+ },
+ "R2": {
+  "s": "Succeeded",
+  "o": ""
+ },
+ "R3": {
+  "s": "Failed",
+  "e": "replace: The value cannot be an empty string (Parameter 'oldValue')"
+ },
+ "R4": {
+  "s": "Succeeded",
+  "o": "ab"
+ },
+ "T1": {
+  "s": "Succeeded",
+  "o": "a"
+ },
+ "T2": {
+  "s": "Succeeded",
+  "o": "a"
+ },
+ "T3": {
+  "s": "Succeeded",
+  "o": 1
+ },
+ "T4": {
+  "s": "Failed",
+  "e": "trim: the provided parameters are not valid (null)"
+ },
+ "LO1": {
+  "s": "Succeeded",
+  "o": "àb"
+ },
+ "LO2": {
+  "s": "Failed",
+  "e": "toLower expects a string; got Null"
+ },
+ "UP1": {
+  "s": "Succeeded",
+  "o": "AB"
+ },
+ "L1": {
+  "s": "Succeeded",
+  "o": 0
+ },
+ "L2": {
+  "s": "Failed",
+  "e": "length expects an array or a string; got Null"
+ },
+ "L3": {
+  "s": "Succeeded",
+  "o": 2
+ },
+ "L4": {
+  "s": "Succeeded",
+  "o": 2
+ },
+ "L5": {
+  "s": "Failed",
+  "e": "length expects an array or a string; got Object"
+ },
+ "CC1": {
+  "s": "Succeeded",
+  "o": "a1True"
+ },
+ "CC2": {
+  "s": "Succeeded",
+  "o": "ab"
+ },
+ "CC3": {
+  "s": "Succeeded",
+  "o": "a[1]"
+ },
+ "SU5": {
+  "s": "Succeeded",
+  "o": "bc"
+ },
+ "SU6": {
+  "s": "Failed",
+  "e": "substring parameters are out of range"
+ },
+ "TK3": {
+  "s": "Succeeded",
+  "o": ""
+ },
+ "TK4": {
+  "s": "Failed",
+  "e": "take: count must be a positive integer; got -1"
+ },
+ "TK5": {
+  "s": "Failed",
+  "e": "take expects an array or a string; got Null"
+ },
+ "TK6": {
+  "s": "Succeeded",
+  "o": [
+   1,
+   2
+  ]
+ },
+ "TK7": {
+  "s": "Succeeded",
+  "o": 2
+ },
+ "SK1": {
+  "s": "Succeeded",
+  "o": ""
+ },
+ "SK2": {
+  "s": "Succeeded",
+  "o": [
+   2
+  ]
+ },
+ "SP1": {
+  "s": "Succeeded",
+  "o": [
+   "a",
+   "",
+   "b"
+  ]
+ },
+ "SP2": {
+  "s": "Succeeded",
+  "o": [
+   ""
+  ]
+ },
+ "SP3": {
+  "s": "Succeeded",
+  "o": [
+   "a",
+   "b;c"
+  ]
+ },
+ "SP4": {
+  "s": "Succeeded",
+  "o": [
+   "abc"
+  ]
+ },
+ "J1": {
+  "s": "Succeeded",
+  "o": "a;1;True"
+ },
+ "J2": {
+  "s": "Failed",
+  "e": "createArray() with no arguments is refused: expects a comma separated list of parameters"
+ },
+ "IX1": {
+  "s": "Succeeded",
+  "o": 1
+ },
+ "IX2": {
+  "s": "Succeeded",
+  "o": 0
+ },
+ "IX3": {
+  "s": "Succeeded",
+  "o": -1
+ },
+ "LX1": {
+  "s": "Succeeded",
+  "o": 4
+ },
+ "S1": {
+  "s": "Succeeded",
+  "o": true
+ },
+ "S2": {
+  "s": "Succeeded",
+  "o": true
+ },
+ "S3": {
+  "s": "Failed",
+  "e": "startsWith expects a string; got Null"
+ },
+ "EW1": {
+  "s": "Succeeded",
+  "o": true
+ },
+ "K1": {
+  "s": "Succeeded",
+  "o": false
+ },
+ "K2": {
+  "s": "Succeeded",
+  "o": true
+ },
+ "K3": {
+  "s": "Succeeded",
+  "o": false
+ },
+ "K4": {
+  "s": "Succeeded",
+  "o": true
+ },
+ "K5": {
+  "s": "Failed",
+  "e": "contains expects an object, array or string; got Null"
+ },
+ "ST1": {
+  "s": "Succeeded",
+  "o": "True"
+ },
+ "ST2": {
+  "s": "Succeeded",
+  "o": ""
+ },
+ "ST3": {
+  "s": "Succeeded",
+  "o": "[\"a\",1]"
+ },
+ "ST4": {
+  "s": "Succeeded",
+  "o": "{\"a\":1,\"b\":\"x\"}"
+ },
+ "ST5": {
+  "s": "Succeeded",
+  "o": "1.5"
+ },
+ "ST6": {
+  "s": "Succeeded",
+  "o": "0"
+ },
+ "D1": {
+  "s": "Succeeded",
+  "o": "a b"
+ },
+ "D2": {
+  "s": "Succeeded",
+  "o": "100%"
+ },
+ "D3": {
+  "s": "Succeeded",
+  "o": "a b"
+ },
+ "EU1": {
+  "s": "Succeeded",
+  "o": "a%20b%2Fc%3F"
+ },
+ "B1": {
+  "s": "Succeeded",
+  "o": "hi"
+ },
+ "BB1": {
+  "s": "Succeeded",
+  "o": "hi"
+ },
+ "GU1": {
+  "s": "Succeeded",
+  "o": 36
+ },
+ "I1": {
+  "s": "Succeeded",
+  "o": "y"
+ },
+ "I2": {
+  "s": "Succeeded",
+  "o": "y"
+ },
+ "I3": {
+  "s": "Failed",
+  "e": "if expects a boolean first parameter"
+ },
+ "A1": {
+  "s": "Succeeded",
+  "o": false
+ },
+ "A2": {
+  "s": "Succeeded",
+  "o": false
+ },
+ "O1": {
+  "s": "Succeeded",
+  "o": true
+ },
+ "O2": {
+  "s": "Succeeded",
+  "o": true
+ },
+ "N1": {
+  "s": "Succeeded",
+  "o": true
+ },
+ "CO1": {
+  "s": "Succeeded",
+  "o": "x"
+ },
+ "CO2": {
+  "s": "Succeeded",
+  "o": ""
+ },
+ "CO3": {
+  "s": "Succeeded",
+  "o": null
+ },
+ "CO4": {
+  "s": "Failed",
+  "e": "createArray() with no arguments is refused: expects a comma separated list of parameters"
+ },
+ "EM1": {
+  "s": "Succeeded",
+  "o": true
+ },
+ "EM2": {
+  "s": "Succeeded",
+  "o": true
+ },
+ "EM3": {
+  "s": "Failed",
+  "e": "createArray() with no arguments is refused: expects a comma separated list of parameters"
+ },
+ "EM4": {
+  "s": "Succeeded",
+  "o": false
+ },
+ "EM5": {
+  "s": "Succeeded",
+  "o": true
+ },
+ "E1": {
+  "s": "Succeeded",
+  "o": false
+ },
+ "E2": {
+  "s": "Succeeded",
+  "o": true
+ },
+ "E3": {
+  "s": "Succeeded",
+  "o": false
+ },
+ "E4": {
+  "s": "Succeeded",
+  "o": false
+ },
+ "E5": {
+  "s": "Succeeded",
+  "o": true
+ },
+ "G1": {
+  "s": "Succeeded",
+  "o": false
+ },
+ "G2": {
+  "s": "Succeeded",
+  "o": false
+ },
+ "G3": {
+  "s": "Succeeded",
+  "o": true
+ },
+ "G4": {
+  "s": "Failed",
+  "e": "greater expects numbers (or strings); got Null"
+ },
+ "LE1": {
+  "s": "Succeeded",
+  "o": true
+ },
+ "GE1": {
+  "s": "Succeeded",
+  "o": true
+ },
+ "LQ1": {
+  "s": "Succeeded",
+  "o": true
+ },
+ "M1": {
+  "s": "Succeeded",
+  "o": 0.30000000000000004
+ },
+ "M2": {
+  "s": "Succeeded",
+  "o": -2
+ },
+ "M3": {
+  "s": "Succeeded",
+  "o": 1.5
+ },
+ "M4": {
+  "s": "Succeeded",
+  "o": 3
+ },
+ "M5": {
+  "s": "Succeeded",
+  "o": -3
+ },
+ "M6": {
+  "s": "Succeeded",
+  "o": 3.5
+ },
+ "M7": {
+  "s": "Succeeded",
+  "o": -1
+ },
+ "IN1": {
+  "s": "Succeeded",
+  "o": 42
+ },
+ "IN2": {
+  "s": "Failed",
+  "e": "int: the value cannot be converted"
+ },
+ "IN3": {
+  "s": "Succeeded",
+  "o": 7
+ },
+ "IN4": {
+  "s": "Failed",
+  "e": "int: the value cannot be converted"
+ },
+ "MN1": {
+  "s": "Succeeded",
+  "o": 1
+ },
+ "MN2": {
+  "s": "Succeeded",
+  "o": 1
+ },
+ "MX1": {
+  "s": "Succeeded",
+  "o": 9
+ },
+ "FN1": {
+  "s": "Succeeded",
+  "o": "0042"
+ },
+ "FN2": {
+  "s": "Succeeded",
+  "o": "12345"
+ },
+ "FN3": {
+  "s": "Succeeded",
+  "o": "3"
+ },
+ "RA1": {
+  "s": "Succeeded",
+  "o": [
+   1,
+   2,
+   3
+  ]
+ },
+ "RA2": {
+  "s": "Succeeded",
+  "o": []
+ },
+ "F1": {
+  "s": "Succeeded",
+  "o": ""
+ },
+ "F2": {
+  "s": "Failed",
+  "e": "createArray() with no arguments is refused: expects a comma separated list of parameters"
+ },
+ "F3": {
+  "s": "Failed",
+  "e": "first expects an array or a string; got Null"
+ },
+ "F4": {
+  "s": "Succeeded",
+  "o": "a"
+ },
+ "LA1": {
+  "s": "Succeeded",
+  "o": "c"
+ },
+ "LA2": {
+  "s": "Failed",
+  "e": "createArray() with no arguments is refused: expects a comma separated list of parameters"
+ },
+ "CA1": {
+  "s": "Failed",
+  "e": "createArray() with no arguments is refused: expects a comma separated list of parameters"
+ },
+ "CA2": {
+  "s": "Succeeded",
+  "o": [
+   null
+  ]
+ },
+ "UN1": {
+  "s": "Succeeded",
+  "o": [
+   1,
+   2
+  ]
+ },
+ "UN2": {
+  "s": "Succeeded",
+  "o": [
+   "a",
+   "A"
+  ]
+ },
+ "IS1": {
+  "s": "Succeeded",
+  "o": [
+   2
+  ]
+ },
+ "JS1": {
+  "s": "Succeeded",
+  "o": 1
+ },
+ "JS2": {
+  "s": "Failed",
+  "e": "json: 'not json' cannot be parsed"
+ },
+ "JS3": {
+  "s": "Succeeded",
+  "o": 1
+ },
+ "JS4": {
+  "s": "Succeeded",
+  "o": null
+ },
+ "SO1": {
+  "s": "Succeeded",
+  "o": [
+   "A",
+   "a",
+   "b"
+  ]
+ },
+ "SO2": {
+  "s": "Succeeded",
+  "o": [
+   {
+    "k": 1
+   },
+   {
+    "k": 2
+   }
+  ]
+ },
+ "X1": {
+  "s": "Succeeded",
+  "o": null
+ },
+ "U1": {
+  "s": "Succeeded",
+  "o": 28
+ },
+ "U2": {
+  "s": "Succeeded",
+  "o": "T"
+ },
+ "TI1": {
+  "s": "Succeeded",
+  "o": 639028224000000000
+ },
+ "TI2": {
+  "s": "Succeeded",
+  "o": 639028224000000000
+ },
+ "TI3": {
+  "s": "Succeeded",
+  "o": 639028224000000000
+ },
+ "TI4": {
+  "s": "Failed",
+  "e": "ticks: '' is not a valid date time string"
+ },
+ "FD1": {
+  "s": "Succeeded",
+  "o": "2026-03-05"
+ },
+ "FD2": {
+  "s": "Succeeded",
+  "o": "2026-03-05T14:07:09.0000000Z"
+ },
+ "FD3": {
+  "s": "Succeeded",
+  "o": "2026-03-05T14:07:09Z"
+ },
+ "AD1": {
+  "s": "Succeeded",
+  "o": "2026-02-01T00:00:00.0000000Z"
+ },
+ "AD2": {
+  "s": "Succeeded",
+  "o": "2026-02-01T00:00:00.0000000"
+ },
+ "AD3": {
+  "s": "Succeeded",
+  "o": "2026-02-01"
+ },
+ "AH1": {
+  "s": "Succeeded",
+  "o": "2026-01-02T00:30:00.0000000Z"
+ },
+ "AM1": {
+  "s": "Succeeded",
+  "o": "2025-12-31T23:59:00.0000000Z"
+ }
+}

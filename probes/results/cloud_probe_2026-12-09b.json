@@ -1,0 +1,26 @@
+{
+ "EA1": {
+  "s": "Succeeded",
+  "o": []
+ },
+ "EA2": {
+  "s": "Succeeded",
+  "o": 0
+ },
+ "EA3": {
+  "s": "Succeeded",
+  "o": []
+ },
+ "EA4": {
+  "s": "Succeeded",
+  "o": []
+ },
+ "CO5": {
+  "s": "Succeeded",
+  "o": "x"
+ },
+ "JS5": {
+  "s": "Succeeded",
+  "o": 1
+ }
+}

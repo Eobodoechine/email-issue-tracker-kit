@@ -1,0 +1,55 @@
+{
+ "id": "G028_rerun_same_message_keeps_status",
+ "title": "rerun same message keeps status",
+ "slices": [
+  "rerun"
+ ],
+ "known_failure": false,
+ "known_failure_reason": "",
+ "label_note": "Existing LastMessageId equals this email id (id msg-021 is set below): our own earlier attempt.",
+ "email": {
+  "id": "msg-028",
+  "conversationId": "conv-028",
+  "subject": "Re: lease question",
+  "from": "ora.bell@example.com",
+  "received": "2026-12-09T06:53:00Z",
+  "body": "Any update on the lease?"
+ },
+ "existing_issue": {
+  "IssueKey": "ISS-0020",
+  "Category": "Other",
+  "Priority": "Medium",
+  "Status": "Waiting on Customer",
+  "LastMessageId": "msg-028",
+  "EmailCount": 2
+ },
+ "claim_row": {
+  "Outcome": "InProgress",
+  "Attempts": 1
+ },
+ "ai": {
+  "status": "Succeeded",
+  "structuredOutput": {
+   "title": "Lease question",
+   "action_items": []
+  }
+ },
+ "expected": {
+  "route": "updated",
+  "tag": "NONE",
+  "command": {
+   "kind": "none",
+   "num": "",
+   "allowed": false
+  },
+  "category": "Other",
+  "priority": "Medium",
+  "status": "Waiting on Customer",
+  "title": "Lease question",
+  "count_increment": 0,
+  "ai_status": "ok",
+  "kept_action_items": 0,
+  "task_keys": [],
+  "due_dates": []
+ }
+}

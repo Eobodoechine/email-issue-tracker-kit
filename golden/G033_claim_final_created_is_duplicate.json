@@ -1,0 +1,28 @@
+{
+ "id": "G033_claim_final_created_is_duplicate",
+ "title": "claim final created is duplicate",
+ "slices": [
+  "rerun",
+  "claim"
+ ],
+ "known_failure": false,
+ "known_failure_reason": "",
+ "label_note": "",
+ "email": {
+  "id": "msg-033",
+  "conversationId": "conv-033",
+  "subject": "Gutter cleaning",
+  "from": "pam.reed@example.com",
+  "received": "2026-12-09T06:53:00Z",
+  "body": "Please clean the gutters (redelivered)."
+ },
+ "existing_issue": null,
+ "claim_row": {
+  "Outcome": "Created issue",
+  "Attempts": 1
+ },
+ "ai": null,
+ "expected": {
+  "route": "duplicate"
+ }
+}

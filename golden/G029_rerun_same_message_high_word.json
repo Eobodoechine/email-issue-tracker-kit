@@ -1,0 +1,55 @@
+{
+ "id": "G029_rerun_same_message_high_word",
+ "title": "rerun same message high word",
+ "slices": [
+  "rerun"
+ ],
+ "known_failure": false,
+ "known_failure_reason": "",
+ "label_note": "",
+ "email": {
+  "id": "msg-029",
+  "conversationId": "conv-029",
+  "subject": "Re: lease question",
+  "from": "ora.bell@example.com",
+  "received": "2026-12-09T06:53:00Z",
+  "body": "This is urgent, any update?"
+ },
+ "existing_issue": {
+  "IssueKey": "ISS-0020",
+  "Category": "Other",
+  "Priority": "Medium",
+  "Status": "In Progress",
+  "LastMessageId": "msg-029",
+  "EmailCount": 2
+ },
+ "claim_row": {
+  "Outcome": "InProgress",
+  "Attempts": 2
+ },
+ "ai": {
+  "status": "Succeeded",
+  "structuredOutput": {
+   "title": "Lease question urgent",
+   "action_items": []
+  }
+ },
+ "expected": {
+  "route": "updated",
+  "tag": "NONE",
+  "command": {
+   "kind": "none",
+   "num": "",
+   "allowed": false
+  },
+  "category": "Other",
+  "priority": "High",
+  "status": "In Progress",
+  "title": "Lease question urgent",
+  "count_increment": 0,
+  "ai_status": "ok",
+  "kept_action_items": 0,
+  "task_keys": [],
+  "due_dates": []
+ }
+}

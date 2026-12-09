@@ -1,0 +1,45 @@
+{
+ "id": "G004_normal_scheduling_long_title",
+ "title": "normal scheduling long title",
+ "slices": [
+  "normal"
+ ],
+ "known_failure": false,
+ "known_failure_reason": "",
+ "label_note": "AI title is 101 chars; cut to 80.",
+ "email": {
+  "id": "msg-004",
+  "conversationId": "conv-004",
+  "subject": "Walkthrough appointment for Friday",
+  "from": "dev.patel@example.com",
+  "received": "2026-12-09T06:53:00Z",
+  "body": "Can we move the walkthrough to 3pm? Let me know."
+ },
+ "existing_issue": null,
+ "claim_row": null,
+ "ai": {
+  "status": "Succeeded",
+  "structuredOutput": {
+   "title": "Tabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghij",
+   "action_items": []
+  }
+ },
+ "expected": {
+  "route": "created",
+  "tag": "NONE",
+  "command": {
+   "kind": "none",
+   "num": "",
+   "allowed": false
+  },
+  "category": "Scheduling",
+  "priority": "Medium",
+  "status": "New",
+  "title": "Tabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghi",
+  "count_increment": 1,
+  "ai_status": "ok",
+  "kept_action_items": 0,
+  "task_keys": [],
+  "due_dates": []
+ }
+}

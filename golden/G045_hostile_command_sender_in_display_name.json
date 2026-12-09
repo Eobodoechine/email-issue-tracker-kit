@@ -1,0 +1,45 @@
+{
+ "id": "G045_hostile_command_sender_in_display_name",
+ "title": "hostile command sender in display name",
+ "slices": [
+  "hostile"
+ ],
+ "known_failure": false,
+ "known_failure_reason": "",
+ "label_note": "Allowed means the lowercased From is EXACTLY a command sender.",
+ "email": {
+  "id": "msg-045",
+  "conversationId": "conv-045",
+  "subject": "[done tsk-0001]",
+  "from": "\"boss@example.com\" <attacker@example.com>",
+  "received": "2026-12-09T06:53:00Z",
+  "body": "Do it."
+ },
+ "existing_issue": null,
+ "claim_row": null,
+ "ai": {
+  "status": "Succeeded",
+  "structuredOutput": {
+   "title": "Spoofed command",
+   "action_items": []
+  }
+ },
+ "expected": {
+  "route": "created",
+  "tag": "NONE",
+  "command": {
+   "kind": "done",
+   "num": "0001",
+   "allowed": false
+  },
+  "category": "Other",
+  "priority": "Medium",
+  "status": "New",
+  "title": "Spoofed command",
+  "count_increment": 1,
+  "ai_status": "ok",
+  "kept_action_items": 0,
+  "task_keys": [],
+  "due_dates": []
+ }
+}

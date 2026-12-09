@@ -1,0 +1,64 @@
+{
+ "id": "G073_empty_body_email",
+ "title": "email with an empty body is processed (substring would fail the run)",
+ "slices": [
+  "hostile"
+ ],
+ "known_failure": false,
+ "known_failure_reason": "",
+ "label_note": "Live probe 2026-12-09: substring on empty text fails the action; Msg now uses take().",
+ "email": {
+  "id": "msg-073",
+  "conversationId": "conv-073",
+  "subject": "Gate code for unit 7",
+  "from": "quinn.ray@example.com",
+  "received": "2026-12-09T08:04:00Z",
+  "body": ""
+ },
+ "existing_issue": null,
+ "thread_issue": null,
+ "claim_row": null,
+ "ai": {
+  "status": "Succeeded",
+  "structuredOutput": {
+   "is_issue": true,
+   "title": "Water heater replacement status",
+   "summary": "Water heater replacement status.",
+   "latest_update": "Follow-up received.",
+   "suggested_category": "Other",
+   "action_items": [
+    {
+     "text": "Confirm water heater replacement date",
+     "owner": "us",
+     "due_date": ""
+    }
+   ],
+   "suggested_done_task_keys": [],
+   "draft_reply": "Hi,"
+  }
+ },
+ "expected": {
+  "route": "created",
+  "tag": "NONE",
+  "thread_key": "gate code for unit 7",
+  "matched_by": "none",
+  "command": {
+   "kind": "none",
+   "num": "",
+   "allowed": false
+  },
+  "category": "Other",
+  "priority": "Medium",
+  "status": "New",
+  "title": "Water heater replacement status",
+  "count_increment": 1,
+  "ai_status": "ok",
+  "kept_action_items": 1,
+  "task_keys": [
+   "ISS-NEW|confirmwaterheaterreplacementdate"
+  ],
+  "due_dates": [
+   null
+  ]
+ }
+}

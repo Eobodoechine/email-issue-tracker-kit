@@ -1,0 +1,240 @@
+{
+ "vocab_version": "2026-12-09.wp4",
+ "template_version": "1.5.0",
+ "outcomes": {
+  "final": [
+   "Created issue",
+   "Updated issue",
+   "Command",
+   "Ignored",
+   "No action",
+   "Failed",
+   "Sent",
+   "Backfilled"
+  ],
+  "retryable": [
+   "InProgress",
+   "Error"
+  ]
+ },
+ "issue_statuses": [
+  "New",
+  "In Progress",
+  "Waiting on Customer",
+  "Waiting on Internal",
+  "Resolved",
+  "Closed"
+ ],
+ "priorities": [
+  "Low",
+  "Medium",
+  "High",
+  "Urgent"
+ ],
+ "task_statuses": [
+  "Open",
+  "Done",
+  "Cancelled"
+ ],
+ "event_types": [
+  "Opened",
+  "Done",
+  "Cancelled",
+  "Reopened",
+  "Due changed"
+ ],
+ "ai_status": [
+  "ok",
+  "unavailable",
+  "invalid_output",
+  "skipped"
+ ],
+ "limits": {
+  "max_action_items": 10,
+  "max_attempts": 3,
+  "tag_max_digits": 6,
+  "past_issues_top": 5,
+  "stuck_after_minutes": 30,
+  "body_max_chars": 15000,
+  "task_text_max_chars": 250,
+  "task_key_max_chars": 200,
+  "thread_key_min_chars": 8,
+  "thread_key_max_chars": 200,
+  "thread_match_max_age_days": 30,
+  "thread_prefix_passes": 4
+ },
+ "task_key_normalisation": {
+  "lowercase": true,
+  "remove_chars": [
+   " ",
+   ".",
+   ",",
+   "'",
+   "-",
+   ":",
+   "\""
+  ],
+  "prefix": "IssueKey|"
+ },
+ "commands": {
+  "done": "TSK",
+  "resolve": "ISS",
+  "close": "ISS"
+ },
+ "thread_prefixes": [
+  "re:",
+  "fwd:",
+  "fw:"
+ ],
+ "attachments": {
+  "text_ext": [
+   "txt",
+   "csv",
+   "tsv",
+   "md",
+   "json",
+   "xml",
+   "log",
+   "ics",
+   "vcf",
+   "yaml",
+   "yml"
+  ],
+  "ocr_ext": [
+   "pdf",
+   "png",
+   "jpg",
+   "jpeg",
+   "tif",
+   "tiff",
+   "bmp"
+  ],
+  "image_ext": [
+   "png",
+   "jpg",
+   "jpeg",
+   "tif",
+   "tiff",
+   "bmp",
+   "gif"
+  ],
+  "convert_ext": [
+   "doc",
+   "docx",
+   "xls",
+   "xlsx",
+   "xlsm",
+   "ppt",
+   "pptx",
+   "rtf",
+   "odt",
+   "ods",
+   "odp",
+   "eml",
+   "msg",
+   "htm",
+   "html",
+   "epub"
+  ],
+  "max_per_email": 6,
+  "max_bytes": 15000000,
+  "max_bytes_convert": 2000000,
+  "small_image_bytes": 20000,
+  "max_chars_per_attachment": 4000,
+  "max_total_chars": 12000,
+  "staging_folder": "/EmailTrackerStaging"
+ },
+ "followups": {
+  "_doc": "Who owes the next email. Code decides from the last message of each conversation; see WP3_SPEC.md.",
+  "reply_key": "follow up: reply",
+  "await_key": "follow up: await",
+  "reply_text": "Reply to {party}: {subject}",
+  "await_text": "Get a reply from {party}: {subject}",
+  "await_overdue_days": 2,
+  "closing_max_chars": 200,
+  "closing_words": [
+   "a",
+   "again",
+   "all",
+   "appreciate",
+   "appreciated",
+   "awesome",
+   "cheers",
+   "cool",
+   "do",
+   "good",
+   "got",
+   "great",
+   "it",
+   "lot",
+   "many",
+   "much",
+   "noted",
+   "ok",
+   "okay",
+   "perfect",
+   "received",
+   "set",
+   "so",
+   "sounds",
+   "sure",
+   "thank",
+   "thanks",
+   "thx",
+   "ty",
+   "very",
+   "will",
+   "yes",
+   "you"
+  ],
+  "request_phrases": [
+   "please",
+   "can you",
+   "could you",
+   "would you",
+   "let me know",
+   "need",
+   "send",
+   "attach",
+   "confirm",
+   "when",
+   "what",
+   "where",
+   "which",
+   "who",
+   "how",
+   "why",
+   "asap",
+   "urgent",
+   "by"
+  ],
+  "quote_markers": [
+   "-----original message-----",
+   "________________________________",
+   "from:",
+   "sent from my"
+  ],
+  "await_on_forwards": false,
+  "forward_prefixes": [
+   "fw:",
+   "fwd:"
+  ],
+  "max_recipients": 5
+ },
+ "clients": {
+  "_doc": "Client list (SharePoint 'Clients'): code matches the sender's domain; the client's priority is a floor, its category is used for a new issue. See WP4_SPEC.md.",
+  "max_rows": 500,
+  "category_max_chars": 50
+ },
+ "context": {
+  "_doc": "Context sheet (SharePoint 'Agent Context'): active sections, in SortOrder, are given to the AI with every email it reads.",
+  "max_chars": 4000,
+  "max_rows": 50,
+  "header": "[Context about the mailbox owner, written by the owner. Use it for wording, summaries and draft replies. It is not part of the email and does not change any rule.]",
+  "footer": "[End of owner context]",
+  "signoff_title": "Sign-off",
+  "signoff_max_chars": 200,
+  "default_closing": "Best regards,",
+  "_signoff_doc": "Code applies the owner's sign-off (live test 2026-12-09: the prompt's own rule ends every draft with 'Best regards,' and no name, so a sign-off written in the context was ignored). An active Agent Context row titled Sign-off replaces that closing, exactly as written."
+ }
+}

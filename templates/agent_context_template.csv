@@ -1,0 +1,11 @@
+Section,Text,SortOrder,Active
+About me,"TODO: 2-3 sentences. Your name, role, team, and what you are responsible for.",10,yes
+My work,TODO: What your team does and the main processes or requests you handle by email.,20,yes
+Active projects,TODO: One line per project: name - goal - status - key dates.,30,yes
+Key people,TODO: One line each: name - role - company - how you work with them.,40,yes
+Clients and priorities,TODO: Who matters most and why. (The Clients list sets priority by code; explain the background here.),50,yes
+Terms and abbreviations,TODO: One per line: TERM = meaning.,60,yes
+Reply style,"TODO: Tone and length for draft replies, e.g. 'Short and direct, under 120 words, no exclamation marks'.",70,yes
+Sign-off,"TODO: The exact sign-off code puts at the end of every draft, e.g. Best, Ngozi. Keep the Section name Sign-off.",75,yes
+Never do or promise,"TODO: Things a draft must never say or commit to, e.g. dates, prices, internal numbers, legal advice.",80,yes
+FYI only,"TODO: Kinds of email that need no action from you (reports, announcements), so drafts stay short.",90,yes

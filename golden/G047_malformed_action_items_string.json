@@ -1,0 +1,45 @@
+{
+ "id": "G047_malformed_action_items_string",
+ "title": "malformed action items string",
+ "slices": [
+  "malformed_ai"
+ ],
+ "known_failure": false,
+ "known_failure_reason": "",
+ "label_note": "",
+ "email": {
+  "id": "msg-047",
+  "conversationId": "conv-047",
+  "subject": "Leak in bathroom",
+  "from": "wes.lane@example.com",
+  "received": "2026-12-09T06:53:00Z",
+  "body": "Water leaking from the ceiling."
+ },
+ "existing_issue": null,
+ "claim_row": null,
+ "ai": {
+  "status": "Succeeded",
+  "structuredOutput": {
+   "title": "Plumber needed",
+   "action_items": "Call the plumber"
+  }
+ },
+ "expected": {
+  "route": "created",
+  "tag": "NONE",
+  "command": {
+   "kind": "none",
+   "num": "",
+   "allowed": false
+  },
+  "category": "Other",
+  "priority": "Medium",
+  "status": "New",
+  "title": "Plumber needed",
+  "count_increment": 1,
+  "ai_status": "ok",
+  "kept_action_items": 0,
+  "task_keys": [],
+  "due_dates": []
+ }
+}

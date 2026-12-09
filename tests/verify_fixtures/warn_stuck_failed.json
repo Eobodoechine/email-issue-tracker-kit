@@ -1,0 +1,193 @@
+{
+ "description": "stuck InProgress, Error and Failed rows: WARN only, overall PASS",
+ "expect": {
+  "status": "PASS",
+  "fail": [],
+  "warn": [
+   "LOG-05",
+   "LOG-06",
+   "LOG-07"
+  ]
+ },
+ "data": {
+  "issues": [
+   {
+    "ID": 1,
+    "IssueKey": "ISS-0001",
+    "ConversationId": "conv-a",
+    "EmailCount": 2
+   },
+   {
+    "ID": 2,
+    "IssueKey": "ISS-0002",
+    "ConversationId": "conv-b",
+    "EmailCount": 1
+   },
+   {
+    "ID": 3,
+    "IssueKey": "ISS-0003",
+    "ConversationId": "conv-c",
+    "EmailCount": 1
+   }
+  ],
+  "log": [
+   {
+    "ID": 1,
+    "MessageId": "m1",
+    "Outcome": "Created issue",
+    "IssueKey": "ISS-0001",
+    "TasksOpened": 2,
+    "TasksClosed": 0,
+    "StartedAt": "@now-3d"
+   },
+   {
+    "ID": 2,
+    "MessageId": "m2",
+    "Outcome": "Updated issue",
+    "IssueKey": "ISS-0001",
+    "TasksOpened": 0,
+    "TasksClosed": 0,
+    "StartedAt": "@now-2d"
+   },
+   {
+    "ID": 3,
+    "MessageId": "m3",
+    "Outcome": "Created issue",
+    "IssueKey": "ISS-0002",
+    "TasksOpened": 1,
+    "TasksClosed": 0,
+    "StartedAt": "@now-2d"
+   },
+   {
+    "ID": 4,
+    "MessageId": "m4",
+    "Outcome": "Created issue",
+    "IssueKey": "ISS-0003",
+    "TasksOpened": 0,
+    "TasksClosed": 0,
+    "StartedAt": "@now-1d"
+   },
+   {
+    "ID": 5,
+    "MessageId": "m5",
+    "Outcome": "Ignored",
+    "IssueKey": "",
+    "TasksOpened": 0,
+    "TasksClosed": 0,
+    "StartedAt": "@now-1d"
+   },
+   {
+    "ID": 6,
+    "MessageId": "m6",
+    "Outcome": "Command",
+    "IssueKey": "ISS-0001",
+    "TasksOpened": 0,
+    "TasksClosed": 1,
+    "StartedAt": "@now-1d"
+   },
+   {
+    "ID": 7,
+    "MessageId": "m7",
+    "Outcome": "InProgress",
+    "IssueKey": "",
+    "TasksOpened": 0,
+    "TasksClosed": 0,
+    "StartedAt": "@now-5m"
+   },
+   {
+    "ID": 8,
+    "MessageId": "m8",
+    "Outcome": "Error",
+    "IssueKey": "",
+    "TasksOpened": 0,
+    "TasksClosed": 0,
+    "StartedAt": "@now-1h"
+   },
+   {
+    "ID": 9,
+    "MessageId": "m9",
+    "Outcome": "InProgress",
+    "IssueKey": "",
+    "TasksOpened": 0,
+    "TasksClosed": 0,
+    "StartedAt": "@now-2h"
+   },
+   {
+    "ID": 10,
+    "MessageId": "m10",
+    "Outcome": "Failed",
+    "IssueKey": "",
+    "TasksOpened": 0,
+    "TasksClosed": 0,
+    "StartedAt": "@now-1d"
+   }
+  ],
+  "tasks": [
+   {
+    "ID": 1,
+    "TaskKey": "TSK-0001",
+    "IssueKey": "ISS-0001",
+    "TextKey": "ISS-0001|sendcontract",
+    "TaskStatus": "Open"
+   },
+   {
+    "ID": 2,
+    "TaskKey": "TSK-0002",
+    "IssueKey": "ISS-0001",
+    "TextKey": "ISS-0001|callclient",
+    "TaskStatus": "Done"
+   },
+   {
+    "ID": 3,
+    "TaskKey": "TSK-0003",
+    "IssueKey": "ISS-0002",
+    "TextKey": "ISS-0002|payinvoice",
+    "TaskStatus": "Open"
+   }
+  ],
+  "events": [
+   {
+    "ID": 1,
+    "TaskKey": "TSK-0001",
+    "EventType": "Opened",
+    "SourceMessageId": "m1",
+    "EventAt": "@now-3d"
+   },
+   {
+    "ID": 2,
+    "TaskKey": "TSK-0002",
+    "EventType": "Opened",
+    "SourceMessageId": "m1",
+    "EventAt": "@now-3d"
+   },
+   {
+    "ID": 3,
+    "TaskKey": "TSK-0003",
+    "EventType": "Opened",
+    "SourceMessageId": "m3",
+    "EventAt": "@now-2d"
+   },
+   {
+    "ID": 4,
+    "TaskKey": "TSK-0002",
+    "EventType": "Done",
+    "SourceMessageId": "m6",
+    "EventAt": "@now-1d"
+   }
+  ],
+  "proposals": [
+   {
+    "ID": 1,
+    "MessageId": "m1"
+   },
+   {
+    "ID": 2,
+    "MessageId": "m3"
+   },
+   {
+    "ID": 3,
+    "MessageId": "m7"
+   }
+  ]
+ }
+}

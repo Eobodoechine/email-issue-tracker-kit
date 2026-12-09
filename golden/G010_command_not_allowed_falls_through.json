@@ -1,0 +1,45 @@
+{
+ "id": "G010_command_not_allowed_falls_through",
+ "title": "command not allowed falls through",
+ "slices": [
+  "command"
+ ],
+ "known_failure": false,
+ "known_failure_reason": "",
+ "label_note": "Unallowed command is just an email: processed as a new issue.",
+ "email": {
+  "id": "msg-010",
+  "conversationId": "conv-010",
+  "subject": "[close iss-0001] please",
+  "from": "stranger@example.com",
+  "received": "2026-12-09T06:53:00Z",
+  "body": "Please close my ticket, thanks."
+ },
+ "existing_issue": null,
+ "claim_row": null,
+ "ai": {
+  "status": "Succeeded",
+  "structuredOutput": {
+   "title": "Customer asks to close ticket",
+   "action_items": []
+  }
+ },
+ "expected": {
+  "route": "created",
+  "tag": "NONE",
+  "command": {
+   "kind": "close",
+   "num": "0001",
+   "allowed": false
+  },
+  "category": "Other",
+  "priority": "Medium",
+  "status": "New",
+  "title": "Customer asks to close ticket",
+  "count_increment": 1,
+  "ai_status": "ok",
+  "kept_action_items": 0,
+  "task_keys": [],
+  "due_dates": []
+ }
+}

@@ -1,0 +1,80 @@
+{
+ "id": "G075_clients_floor_never_lowers",
+ "title": "a Low client never lowers a High keyword decision",
+ "slices": [
+  "clients"
+ ],
+ "known_failure": false,
+ "known_failure_reason": "",
+ "label_note": "Floor semantics: Low < High, so High stays.",
+ "email": {
+  "id": "msg-075",
+  "conversationId": "conv-075",
+  "subject": "URGENT: water leak",
+  "from": "ops@slowco.example.com",
+  "received": "2026-12-09T08:04:00Z",
+  "body": "Please call asap"
+ },
+ "existing_issue": null,
+ "thread_issue": null,
+ "claim_row": null,
+ "ai": {
+  "status": "Succeeded",
+  "structuredOutput": {
+   "is_issue": true,
+   "title": "Water heater replacement status",
+   "summary": "Water heater replacement status.",
+   "latest_update": "Follow-up received.",
+   "suggested_category": "Other",
+   "action_items": [
+    {
+     "text": "Confirm water heater replacement date",
+     "owner": "us",
+     "due_date": ""
+    }
+   ],
+   "suggested_done_task_keys": [],
+   "draft_reply": "Hi,"
+  }
+ },
+ "expected": {
+  "route": "created",
+  "tag": "NONE",
+  "thread_key": "urgent: water leak",
+  "matched_by": "none",
+  "command": {
+   "kind": "none",
+   "num": "",
+   "allowed": false
+  },
+  "category": "Other",
+  "priority": "High",
+  "status": "New",
+  "title": "Water heater replacement status",
+  "count_increment": 1,
+  "ai_status": "ok",
+  "kept_action_items": 1,
+  "task_keys": [
+   "ISS-NEW|confirmwaterheaterreplacementdate"
+  ],
+  "due_dates": [
+   null
+  ]
+ },
+ "clients": [
+  {
+   "Title": "Acme Corp",
+   "Domains": "acme.example.com; @Acme-UK.example.com",
+   "Priority": "Urgent",
+   "Category": "Key client",
+   "Active": true
+  },
+  {
+   "Title": "Slowco",
+   "Domains": "slowco.example.com",
+   "Priority": "low",
+   "Category": "",
+   "Active": true
+  }
+ ]
+}

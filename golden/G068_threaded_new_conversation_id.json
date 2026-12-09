@@ -1,0 +1,72 @@
+{
+ "id": "G068_threaded_new_conversation_id",
+ "title": "reply with a new Outlook conversation id joins by subject + sender",
+ "slices": [
+  "threaded"
+ ],
+ "known_failure": false,
+ "known_failure_reason": "",
+ "label_note": "Live finding 2026-12-09: Gmail reply arrived with a new conversationId and split the thread.",
+ "email": {
+  "id": "msg-068",
+  "conversationId": "conv-068-new",
+  "subject": "Re: Garage door repair quote",
+  "from": "quinn.ray@example.com",
+  "received": "2026-12-09T08:00:00Z",
+  "body": "Please include the warranty paperwork with the quote."
+ },
+ "existing_issue": null,
+ "thread_issue": {
+  "IssueKey": "ISS-0042",
+  "Category": "Other",
+  "Priority": "Medium",
+  "Status": "New",
+  "LastMessageId": "msg-old",
+  "EmailCount": 1,
+  "ThreadKey": "garage door repair quote"
+ },
+ "claim_row": null,
+ "ai": {
+  "status": "Succeeded",
+  "structuredOutput": {
+   "is_issue": true,
+   "title": "Garage door quote",
+   "summary": "Garage door quote.",
+   "latest_update": "Follow-up received.",
+   "suggested_category": "Other",
+   "action_items": [
+    {
+     "text": "Include warranty paperwork",
+     "owner": "us",
+     "due_date": ""
+    }
+   ],
+   "suggested_done_task_keys": [],
+   "draft_reply": "Hi,"
+  }
+ },
+ "expected": {
+  "route": "updated",
+  "tag": "NONE",
+  "thread_key": "garage door repair quote",
+  "matched_by": "thread",
+  "command": {
+   "kind": "none",
+   "num": "",
+   "allowed": false
+  },
+  "category": "Other",
+  "priority": "Medium",
+  "status": "Waiting on Internal",
+  "title": "Garage door quote",
+  "count_increment": 1,
+  "ai_status": "ok",
+  "kept_action_items": 1,
+  "task_keys": [
+   "ISS-0042|includewarrantypaperwork"
+  ],
+  "due_dates": [
+   null
+  ]
+ }
+}

@@ -1,0 +1,55 @@
+{
+ "id": "G063_html_footer_error_word",
+ "title": "html footer error word",
+ "slices": [
+  "html_footer"
+ ],
+ "known_failure": true,
+ "known_failure_reason": "WP2 text cleaning",
+ "label_note": "Footer text 'error' falsely makes Technical; correct business answer is Other.",
+ "email": {
+  "id": "msg-063",
+  "conversationId": "conv-063",
+  "subject": "Price list",
+  "from": "hal.ives@example.com",
+  "received": "2026-12-09T06:53:00Z",
+  "body": "<html><body><p>Hi team, could you send a price list for the gutter guards?</p><div style=\"color:#888\">You received this email in error? Please ignore. Error reports to postmaster.</div></body></html>"
+ },
+ "existing_issue": null,
+ "claim_row": null,
+ "ai": {
+  "status": "Succeeded",
+  "structuredOutput": {
+   "title": "Price list request",
+   "action_items": [
+    {
+     "text": "Send price list",
+     "owner": "us",
+     "due_date": ""
+    }
+   ]
+  }
+ },
+ "expected": {
+  "route": "created",
+  "tag": "NONE",
+  "command": {
+   "kind": "none",
+   "num": "",
+   "allowed": false
+  },
+  "category": "Other",
+  "priority": "Medium",
+  "status": "New",
+  "title": "Price list request",
+  "count_increment": 1,
+  "ai_status": "ok",
+  "kept_action_items": 1,
+  "task_keys": [
+   "ISS-NEW|sendpricelist"
+  ],
+  "due_dates": [
+   null
+  ]
+ }
+}

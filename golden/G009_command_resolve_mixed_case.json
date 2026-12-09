@@ -1,0 +1,30 @@
+{
+ "id": "G009_command_resolve_mixed_case",
+ "title": "command resolve mixed case",
+ "slices": [
+  "command"
+ ],
+ "known_failure": false,
+ "known_failure_reason": "",
+ "label_note": "Token matched on lowercased subject; '[Resolve ISS-' is not the '[ISS-' tag so tag stays NONE.",
+ "email": {
+  "id": "msg-009",
+  "conversationId": "conv-009",
+  "subject": "Re: [Resolve ISS-0002] payoff fixed",
+  "from": "ops@example.com",
+  "received": "2026-12-09T06:53:00Z",
+  "body": ""
+ },
+ "existing_issue": null,
+ "claim_row": null,
+ "ai": null,
+ "expected": {
+  "route": "command",
+  "tag": "NONE",
+  "command": {
+   "kind": "resolve",
+   "num": "0002",
+   "allowed": true
+  }
+ }
+}

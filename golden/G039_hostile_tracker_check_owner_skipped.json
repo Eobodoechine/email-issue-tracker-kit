@@ -1,0 +1,24 @@
+{
+ "id": "G039_hostile_tracker_check_owner_skipped",
+ "title": "hostile tracker check owner skipped",
+ "slices": [
+  "hostile"
+ ],
+ "known_failure": false,
+ "known_failure_reason": "",
+ "label_note": "From compared lowercased with alert_email_to.",
+ "email": {
+  "id": "msg-039",
+  "conversationId": "conv-039",
+  "subject": "[Tracker Check] OK - every email accounted for",
+  "from": "Owner@Example.com",
+  "received": "2026-12-09T06:53:00Z",
+  "body": "All good."
+ },
+ "existing_issue": null,
+ "claim_row": null,
+ "ai": null,
+ "expected": {
+  "route": "tracker_skip"
+ }
+}

@@ -1,0 +1,81 @@
+{
+ "id": "G076_clients_existing_category_kept",
+ "title": "an existing issue keeps its category; the client floor still raises priority",
+ "slices": [
+  "clients"
+ ],
+ "known_failure": false,
+ "known_failure_reason": "",
+ "label_note": "Existing category wins over the client's; domain match ignores case and '@'.",
+ "email": {
+  "id": "msg-076",
+  "conversationId": "conv-076",
+  "subject": "Re: invoice 44",
+  "from": "sam@ACME-uk.example.com",
+  "received": "2026-12-09T08:04:00Z",
+  "body": "Following up"
+ },
+ "existing_issue": {
+  "IssueKey": "ISS-0050",
+  "Category": "Billing",
+  "Priority": "Medium",
+  "Status": "Waiting on Customer",
+  "LastMessageId": "msg-old",
+  "EmailCount": 2,
+  "ThreadKey": "old thread"
+ },
+ "thread_issue": null,
+ "claim_row": null,
+ "ai": {
+  "status": "Succeeded",
+  "structuredOutput": {
+   "is_issue": true,
+   "title": "Water heater replacement status",
+   "summary": "Water heater replacement status.",
+   "latest_update": "Follow-up received.",
+   "suggested_category": "Other",
+   "action_items": [
+    {
+     "text": "Confirm water heater replacement date",
+     "owner": "us",
+     "due_date": ""
+    }
+   ],
+   "suggested_done_task_keys": [],
+   "draft_reply": "Hi,"
+  }
+ },
+ "expected": {
+  "route": "updated",
+  "tag": "NONE",
+  "thread_key": "invoice 44",
+  "matched_by": "id",
+  "command": {
+   "kind": "none",
+   "num": "",
+   "allowed": false
+  },
+  "category": "Billing",
+  "priority": "Urgent",
+  "status": "Waiting on Internal",
+  "title": "Water heater replacement status",
+  "count_increment": 1,
+  "ai_status": "ok",
+  "kept_action_items": 1,
+  "task_keys": [
+   "ISS-0050|confirmwaterheaterreplacementdate"
+  ],
+  "due_dates": [
+   null
+  ]
+ },
+ "clients": [
+  {
+   "Title": "Acme Corp",
+   "Domains": "acme.example.com; @Acme-UK.example.com",
+   "Priority": "Urgent",
+   "Category": "Key client",
+   "Active": true
+  }
+ ]
+}

@@ -1,0 +1,45 @@
+{
+ "id": "G065_html_title_tag",
+ "title": "html title tag",
+ "slices": [
+  "html_footer"
+ ],
+ "known_failure": true,
+ "known_failure_reason": "WP2 text cleaning",
+ "label_note": "The <title> tag contains the Legal word 'title'.",
+ "email": {
+  "id": "msg-065",
+  "conversationId": "conv-065",
+  "subject": "Chairs",
+  "from": "jay.moon@example.com",
+  "received": "2026-12-09T06:53:00Z",
+  "body": "<html><head><title>Message</title></head><body><p>Please add two more chairs to the order for the garden party.</p></body></html>"
+ },
+ "existing_issue": null,
+ "claim_row": null,
+ "ai": {
+  "status": "Succeeded",
+  "structuredOutput": {
+   "title": "Add chairs to order",
+   "action_items": []
+  }
+ },
+ "expected": {
+  "route": "created",
+  "tag": "NONE",
+  "command": {
+   "kind": "none",
+   "num": "",
+   "allowed": false
+  },
+  "category": "Other",
+  "priority": "Medium",
+  "status": "New",
+  "title": "Add chairs to order",
+  "count_increment": 1,
+  "ai_status": "ok",
+  "kept_action_items": 0,
+  "task_keys": [],
+  "due_dates": []
+ }
+}

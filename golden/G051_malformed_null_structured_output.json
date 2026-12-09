@@ -1,0 +1,42 @@
+{
+ "id": "G051_malformed_null_structured_output",
+ "title": "malformed null structured output",
+ "slices": [
+  "malformed_ai"
+ ],
+ "known_failure": false,
+ "known_failure_reason": "",
+ "label_note": "'repair' is a Technical word.",
+ "email": {
+  "id": "msg-051",
+  "conversationId": "conv-051",
+  "subject": "Fence repair",
+  "from": "abe.nash@example.com",
+  "received": "2026-12-09T06:53:00Z",
+  "body": "Part of the fence needs work."
+ },
+ "existing_issue": null,
+ "claim_row": null,
+ "ai": {
+  "status": "Succeeded",
+  "structuredOutput": null
+ },
+ "expected": {
+  "route": "created",
+  "tag": "NONE",
+  "command": {
+   "kind": "none",
+   "num": "",
+   "allowed": false
+  },
+  "category": "Technical",
+  "priority": "Medium",
+  "status": "New",
+  "title": "Fence repair",
+  "count_increment": 1,
+  "ai_status": "invalid_output",
+  "kept_action_items": 0,
+  "task_keys": [],
+  "due_dates": []
+ }
+}

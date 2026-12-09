@@ -1,0 +1,30 @@
+{
+ "id": "G014_command_detection_order",
+ "title": "command detection order",
+ "slices": [
+  "command"
+ ],
+ "known_failure": false,
+ "known_failure_reason": "",
+ "label_note": "done is checked before resolve regardless of position.",
+ "email": {
+  "id": "msg-014",
+  "conversationId": "conv-014",
+  "subject": "[resolve iss-5] [done tsk-9]",
+  "from": "boss@example.com",
+  "received": "2026-12-09T06:53:00Z",
+  "body": ""
+ },
+ "existing_issue": null,
+ "claim_row": null,
+ "ai": null,
+ "expected": {
+  "route": "command",
+  "tag": "NONE",
+  "command": {
+   "kind": "done",
+   "num": "9",
+   "allowed": true
+  }
+ }
+}

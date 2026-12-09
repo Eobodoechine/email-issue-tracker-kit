@@ -1,0 +1,79 @@
+{
+ "id": "G071_threaded_tag_wins_over_thread",
+ "title": "tag/conversation match wins; thread key still computed without the tag",
+ "slices": [
+  "threaded"
+ ],
+ "known_failure": false,
+ "known_failure_reason": "",
+ "label_note": "Thread lookup is not used when the id lookup found the issue.",
+ "email": {
+  "id": "msg-071",
+  "conversationId": "conv-071",
+  "subject": "Re: Roof leak update [ISS-0044]",
+  "from": "quinn.ray@example.com",
+  "received": "2026-12-09T08:03:00Z",
+  "body": "Roofer confirmed Tuesday."
+ },
+ "existing_issue": {
+  "IssueKey": "ISS-0044",
+  "Category": "Other",
+  "Priority": "Medium",
+  "Status": "Waiting on Customer",
+  "LastMessageId": "msg-old",
+  "EmailCount": 1
+ },
+ "thread_issue": {
+  "IssueKey": "ISS-0099",
+  "Category": "Other",
+  "Priority": "Medium",
+  "Status": "New",
+  "LastMessageId": "msg-old",
+  "EmailCount": 1,
+  "ThreadKey": "roof leak update"
+ },
+ "claim_row": null,
+ "ai": {
+  "status": "Succeeded",
+  "structuredOutput": {
+   "is_issue": true,
+   "title": "Roof leak in unit 7",
+   "summary": "Roof leak in unit 7.",
+   "latest_update": "Follow-up received.",
+   "suggested_category": "Other",
+   "action_items": [
+    {
+     "text": "Confirm Tuesday roofer visit",
+     "owner": "us",
+     "due_date": ""
+    }
+   ],
+   "suggested_done_task_keys": [],
+   "draft_reply": "Hi,"
+  }
+ },
+ "expected": {
+  "route": "updated",
+  "tag": "0044",
+  "thread_key": "roof leak update",
+  "matched_by": "id",
+  "command": {
+   "kind": "none",
+   "num": "",
+   "allowed": false
+  },
+  "category": "Other",
+  "priority": "Medium",
+  "status": "Waiting on Internal",
+  "title": "Roof leak in unit 7",
+  "count_increment": 1,
+  "ai_status": "ok",
+  "kept_action_items": 1,
+  "task_keys": [
+   "ISS-0044|confirmtuesdayroofervisit"
+  ],
+  "due_dates": [
+   null
+  ]
+ }
+}

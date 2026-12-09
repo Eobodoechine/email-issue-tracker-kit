@@ -1,0 +1,53 @@
+{
+ "id": "G025_threaded_ignore_word_sender_with_issue",
+ "title": "threaded ignore word sender with issue",
+ "slices": [
+  "threaded",
+  "ignore"
+ ],
+ "known_failure": false,
+ "known_failure_reason": "",
+ "label_note": "Ignore only applies when no issue is found.",
+ "email": {
+  "id": "msg-025",
+  "conversationId": "conv-025",
+  "subject": "Re: Roof leak",
+  "from": "noreply@vendor.example.com",
+  "received": "2026-12-09T06:53:00Z",
+  "body": "Vendor portal update: crew assigned."
+ },
+ "existing_issue": {
+  "IssueKey": "ISS-0013",
+  "Category": "Other",
+  "Priority": "Medium",
+  "Status": "In Progress",
+  "LastMessageId": "msg-old",
+  "EmailCount": 2
+ },
+ "claim_row": null,
+ "ai": {
+  "status": "Succeeded",
+  "structuredOutput": {
+   "title": "Roof leak crew assigned",
+   "action_items": []
+  }
+ },
+ "expected": {
+  "route": "updated",
+  "tag": "NONE",
+  "command": {
+   "kind": "none",
+   "num": "",
+   "allowed": false
+  },
+  "category": "Other",
+  "priority": "Medium",
+  "status": "Waiting on Internal",
+  "title": "Roof leak crew assigned",
+  "count_increment": 1,
+  "ai_status": "ok",
+  "kept_action_items": 0,
+  "task_keys": [],
+  "due_dates": []
+ }
+}

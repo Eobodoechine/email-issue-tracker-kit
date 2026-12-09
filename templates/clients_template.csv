@@ -1,0 +1,4 @@
+Company,Domains,Priority,Category,Owner,Notes,Active
+# example: Acme Freight,acme.example.com; acme-logistics.example.com,High,Key client,Your name,Rows starting with # are skipped. Delete these two example rows.,yes
+# example: Slow Vendor,slowvendor.example.com,Low,Vendor,,A Low priority never lowers an urgent email; it only sets the minimum.,yes
+,,,,,,

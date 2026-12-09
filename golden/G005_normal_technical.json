@@ -1,0 +1,55 @@
+{
+ "id": "G005_normal_technical",
+ "title": "normal technical",
+ "slices": [
+  "normal"
+ ],
+ "known_failure": false,
+ "known_failure_reason": "",
+ "label_note": "Task key drops the trailing '.' per remove_chars.",
+ "email": {
+  "id": "msg-005",
+  "conversationId": "conv-005",
+  "subject": "Portal login error",
+  "from": "erin.walsh@example.com",
+  "received": "2026-12-09T06:53:00Z",
+  "body": "I get an error when I try to sign in. Password reset did not help."
+ },
+ "existing_issue": null,
+ "claim_row": null,
+ "ai": {
+  "status": "Succeeded",
+  "structuredOutput": {
+   "title": "Portal sign-in failure",
+   "action_items": [
+    {
+     "text": "Reset portal access.",
+     "owner": "us",
+     "due_date": ""
+    }
+   ]
+  }
+ },
+ "expected": {
+  "route": "created",
+  "tag": "NONE",
+  "command": {
+   "kind": "none",
+   "num": "",
+   "allowed": false
+  },
+  "category": "Technical",
+  "priority": "Medium",
+  "status": "New",
+  "title": "Portal sign-in failure",
+  "count_increment": 1,
+  "ai_status": "ok",
+  "kept_action_items": 1,
+  "task_keys": [
+   "ISS-NEW|resetportalaccess"
+  ],
+  "due_dates": [
+   null
+  ]
+ }
+}

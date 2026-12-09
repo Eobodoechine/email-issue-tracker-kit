@@ -1,0 +1,117 @@
+{
+ "sharepoint_site": "https://contoso.sharepoint.com",
+ "issue_list_id": "8f72c4db-0782-4096-8bff-d8af08cd7db7",
+ "email_log_list_id": "51800b31-8d44-4beb-a584-d03b780b99b1",
+ "tasks_list_id": "6651bc96-0126-4c28-9e6c-47b42b45eca9",
+ "task_events_list_id": "15cb57cd-a91a-4f50-92f7-1a8fc9379c57",
+ "triage_prompt_id": "5b4a8a1d-522b-4e4f-a4e0-df9e8fca668e",
+ "alert_email_to": "owner@example.com",
+ "time_zone": "Eastern Standard Time",
+ "command_senders": [
+  "boss@example.com",
+  "ops@example.com",
+  "owner@example.com"
+ ],
+ "ignore_sender_contains": [
+  "noreply",
+  "no-reply",
+  "donotreply",
+  "do-not-reply",
+  "mailer-daemon",
+  "notifications@",
+  "calendar-notification"
+ ],
+ "ignore_subject_contains": [
+  "signing complete",
+  "invitation:",
+  "accepted:",
+  "declined:",
+  "automatic reply",
+  "out of office",
+  "rental market update",
+  "home report"
+ ],
+ "high_priority_words": [
+  "urgent",
+  "asap",
+  "immediately",
+  "today",
+  "deadline",
+  "closing"
+ ],
+ "category_words": [
+  [
+   "Legal",
+   [
+    "closing",
+    "attorney",
+    "amendment",
+    "agreement",
+    "contract",
+    "lawsuit",
+    "termination",
+    "psa",
+    "itca",
+    "title"
+   ]
+  ],
+  [
+   "Billing",
+   [
+    "invoice",
+    "payment",
+    "payoff",
+    "refund",
+    "charge",
+    "loan",
+    "wire"
+   ]
+  ],
+  [
+   "Scheduling",
+   [
+    "reschedule",
+    "schedule",
+    "appointment",
+    "meeting",
+    "check-in"
+   ]
+  ],
+  [
+   "Technical",
+   [
+    "error",
+    "outage",
+    "login",
+    "password",
+    "broken",
+    "repair",
+    "estimate"
+   ]
+  ]
+ ],
+ "connection_references": {
+  "outlook": "djt_eit_outlook",
+  "sp": "djt_eit_sharepoint",
+  "dv": "djt_eit_dataverse",
+  "od": "djt_eit_onedrive"
+ },
+ "connections": {
+  "outlook": "a2c27015adf0416b82565395ee87aced",
+  "sp": "120a667479e841aab2b6873e65c9084b",
+  "dv": "5ecc5b09953147e2b8e5318eb1c442f8"
+ },
+ "ai_proposals_list_id": "31a2a157-f938-4a8b-85ef-d782b38d88a5",
+ "test_hooks": false,
+ "attachments_list_id": "00000000-0000-4000-8000-0000000000a7",
+ "text_recognition_model_id": "00000000-0000-4000-8000-0000000000a8",
+ "my_addresses": [
+  "owner@example.com"
+ ],
+ "backfill_window_days": 365,
+ "backfill_per_run": 25,
+ "backfill_every_hours": 3,
+ "tracker_state_list_id": "00000000-0000-4000-8000-0000000000a9",
+ "clients_list_id": "00000000-0000-4000-8000-0000000000b1",
+ "context_list_id": "00000000-0000-4000-8000-0000000000b2"
+}

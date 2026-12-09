@@ -1,0 +1,30 @@
+{
+ "id": "G019_ignore_signing_complete",
+ "title": "ignore signing complete",
+ "slices": [
+  "ignore"
+ ],
+ "known_failure": false,
+ "known_failure_reason": "",
+ "label_note": "",
+ "email": {
+  "id": "msg-019",
+  "conversationId": "conv-019",
+  "subject": "Signing Complete: lease",
+  "from": "docs@example.com",
+  "received": "2026-12-09T06:53:00Z",
+  "body": "All parties signed."
+ },
+ "existing_issue": null,
+ "claim_row": null,
+ "ai": null,
+ "expected": {
+  "route": "ignored",
+  "tag": "NONE",
+  "command": {
+   "kind": "none",
+   "num": "",
+   "allowed": false
+  }
+ }
+}

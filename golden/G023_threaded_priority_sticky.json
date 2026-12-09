@@ -1,0 +1,52 @@
+{
+ "id": "G023_threaded_priority_sticky",
+ "title": "threaded priority sticky",
+ "slices": [
+  "threaded"
+ ],
+ "known_failure": false,
+ "known_failure_reason": "",
+ "label_note": "",
+ "email": {
+  "id": "msg-023",
+  "conversationId": "conv-023",
+  "subject": "Re: heater",
+  "from": "kai.rowe@example.com",
+  "received": "2026-12-09T06:53:00Z",
+  "body": "Any news?"
+ },
+ "existing_issue": {
+  "IssueKey": "ISS-0011",
+  "Category": "Technical",
+  "Priority": "Urgent",
+  "Status": "In Progress",
+  "LastMessageId": "msg-old",
+  "EmailCount": 4
+ },
+ "claim_row": null,
+ "ai": {
+  "status": "Succeeded",
+  "structuredOutput": {
+   "title": "Heater follow-up",
+   "action_items": []
+  }
+ },
+ "expected": {
+  "route": "updated",
+  "tag": "NONE",
+  "command": {
+   "kind": "none",
+   "num": "",
+   "allowed": false
+  },
+  "category": "Technical",
+  "priority": "Urgent",
+  "status": "Waiting on Internal",
+  "title": "Heater follow-up",
+  "count_increment": 1,
+  "ai_status": "ok",
+  "kept_action_items": 0,
+  "task_keys": [],
+  "due_dates": []
+ }
+}
